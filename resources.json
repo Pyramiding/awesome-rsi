@@ -833,6 +833,11 @@
       "date_basis": "paper_v1",
       "date_evidence": "https://arxiv.org/abs/2611.15754",
       "publisher": "NeurIPS 2026 CL4FMAgents 工作坊录用 · Daniela Gottesman et al.",
+      "conference": {
+        "name": "NeurIPS",
+        "year": 2026,
+        "track": "workshop"
+      },
       "language": "en",
       "tags": [
         "MULTILOOP",
@@ -947,6 +952,11 @@
       "date_basis": "paper_v1",
       "date_evidence": "https://arxiv.org/abs/2510.21614",
       "publisher": "ICLR 2026 主会 · Wenyi Wang et al.",
+      "conference": {
+        "name": "ICLR",
+        "year": 2026,
+        "track": "main"
+      },
       "language": "en",
       "tags": [
         "HGM",
@@ -976,6 +986,11 @@
       "date_basis": "paper_v1",
       "date_evidence": "https://arxiv.org/abs/2510.04618",
       "publisher": "ICLR 2026 主会 · Qizheng Zhang et al.",
+      "conference": {
+        "name": "ICLR",
+        "year": 2026,
+        "track": "main"
+      },
       "language": "en",
       "tags": [
         "ACE",
@@ -1005,6 +1020,11 @@
       "date_basis": "paper_v1",
       "date_evidence": "https://arxiv.org/abs/2410.04444",
       "publisher": "ACL 2025 主会 · Xunjian Yin et al.",
+      "conference": {
+        "name": "ACL",
+        "year": 2025,
+        "track": "main"
+      },
       "language": "en",
       "tags": [
         "Gödel Agent",
@@ -1033,6 +1053,11 @@
       "date_basis": "paper_v1",
       "date_evidence": "https://arxiv.org/abs/2310.02304",
       "publisher": "COLM 2024 主会 · Eric Zelikman et al.",
+      "conference": {
+        "name": "COLM",
+        "year": 2024,
+        "track": "main"
+      },
       "language": "en",
       "tags": [
         "STOP",
@@ -1061,6 +1086,11 @@
       "date_basis": "paper_v1",
       "date_evidence": "https://arxiv.org/abs/2203.14465",
       "publisher": "NeurIPS 2022 主会 · Eric Zelikman et al.",
+      "conference": {
+        "name": "NeurIPS",
+        "year": 2022,
+        "track": "main"
+      },
       "language": "en",
       "tags": [
         "会议论文",
@@ -1086,6 +1116,11 @@
       "date_basis": "paper_v1",
       "date_evidence": "https://arxiv.org/abs/2401.10020",
       "publisher": "ICML 2024 主会 · Weizhe Yuan et al.",
+      "conference": {
+        "name": "ICML",
+        "year": 2024,
+        "track": "main"
+      },
       "language": "en",
       "tags": [
         "会议论文",
@@ -1111,6 +1146,11 @@
       "date_basis": "paper_v1",
       "date_evidence": "https://arxiv.org/abs/2409.12917",
       "publisher": "ICLR 2025 主会 · Aviral Kumar et al.",
+      "conference": {
+        "name": "ICLR",
+        "year": 2025,
+        "track": "main"
+      },
       "language": "en",
       "tags": [
         "会议论文",
@@ -1136,6 +1176,11 @@
       "date_basis": "paper_v1",
       "date_evidence": "https://arxiv.org/abs/2407.19594",
       "publisher": "EMNLP 2025 主会 · Tianhao Wu et al.",
+      "conference": {
+        "name": "EMNLP",
+        "year": 2025,
+        "track": "main"
+      },
       "language": "en",
       "tags": [
         "会议论文",
@@ -1161,6 +1206,11 @@
       "date_basis": "paper_v1",
       "date_evidence": "https://arxiv.org/abs/2303.17651",
       "publisher": "NeurIPS 2023 主会 · Aman Madaan et al.",
+      "conference": {
+        "name": "NeurIPS",
+        "year": 2023,
+        "track": "main"
+      },
       "language": "en",
       "tags": [
         "会议论文",
@@ -1186,6 +1236,11 @@
       "date_basis": "paper_v1",
       "date_evidence": "https://arxiv.org/abs/2403.09629",
       "publisher": "COLM 2024 主会 · Eric Zelikman et al.",
+      "conference": {
+        "name": "COLM",
+        "year": 2024,
+        "track": "main"
+      },
       "language": "en",
       "tags": [
         "会议论文",
@@ -1211,6 +1266,11 @@
       "date_basis": "paper_v1",
       "date_evidence": "https://arxiv.org/abs/2401.01335",
       "publisher": "ICML 2024 主会 · Zixiang Chen et al.",
+      "conference": {
+        "name": "ICML",
+        "year": 2024,
+        "track": "main"
+      },
       "language": "en",
       "tags": [
         "会议论文",
@@ -1236,6 +1296,11 @@
       "date_basis": "paper_v1",
       "date_evidence": "https://arxiv.org/abs/2407.18219",
       "publisher": "NeurIPS 2024 主会 · Yuxiao Qu et al.",
+      "conference": {
+        "name": "NeurIPS",
+        "year": 2024,
+        "track": "main"
+      },
       "language": "en",
       "tags": [
         "会议论文",
@@ -1261,6 +1326,11 @@
       "date_basis": "paper_v1",
       "date_evidence": "https://arxiv.org/abs/2502.12853",
       "publisher": "ACL 2025 主会 · Ruotian Ma et al.",
+      "conference": {
+        "name": "ACL",
+        "year": 2025,
+        "track": "main"
+      },
       "language": "en",
       "tags": [
         "会议论文",
@@ -1286,6 +1356,11 @@
       "date_basis": "paper_v1",
       "date_evidence": "https://arxiv.org/abs/2508.06026",
       "publisher": "ICML 2026 主会 · Yidong Wang et al.",
+      "conference": {
+        "name": "ICML",
+        "year": 2026,
+        "track": "main"
+      },
       "language": "en",
       "tags": [
         "会议论文",
@@ -1311,6 +1386,11 @@
       "date_basis": "paper_v1",
       "date_evidence": "https://arxiv.org/abs/2510.23595",
       "publisher": "EMNLP 2026 主会 · Yixing Chen et al.",
+      "conference": {
+        "name": "EMNLP",
+        "year": 2026,
+        "track": "main"
+      },
       "language": "en",
       "tags": [
         "会议论文",
@@ -1337,6 +1417,11 @@
       "date_basis": "paper_v1",
       "date_evidence": "https://arxiv.org/abs/2606.02355",
       "publisher": "EMNLP 2026 主会 · Zhongyu He et al.",
+      "conference": {
+        "name": "EMNLP",
+        "year": 2026,
+        "track": "main"
+      },
       "language": "en",
       "tags": [
         "会议论文",
@@ -1363,6 +1448,11 @@
       "date_basis": "paper_v1",
       "date_evidence": "https://arxiv.org/abs/2511.16043",
       "publisher": "COLM 2026 主会 · Peng Xia et al.",
+      "conference": {
+        "name": "COLM",
+        "year": 2026,
+        "track": "main"
+      },
       "language": "en",
       "tags": [
         "会议论文",
@@ -1391,6 +1481,11 @@
       "date_basis": "paper_v1",
       "date_evidence": "https://arxiv.org/abs/2408.08435",
       "publisher": "ICLR 2025 主会 · Shengran Hu et al.",
+      "conference": {
+        "name": "ICLR",
+        "year": 2025,
+        "track": "main"
+      },
       "language": "en",
       "tags": [
         "会议论文",
@@ -1417,6 +1512,11 @@
       "date_basis": "paper_v1",
       "date_evidence": "https://arxiv.org/abs/2410.10762",
       "publisher": "ICLR 2025 主会 · Jiayi Zhang et al.",
+      "conference": {
+        "name": "ICLR",
+        "year": 2025,
+        "track": "main"
+      },
       "language": "en",
       "tags": [
         "会议论文",
@@ -1442,6 +1542,11 @@
       "date_basis": "paper_v1",
       "date_evidence": "https://arxiv.org/abs/2402.16823",
       "publisher": "ICML 2024 主会 · Mingchen Zhuge et al.",
+      "conference": {
+        "name": "ICML",
+        "year": 2024,
+        "track": "main"
+      },
       "language": "en",
       "tags": [
         "会议论文",
@@ -1468,6 +1573,11 @@
       "date_basis": "paper_v1",
       "date_evidence": "https://arxiv.org/abs/2502.12110",
       "publisher": "NeurIPS 2025 主会 · Wujiang Xu et al.",
+      "conference": {
+        "name": "NeurIPS",
+        "year": 2025,
+        "track": "main"
+      },
       "language": "en",
       "tags": [
         "会议论文",
@@ -1493,6 +1603,11 @@
       "date_basis": "paper_v1",
       "date_evidence": "https://arxiv.org/abs/2308.10144",
       "publisher": "AAAI 2024 主会 · Andrew Zhao et al.",
+      "conference": {
+        "name": "AAAI",
+        "year": 2024,
+        "track": "main"
+      },
       "language": "en",
       "tags": [
         "会议论文",
@@ -1519,6 +1634,11 @@
       "date_basis": "paper_v1",
       "date_evidence": "https://arxiv.org/abs/2406.11695",
       "publisher": "EMNLP 2024 主会 · Krista Opsahl-Ong et al.",
+      "conference": {
+        "name": "EMNLP",
+        "year": 2024,
+        "track": "main"
+      },
       "language": "en",
       "tags": [
         "会议论文",
@@ -1545,6 +1665,11 @@
       "date_basis": "paper_v1",
       "date_evidence": "https://arxiv.org/abs/2512.18746",
       "publisher": "ICML 2026 主会 · Guibin Zhang et al.",
+      "conference": {
+        "name": "ICML",
+        "year": 2026,
+        "track": "main"
+      },
       "language": "en",
       "tags": [
         "会议论文",
@@ -1571,6 +1696,11 @@
       "date_basis": "paper_v1",
       "date_evidence": "https://arxiv.org/abs/2508.04700",
       "publisher": "ICML 2026 主会 · Zeyi Sun et al.",
+      "conference": {
+        "name": "ICML",
+        "year": 2026,
+        "track": "main"
+      },
       "language": "en",
       "tags": [
         "会议论文",
@@ -1597,6 +1727,11 @@
       "date_basis": "paper_v1",
       "date_evidence": "https://arxiv.org/abs/2409.07429",
       "publisher": "ICML 2025 主会 · Zora Zhiruo Wang et al.",
+      "conference": {
+        "name": "ICML",
+        "year": 2025,
+        "track": "main"
+      },
       "language": "en",
       "tags": [
         "会议论文",
@@ -1623,6 +1758,11 @@
       "date_basis": "paper_v1",
       "date_evidence": "https://arxiv.org/abs/2602.10652",
       "publisher": "ICML 2026 主会 · Yongshi Ye et al.",
+      "conference": {
+        "name": "ICML",
+        "year": 2026,
+        "track": "main"
+      },
       "language": "en",
       "tags": [
         "会议论文",
@@ -1648,6 +1788,11 @@
       "date_basis": "paper_v1",
       "date_evidence": "https://arxiv.org/abs/2303.11366",
       "publisher": "NeurIPS 2023 主会 · Noah Shinn et al.",
+      "conference": {
+        "name": "NeurIPS",
+        "year": 2023,
+        "track": "main"
+      },
       "language": "en",
       "tags": [
         "会议论文",
@@ -1673,6 +1818,11 @@
       "date_basis": "paper_v1",
       "date_evidence": "https://arxiv.org/abs/2606.05922",
       "publisher": "EMNLP 2026 Findings · Wenbo Pan et al.",
+      "conference": {
+        "name": "EMNLP",
+        "year": 2026,
+        "track": "findings"
+      },
       "language": "en",
       "tags": [
         "会议论文",
@@ -1699,6 +1849,11 @@
       "date_basis": "paper_v1",
       "date_evidence": "https://arxiv.org/abs/2604.21725",
       "publisher": "EMNLP 2026 Findings · Wujiang Xu et al.",
+      "conference": {
+        "name": "EMNLP",
+        "year": 2026,
+        "track": "findings"
+      },
       "language": "en",
       "tags": [
         "会议论文",
@@ -1725,6 +1880,11 @@
       "date_basis": "paper_v1",
       "date_evidence": "https://arxiv.org/abs/2604.10923",
       "publisher": "ACL 2026 主会 · Zihao Cheng et al.",
+      "conference": {
+        "name": "ACL",
+        "year": 2026,
+        "track": "main"
+      },
       "language": "en",
       "tags": [
         "会议论文",
@@ -1751,6 +1911,11 @@
       "date_basis": "paper_v1",
       "date_evidence": "https://arxiv.org/abs/2606.04602",
       "publisher": "EMNLP 2026 Industry Track · Hejia Geng and Yuxuan Liu",
+      "conference": {
+        "name": "EMNLP",
+        "year": 2026,
+        "track": "industry"
+      },
       "language": "en",
       "tags": [
         "会议论文",
@@ -1777,6 +1942,11 @@
       "date_basis": "paper_v1",
       "date_evidence": "https://arxiv.org/abs/2602.07755",
       "publisher": "NeurIPS 2026 主会录用 · Yiming Xiong et al.",
+      "conference": {
+        "name": "NeurIPS",
+        "year": 2026,
+        "track": "main"
+      },
       "language": "en",
       "tags": [
         "会议论文",
@@ -1805,6 +1975,11 @@
       "date_basis": "paper_v1",
       "date_evidence": "https://arxiv.org/abs/2608.23041",
       "publisher": "NeurIPS 2026 主会录用 · Sungho Park et al.",
+      "conference": {
+        "name": "NeurIPS",
+        "year": 2026,
+        "track": "main"
+      },
       "language": "en",
       "tags": [
         "会议论文",
@@ -1832,6 +2007,11 @@
       "date_basis": "paper_v1",
       "date_evidence": "https://arxiv.org/abs/2410.07095",
       "publisher": "ICLR 2025 主会 · Jun Shern Chan et al.",
+      "conference": {
+        "name": "ICLR",
+        "year": 2025,
+        "track": "main"
+      },
       "language": "en",
       "tags": [
         "会议论文",
@@ -1858,6 +2038,11 @@
       "date_basis": "paper_v1",
       "date_evidence": "https://arxiv.org/abs/2407.18901",
       "publisher": "ACL 2024 主会 · Harsh Trivedi et al.",
+      "conference": {
+        "name": "ACL",
+        "year": 2024,
+        "track": "main"
+      },
       "language": "en",
       "tags": [
         "会议论文",
@@ -1884,6 +2069,11 @@
       "date_basis": "paper_v1",
       "date_evidence": "https://arxiv.org/abs/2410.10934",
       "publisher": "ICML 2025 主会 · Mingchen Zhuge et al.",
+      "conference": {
+        "name": "ICML",
+        "year": 2025,
+        "track": "main"
+      },
       "language": "en",
       "tags": [
         "会议论文",
@@ -1909,6 +2099,11 @@
       "date_basis": "paper_v1",
       "date_evidence": "https://arxiv.org/abs/2507.02554",
       "publisher": "NeurIPS 2025 主会 · Edan Toledo et al.",
+      "conference": {
+        "name": "NeurIPS",
+        "year": 2025,
+        "track": "main"
+      },
       "language": "en",
       "tags": [
         "会议论文",
@@ -1934,6 +2129,11 @@
       "date_basis": "paper_v1",
       "date_evidence": "https://arxiv.org/abs/2310.06770",
       "publisher": "ICLR 2024 主会 · Carlos E. Jimenez et al.",
+      "conference": {
+        "name": "ICLR",
+        "year": 2024,
+        "track": "main"
+      },
       "language": "en",
       "tags": [
         "会议论文",
@@ -1960,6 +2160,11 @@
       "date_basis": "paper_v1",
       "date_evidence": "https://arxiv.org/abs/2505.07782",
       "publisher": "NeurIPS 2025 Datasets and Benchmarks · Rushi Qiang et al.",
+      "conference": {
+        "name": "NeurIPS",
+        "year": 2025,
+        "track": "benchmarks"
+      },
       "language": "en",
       "tags": [
         "会议论文",
@@ -1985,6 +2190,11 @@
       "date_basis": "paper_v1",
       "date_evidence": "https://arxiv.org/abs/2510.27598",
       "publisher": "ICLR 2026 主会 · Yunze Wu et al.",
+      "conference": {
+        "name": "ICLR",
+        "year": 2026,
+        "track": "main"
+      },
       "language": "en",
       "tags": [
         "会议论文",
@@ -2011,6 +2221,11 @@
       "date_basis": "paper_v1",
       "date_evidence": "https://arxiv.org/abs/2310.01798",
       "publisher": "ICLR 2024 主会 · Jie Huang et al.",
+      "conference": {
+        "name": "ICLR",
+        "year": 2024,
+        "track": "main"
+      },
       "language": "en",
       "tags": [
         "会议论文",
@@ -2036,6 +2251,11 @@
       "date_basis": "paper_v1",
       "date_evidence": "https://arxiv.org/abs/2601.22436",
       "publisher": "ICML 2026 主会 · Weixiang Zhao et al.",
+      "conference": {
+        "name": "ICML",
+        "year": 2026,
+        "track": "main"
+      },
       "language": "en",
       "tags": [
         "会议论文",
@@ -2062,6 +2282,11 @@
       "date_basis": "paper_v1",
       "date_evidence": "https://arxiv.org/abs/2605.30621",
       "publisher": "EMNLP 2026 主会 · Minhua Lin et al.",
+      "conference": {
+        "name": "EMNLP",
+        "year": 2026,
+        "track": "main"
+      },
       "language": "en",
       "tags": [
         "会议论文",
@@ -2088,6 +2313,11 @@
       "date_basis": "paper_v1",
       "date_evidence": "https://arxiv.org/abs/2603.08640",
       "publisher": "ICLR 2026 RSI 工作坊 · 口头报告 · Ben Rank et al.",
+      "conference": {
+        "name": "ICLR",
+        "year": 2026,
+        "track": "workshop"
+      },
       "language": "en",
       "tags": [
         "会议论文",
@@ -2114,6 +2344,11 @@
       "date_basis": "paper_v1",
       "date_evidence": "https://arxiv.org/abs/2605.22505",
       "publisher": "NeurIPS 2026 主会录用 · Kai Tzu-iunn Ong et al.",
+      "conference": {
+        "name": "NeurIPS",
+        "year": 2026,
+        "track": "main"
+      },
       "language": "en",
       "tags": [
         "会议论文",

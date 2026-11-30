@@ -9,6 +9,13 @@ const categories = {
   "technical-guide": "技术方案",
   research: "研究论文",
 };
+const trackLabels = {
+  main: "主会",
+  findings: "Findings",
+  workshop: "工作坊",
+  benchmarks: "基准赛道",
+  industry: "行业赛道",
+};
 const dateLabels = {
   paper_v1: "预印本",
   released: "版本",
@@ -35,6 +42,11 @@ const form = document.querySelector("#filters");
 const libraryHeading = document.querySelector("#library");
 const query = document.querySelector("#query");
 const category = document.querySelector("#category");
+const paperFilterGroup = document.querySelector("#paper-filters");
+const conference = document.querySelector("#conference");
+const conferenceYear = document.querySelector("#conference-year");
+const conferenceTrack = document.querySelector("#conference-track");
+const paperFilters = [conference, conferenceYear, conferenceTrack];
 const results = document.querySelector("#results");
 const rowTemplate = document.querySelector("#result-template");
 const pickTemplate = document.querySelector("#pick-template");
@@ -181,12 +193,47 @@ function renderCategories() {
   category.replaceChildren(...options);
 }
 
+function renderPaperFilterOptions() {
+  const conferences = prepared
+    .filter(({ entry }) => entry.category === "research" && entry.conference)
+    .map(({ entry }) => entry.conference);
+  const names = [...new Set(conferences.map(({ name }) => name))].sort();
+  const years = [...new Set(conferences.map(({ year }) => year))].sort((a, b) => b - a);
+  const tracks = new Set(conferences.map(({ track }) => track));
+  conference.replaceChildren(
+    new Option("全部会议", ""),
+    ...names.map(name => new Option(name, name))
+  );
+  conferenceYear.replaceChildren(
+    new Option("全部年份", ""),
+    ...years.map(year => new Option(year, year))
+  );
+  conferenceTrack.replaceChildren(
+    new Option("全部赛道", ""),
+    ...Object.entries(trackLabels)
+      .filter(([track]) => tracks.has(track))
+      .map(([track, label]) => new Option(label, track))
+  );
+}
+
 function render({ updateUrl = false } = {}) {
   const term = query.value.trim();
   const selection = category.value || "all";
+  const showPaperFilters = selection === "research";
+  paperFilterGroup.hidden = !showPaperFilters;
+  paperFilterGroup.disabled = !showPaperFilters;
+  if (!showPaperFilters) {
+    for (const filter of paperFilters) filter.value = "";
+  }
+  const name = conference.value;
+  const year = conferenceYear.value;
+  const track = conferenceTrack.value;
   const words = normalize(term).split(" ").filter(Boolean);
   const matches = prepared.filter(({ entry, searchText }) =>
     (selection === "all" || entry.category === selection) &&
+    (!name || entry.conference?.name === name) &&
+    (!year || entry.conference?.year === Number(year)) &&
+    (!track || entry.conference?.track === track) &&
     words.every((word) => searchText.includes(word))
   );
   if (words.length) {
@@ -204,6 +251,10 @@ function render({ updateUrl = false } = {}) {
     else url.searchParams.delete("q");
     if (selection === "all") url.searchParams.delete("category");
     else url.searchParams.set("category", selection);
+    for (const filter of paperFilters) {
+      if (filter.value) url.searchParams.set(filter.name, filter.value);
+      else url.searchParams.delete(filter.name);
+    }
     url.hash = "library";
     if (url.href !== location.href) history.replaceState(null, "", url);
   }
@@ -214,6 +265,10 @@ function restoreFilters() {
   query.value = params.get("q") ?? "";
   const selection = params.get("category");
   category.value = Object.hasOwn(categories, selection) ? selection : "all";
+  for (const filter of paperFilters) {
+    filter.value = params.get(filter.name) ?? "";
+    if (filter.selectedIndex === -1) filter.value = "";
+  }
   render();
 }
 
@@ -243,6 +298,7 @@ async function loadCatalog(restoreFocus = false) {
     date.textContent = catalog.as_of;
     renderPicks();
     renderCategories();
+    renderPaperFilterOptions();
     restoreFilters();
     document.querySelector("#snapshot").hidden = false;
     form.hidden = false;
@@ -270,6 +326,7 @@ query.addEventListener("input", (event) => {
 query.addEventListener("compositionstart", () => clearTimeout(inputTimer));
 query.addEventListener("compositionend", queueFilters);
 category.addEventListener("change", applyFilters);
+for (const filter of paperFilters) filter.addEventListener("change", applyFilters);
 form.addEventListener("submit", (event) => {
   event.preventDefault();
   applyFilters();

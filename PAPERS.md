@@ -2,7 +2,7 @@
 
 截至 2026-11-30，论文分类收录 **53 篇**。本次新增 **42 篇**，其中 **37 篇**发表于或已获学术会议主会录用。
 
-[网页全部论文](https://pyramiding.github.io/awesome-rsi/?category=research#library) · [会议主会](https://pyramiding.github.io/awesome-rsi/?category=research&q=%E4%BC%9A%E8%AE%AE%E4%B8%BB%E4%BC%9A#library) · [Findings](https://pyramiding.github.io/awesome-rsi/?category=research&q=Findings#library) · [会议工作坊](https://pyramiding.github.io/awesome-rsi/?category=research&q=%E4%BC%9A%E8%AE%AE%E5%B7%A5%E4%BD%9C%E5%9D%8A#library) · [会议基准赛道](https://pyramiding.github.io/awesome-rsi/?category=research&q=%E4%BC%9A%E8%AE%AE%E5%9F%BA%E5%87%86%E8%B5%9B%E9%81%93#library) · [会议行业赛道](https://pyramiding.github.io/awesome-rsi/?category=research&q=%E4%BC%9A%E8%AE%AE%E8%A1%8C%E4%B8%9A%E8%B5%9B%E9%81%93#library)
+[网页全部论文](https://pyramiding.github.io/awesome-rsi/?category=research#library) · [主会](https://pyramiding.github.io/awesome-rsi/?category=research&track=main#library) · [Findings](https://pyramiding.github.io/awesome-rsi/?category=research&track=findings#library) · [工作坊](https://pyramiding.github.io/awesome-rsi/?category=research&track=workshop#library) · [基准赛道](https://pyramiding.github.io/awesome-rsi/?category=research&track=benchmarks#library) · [行业赛道](https://pyramiding.github.io/awesome-rsi/?category=research&track=industry#library)
 
 表内日期是 arXiv v1 提交日。论文标题优先链接会议论文集或官方议程。已进入议程并等待正式论文集发布的条目标为「录用」。工作坊口头报告按主办方公布的信息记录。 [ICLR 2026 RSI 工作坊录用名单](https://recursive-workshop.github.io/papers) · [NeurIPS 2026 官方论文与活动目录](https://neurips.cc/Downloads/2026)
 

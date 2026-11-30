@@ -12,6 +12,7 @@ CATEGORIES = {
     "implementation", "sharing", "technical-guide",
 }
 DATE_BASES = {"paper_v1", "released", "repo_created", "published", "event"}
+CONFERENCE_TRACKS = ("main", "findings", "workshop", "benchmarks", "industry")
 
 
 def require(condition, message):
@@ -22,6 +23,18 @@ def require(condition, message):
 def https_url(value):
     parts = urlsplit(value)
     return parts.scheme == "https" and bool(parts.hostname)
+
+
+def check_conference(entry):
+    item_id = entry["id"]
+    conference = entry["conference"]
+    require(entry["category"] == "research", f"{item_id}: conference outside research")
+    require(isinstance(conference, dict), f"{item_id}: invalid conference")
+    name = conference.get("name")
+    year = conference.get("year")
+    require(isinstance(name, str) and name.strip(), f"{item_id}: invalid conference name")
+    require(type(year) is int and 1000 <= year <= 9999, f"{item_id}: invalid conference year")
+    require(conference.get("track") in CONFERENCE_TRACKS, f"{item_id}: invalid conference track")
 
 
 def main():
@@ -44,6 +57,8 @@ def main():
         require(date.fromisoformat(entry["date"]) <= cutoff, f"{item_id}: date after cutoff")
         for field in ("title", "summary", "what_changes", "evidence_scope"):
             require(entry[field].strip(), f"{item_id}: missing {field}")
+        if "conference" in entry:
+            check_conference(entry)
         source_urls = [entry["date_evidence"], *entry.get("sources", {}).values()]
         if entry["category"] == "implementation":
             require("github" in entry, f"{item_id}: implementation without a code repository")

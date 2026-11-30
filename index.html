@@ -8,8 +8,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <link rel="canonical" href="https://pyramiding.github.io/awesome-rsi/">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="./assets/styles.css?v=5">
-  <script type="module" src="./assets/catalog.js?v=5"></script>
+  <link rel="stylesheet" href="./assets/styles.css?v=6">
+  <script type="module" src="./assets/catalog.js?v=6"></script>
   <title>Awesome RSI · 递归式自我改进资料库</title>
 </head>
 <body>
@@ -52,7 +52,7 @@
           <p id="snapshot" class="snapshot" hidden><strong id="total-resources"></strong> 条资料 <span aria-hidden="true">·</span> <strong id="total-code"></strong> 个代码入口 <span aria-hidden="true">·</span> 核对截至 <time id="as-of"></time></p>
         </div>
         <search>
-          <form id="filters" class="filters" action="./#library" method="get" hidden>
+          <form id="filters" class="filters" aria-labelledby="library" action="./#library" method="get" hidden>
             <div class="query-field">
               <label for="query">关键词</label>
               <input id="query" name="q" type="search" placeholder="例如 GEPA、问数、迁移" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">
@@ -62,12 +62,29 @@
               <select id="category" name="category"></select>
             </div>
             <button class="reset" type="reset">清除筛选</button>
+            <fieldset id="paper-filters" class="paper-filters" hidden disabled>
+              <legend>论文筛选</legend>
+              <div class="paper-filter-fields">
+                <div class="paper-filter-field">
+                  <label for="conference">会议</label>
+                  <select id="conference" name="conference"></select>
+                </div>
+                <div class="paper-filter-field">
+                  <label for="conference-year">会议年份</label>
+                  <select id="conference-year" name="year"></select>
+                </div>
+                <div class="paper-filter-field">
+                  <label for="conference-track">赛道</label>
+                  <select id="conference-track" name="track"></select>
+                </div>
+              </div>
+            </fieldset>
           </form>
         </search>
 
         <p id="loading" class="result-status" hidden>正在载入资料…</p>
         <p id="result-status" class="result-status" role="status"></p>
-        <p id="empty" class="empty" hidden>试试换个关键词，或清除筛选查看全部资料。</p>
+        <p id="empty" class="empty" hidden>试试调整关键词或筛选条件。</p>
         <div id="load-error" class="empty" hidden>
           <button id="retry" class="reset" type="button">重新加载</button>
           <a href="https://github.com/Pyramiding/awesome-rsi#readme">查看 GitHub 清单 <span aria-hidden="true">↗</span></a>
