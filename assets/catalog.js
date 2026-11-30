@@ -8,7 +8,9 @@ const categories = {
   sharing: "公开分享",
   "technical-guide": "技术方案",
   research: "研究论文",
+  community: "社区资料",
 };
+const pageSize = 12;
 const topicLabels = {
   training: "自训练与纠错",
   agents: "Agent 工作流与记忆",
@@ -57,6 +59,8 @@ const conferenceYear = document.querySelector("#conference-year");
 const conferenceTrack = document.querySelector("#conference-track");
 const paperFilters = [paperTopic, conference, conferenceYear, conferenceTrack];
 const results = document.querySelector("#results");
+const pagination = document.querySelector("#pagination");
+const pageLinks = document.querySelector("#page-links");
 const rowTemplate = document.querySelector("#result-template");
 const pickTemplate = document.querySelector("#pick-template");
 const detailTemplate = document.querySelector("#detail-template");
@@ -237,7 +241,71 @@ function renderPaperFilterOptions() {
   );
 }
 
-function render({ updateUrl = false } = {}) {
+function catalogUrl(term, selection) {
+  const url = new URL(location.href);
+  const params = { q: term, category: selection === "all" ? "" : selection };
+  for (const filter of paperFilters) params[filter.name] = filter.value;
+  for (const [key, value] of Object.entries(params)) {
+    if (value) url.searchParams.set(key, value);
+    else url.searchParams.delete(key);
+  }
+  url.hash = "library";
+  return url;
+}
+
+function urlForPage(baseUrl, page) {
+  const url = new URL(baseUrl);
+  if (page === 1) url.searchParams.delete("page");
+  else url.searchParams.set("page", page);
+  return url;
+}
+
+function pageItem(baseUrl, page, text, label, current = false) {
+  const item = document.createElement("li");
+  const control = document.createElement(page === null ? "span" : "a");
+  control.className = "page-control";
+  control.textContent = text;
+  if (page === null) {
+    item.setAttribute("aria-hidden", "true");
+  } else {
+    control.href = urlForPage(baseUrl, page).href;
+    control.dataset.page = page;
+    control.setAttribute("aria-label", label);
+    if (current) control.setAttribute("aria-current", "page");
+  }
+  item.append(control);
+  return item;
+}
+
+function renderPagination(baseUrl, page, totalPages) {
+  pagination.hidden = totalPages < 2;
+  if (pagination.hidden) {
+    pageLinks.replaceChildren();
+    return;
+  }
+
+  const firstNearby = Math.max(1, Math.min(page - 1, totalPages - 2));
+  const numbers = totalPages <= 5
+    ? Array.from({ length: totalPages }, (_, index) => index + 1)
+    : [...new Set([1, firstNearby, firstNearby + 1, firstNearby + 2, totalPages])];
+  const items = [pageItem(baseUrl, page > 1 ? page - 1 : null, "‹", "上一页")];
+  let previous = 0;
+  for (const number of numbers) {
+    if (number - previous > 1) {
+      const gap = document.createElement("li");
+      gap.className = "page-gap";
+      gap.setAttribute("aria-hidden", "true");
+      gap.textContent = "…";
+      items.push(gap);
+    }
+    items.push(pageItem(baseUrl, number, number, "第 " + number + " 页", number === page));
+    previous = number;
+  }
+  items.push(pageItem(baseUrl, page < totalPages ? page + 1 : null, "›", "下一页"));
+  pageLinks.replaceChildren(...items);
+}
+
+function render({ requestedPage = 1, historyAction } = {}) {
   const term = query.value.trim();
   const selection = category.value || "all";
   const showPaperFilters = selection === "research";
@@ -263,23 +331,23 @@ function render({ updateUrl = false } = {}) {
     const titleMatches = (item) => words.every((word) => item.title.includes(word));
     matches.sort((a, b) => Number(titleMatches(b)) - Number(titleMatches(a)));
   }
-  results.replaceChildren(...matches.map(row));
+  const totalPages = Math.ceil(matches.length / pageSize);
+  const page = Math.min(requestedPage, Math.max(1, totalPages));
+  const start = (page - 1) * pageSize;
+  results.replaceChildren(...matches.slice(start, start + pageSize).map(row));
   empty.hidden = matches.length > 0;
   const scope = selection === "all" ? "" : categories[selection] + " · ";
-  status.textContent = scope + "找到 " + matches.length + " 条资料";
+  const progress = totalPages > 1 ? " · 第 " + page + " / " + totalPages + " 页" : "";
+  status.textContent = scope + "找到 " + matches.length + " 条资料" + progress;
 
-  if (updateUrl) {
-    const url = new URL(location.href);
-    if (term) url.searchParams.set("q", term);
-    else url.searchParams.delete("q");
-    if (selection === "all") url.searchParams.delete("category");
-    else url.searchParams.set("category", selection);
-    for (const filter of paperFilters) {
-      if (filter.value) url.searchParams.set(filter.name, filter.value);
-      else url.searchParams.delete(filter.name);
+  const baseUrl = catalogUrl(term, selection);
+  renderPagination(baseUrl, page, totalPages);
+  if (historyAction) {
+    const url = urlForPage(baseUrl, page);
+    if (url.href !== location.href) {
+      if (historyAction === "push") history.pushState(null, "", url);
+      else history.replaceState(null, "", url);
     }
-    url.hash = "library";
-    if (url.href !== location.href) history.replaceState(null, "", url);
   }
 }
 
@@ -292,12 +360,13 @@ function restoreFilters() {
     filter.value = params.get(filter.name) ?? "";
     if (filter.selectedIndex === -1) filter.value = "";
   }
-  render();
+  const page = Number(params.get("page"));
+  render({ requestedPage: Number.isSafeInteger(page) && page > 0 ? page : 1 });
 }
 
 function applyFilters() {
   clearTimeout(inputTimer);
-  render({ updateUrl: true });
+  render({ historyAction: "replace" });
 }
 
 function queueFilters() {
@@ -334,6 +403,7 @@ async function loadCatalog(restoreFocus = false) {
     console.error(error);
     form.hidden = true;
     results.replaceChildren();
+    pagination.hidden = true;
     empty.hidden = true;
     status.textContent = "资料暂时加载失败。";
     loadError.hidden = false;
@@ -357,6 +427,17 @@ query.addEventListener("compositionstart", () => clearTimeout(inputTimer));
 query.addEventListener("compositionend", queueFilters);
 category.addEventListener("change", applyFilters);
 for (const filter of paperFilters) filter.addEventListener("change", applyFilters);
+pagination.addEventListener("click", (event) => {
+  if (event.defaultPrevented || event.button !== 0 ||
+    event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  const link = event.target.closest("a[data-page]");
+  if (!link) return;
+  event.preventDefault();
+  clearTimeout(inputTimer);
+  render({ requestedPage: Number(link.dataset.page), historyAction: "push" });
+  libraryHeading.focus({ preventScroll: true });
+  libraryHeading.scrollIntoView();
+});
 form.addEventListener("submit", (event) => {
   event.preventDefault();
   applyFilters();

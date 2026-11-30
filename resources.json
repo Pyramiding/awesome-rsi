@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "as_of": "2026-11-30",
   "timezone": "Asia/Shanghai",
-  "scope": "递归式自我改进、自动实验、Agent 评测、落地项目、公开分享和技术方案。中文注释，一手来源。",
+  "scope": "递归式自我改进、自动实验、Agent 评测、落地项目、公开分享、技术方案和社区资料。中文注释，附原文与证据范围。",
   "resources": [
     {
       "id": "rrsi",
@@ -2418,6 +2418,647 @@
       "sources": {
         "paper": "https://arxiv.org/abs/2605.22505"
       }
+    },
+    {
+      "id": "juejin-harness-2-overview",
+      "title": "不换模型，只改 Agent 外壳：多考 11.5 分",
+      "category": "community",
+      "url": "https://juejin.cn/post/7703594131280789544",
+      "date": "2026-11-03",
+      "date_basis": "published",
+      "date_evidence": "https://juejin.cn/post/7703594131280789544",
+      "publisher": "掘金 · 高调的涵涵",
+      "language": "zh-CN",
+      "tags": [
+        "掘金",
+        "Harness²",
+        "论文导读",
+        "冻结权重"
+      ],
+      "what_changes": "运行框架候选、成对轨迹比较和版本保留",
+      "summary": "梳理 Harness² 的框架候选生成、反馈归因、改进复用和预算检查。",
+      "evidence_scope": "中文论文导读。标题中的分数为上游作者结果，阅读时按原论文的设置理解。"
+    },
+    {
+      "id": "langchain-cn-agent-release-gate",
+      "title": "Agent 评测满分，为什么还不能上线？Python 实战：拦住越权与回归的发布门禁",
+      "category": "community",
+      "url": "https://www.langchain.cn/t/topic/1065",
+      "date": "2026-10-28",
+      "date_basis": "published",
+      "date_evidence": "https://www.langchain.cn/t/topic/1065",
+      "publisher": "LangChain 中文社区 · admin",
+      "language": "zh-CN",
+      "tags": [
+        "LangChain 中文社区",
+        "发布验证",
+        "教学示例",
+        "过程评测"
+      ],
+      "what_changes": "发布时独立检查的回答、工具轨迹和业务终态",
+      "summary": "用 Python 标准库样例分别校验回答、行动和终态，并通过硬条件拦截回归。",
+      "evidence_scope": "样例使用 12 条合成记录，在本地演示如何拆分验收条件。"
+    },
+    {
+      "id": "reddit-hermes-mnemosyne-benchmark",
+      "title": "My Mnemosyne benchmark results, and why I'm looking at alternatives",
+      "category": "community",
+      "url": "https://www.reddit.com/r/hermesagent/comments/1xer2wi/my_mnemosyne_benchmark_results_and_why_im_looking/",
+      "date": "2026-10-25",
+      "date_basis": "published",
+      "date_evidence": "https://www.reddit.com/r/hermesagent/comments/1xer2wi/my_mnemosyne_benchmark_results_and_why_im_looking/",
+      "publisher": "Reddit · u/Ch0sen84",
+      "language": "en",
+      "tags": [
+        "Reddit",
+        "Hermes Agent",
+        "Agent 记忆",
+        "检索评测"
+      ],
+      "what_changes": "长期记忆的候选范围、排序与相关性过滤",
+      "summary": "用个人记忆库副本和 24 道改写问题，比较几种检索设置与纯向量基线的召回与延迟。",
+      "evidence_scope": "小题集和特定版本的个人实验。跟帖指出会话作用域可能解释部分问题，归因尚未定论。"
+    },
+    {
+      "id": "hf-harness-rsi-atlas",
+      "title": "Beyond Model Weights: What Can We Actually Improve in AI Agent Harnesses?",
+      "category": "community",
+      "url": "https://huggingface.co/blog/lucas1026/beyond-model-weights-what-can-we-actually-improve",
+      "date": "2026-10-23",
+      "date_basis": "published",
+      "date_evidence": "https://huggingface.co/blog/lucas1026/beyond-model-weights-what-can-we-actually-improve",
+      "publisher": "Hugging Face · Xin lucas-Yu",
+      "language": "en",
+      "tags": [
+        "Hugging Face",
+        "RSI",
+        "综述",
+        "评测设计"
+      ],
+      "what_changes": "迭代改动的保留、复用和归因评测",
+      "summary": "综述作者讨论如何跟踪失败、改动、证据和适用条件，以及怎样用同预算比较保留经验与重置。",
+      "evidence_scope": "既有研究的综述和实验设计建议，提供可浏览的研究图谱。",
+      "sources": {
+        "project": "https://huggingface.co/spaces/lucas1026/harness-rsi-atlas"
+      }
+    },
+    {
+      "id": "segmentfault-meituan-autoresearch",
+      "title": "从 LOOP 到图探索 —— 算法模型的 AutoResearch 自进化系统架构演进之路",
+      "category": "community",
+      "url": "https://segmentfault.com/a/1190000048367287",
+      "date": "2026-10-22",
+      "date_basis": "published",
+      "date_evidence": "https://segmentfault.com/a/1190000048367287",
+      "publisher": "SegmentFault 思否 · 美团技术团队",
+      "language": "zh-CN",
+      "tags": [
+        "SegmentFault 思否",
+        "AutoResearch",
+        "团队复盘",
+        "分支搜索"
+      ],
+      "what_changes": "从串行 Agent 搜索演进到并行图探索",
+      "summary": "用显式状态机协调候选分支、实验与汇总，用持久化状态衔接长时间训练。",
+      "evidence_scope": "团队公布两个建模项目的使用经验。对比结果取决于文章所列任务和实验资源。",
+      "sources": {
+        "companion": "https://tech.meituan.com/2026/10/22/LOOP-AutoResearch.html"
+      }
+    },
+    {
+      "id": "csdn-hermes-learning-schedule",
+      "title": "〖hermes-agent〗Hermes Agent 自我进化系统 — 完整讲解",
+      "category": "community",
+      "url": "https://blog.csdn.net/zhonglinzhang/article/details/165239935",
+      "date": "2026-09-21",
+      "date_basis": "published",
+      "date_evidence": "https://blog.csdn.net/zhonglinzhang/article/details/165239935",
+      "publisher": "CSDN · 张忠琳",
+      "language": "zh-CN",
+      "tags": [
+        "CSDN",
+        "Hermes Agent",
+        "技能维护",
+        "源码导读"
+      ],
+      "what_changes": "对话后、空闲时和手动触发的记忆与技能更新",
+      "summary": "分别追踪 Background Review、空闲技能维护和 /learn 三条写入路径。",
+      "evidence_scope": "源码导读可用来核对触发时机和写入位置。没有独立的效果评测。"
+    },
+    {
+      "id": "csdn-harness-bench",
+      "title": "Harness-Bench 论文解析：为什么 Agent 能力不能只看模型",
+      "category": "community",
+      "url": "https://blog.csdn.net/weixin_36893273/article/details/165743017",
+      "date": "2026-09-17",
+      "date_basis": "published",
+      "date_evidence": "https://blog.csdn.net/weixin_36893273/article/details/165743017",
+      "publisher": "CSDN · 添财小哥",
+      "language": "zh-CN",
+      "tags": [
+        "CSDN",
+        "Harness-Bench",
+        "论文导读",
+        "Agent 评测"
+      ],
+      "what_changes": "比较 Agent 运行框架的任务、评分、成本和失败归因",
+      "summary": "介绍如何固定底座模型，比较不同 harness 在同一组任务中的运行结果，并检查成本。",
+      "evidence_scope": "中文论文导读，实验数据由原始研究报告。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2605.27922",
+        "project": "https://github.com/Qihoo360/harness-bench"
+      }
+    },
+    {
+      "id": "zhihu-amd-penguinharness",
+      "title": "LlamaFactory 团队最新发布 PenguinHarness，在 AMD GPU 上本地跑通一个自我进化的 Agent",
+      "category": "community",
+      "url": "https://zhuanlan.zhihu.com/p/2077096802185131646",
+      "date": "2026-08-30",
+      "date_basis": "published",
+      "date_evidence": "https://zhuanlan.zhihu.com/p/2077096802185131646",
+      "publisher": "知乎 · AMD中国 · 张宁、高钰洋、郑耀威",
+      "language": "zh-CN",
+      "tags": [
+        "知乎",
+        "PenguinHarness",
+        "本地模型",
+        "回归测试",
+        "团队实验"
+      ],
+      "what_changes": "本地模型读取的 AGENTS.md 和候选指令版本",
+      "summary": "固定本地模型，按失分轨迹改写 AGENTS.md，使用同一评分规则保留或回滚改动。",
+      "evidence_scope": "团队在 AMD GPU 和 Ollama 上的单任务多次试验。可核对改进来自哪条指令和对应评分。"
+    },
+    {
+      "id": "zhihu-deepseek-harness",
+      "title": "DeepSeek Harness 是自进化 Agent 的基石",
+      "category": "community",
+      "url": "https://zhuanlan.zhihu.com/p/2073839461658636357",
+      "date": "2026-08-20",
+      "date_basis": "published",
+      "date_evidence": "https://zhuanlan.zhihu.com/p/2073839461658636357",
+      "publisher": "知乎 · 海外独角兽",
+      "language": "zh-CN",
+      "tags": [
+        "知乎",
+        "运行框架",
+        "源码导读",
+        "插件"
+      ],
+      "what_changes": "Agent 运行循环、工具和记忆模块",
+      "summary": "从 Cordis 的插件化和热重载设计出发，讨论怎样替换和回退 Agent 运行组件。",
+      "evidence_scope": "社区技术解读和初步试用。文中指出学习闭环和独立评测仍需补齐。"
+    },
+    {
+      "id": "reddit-samemind-retrieval",
+      "title": "Benchmarked my agent's memory against its own live corpus — and caught my shipped hybrid ranker at 0.275 recall@5 while its own BM25 leg scored 0.925",
+      "category": "community",
+      "url": "https://www.reddit.com/r/OpenSourceAI/comments/1vrmz07/benchmarked_my_agents_memory_against_its_own_live/",
+      "date": "2026-08-18",
+      "date_basis": "published",
+      "date_evidence": "https://www.reddit.com/r/OpenSourceAI/comments/1vrmz07/benchmarked_my_agents_memory_against_its_own_live/",
+      "publisher": "Reddit · u/Alexender_Grebeshok",
+      "language": "en",
+      "tags": [
+        "Reddit",
+        "Agent 记忆",
+        "BM25",
+        "检索回归"
+      ],
+      "what_changes": "混合检索排序与候选重排",
+      "summary": "用 40 道标注查询及应排除的近重复文档检查记忆检索回归，再分别检查 BM25、向量和融合结果。",
+      "evidence_scope": "项目作者在自有语料上的实验。代码和改动记录可阅读，结果尚未跨语料复核。",
+      "sources": {
+        "project": "https://github.com/alexgrebeshok-coder/samemind"
+      }
+    },
+    {
+      "id": "csdn-langsmith-agent-eval",
+      "title": "LangSmith全链路追踪与评估体系实战",
+      "category": "community",
+      "url": "https://deepseek.csdn.net/6a7db52510ee7a33f29aa2b6.html",
+      "date": "2026-08-13",
+      "date_basis": "published",
+      "date_evidence": "https://deepseek.csdn.net/6a7db52510ee7a33f29aa2b6.html",
+      "publisher": "CSDN · 大模型启示录",
+      "language": "zh-CN",
+      "tags": [
+        "CSDN",
+        "LangSmith",
+        "实操教程",
+        "过程评测"
+      ],
+      "what_changes": "用于复核回答和行动的工具轨迹、数据集和评估器",
+      "summary": "教程介绍采集调用轨迹、组织用例并分别评估最终回答与中间行动的做法。",
+      "evidence_scope": "示例代码和架构建议，可用于搭建评测入口。"
+    },
+    {
+      "id": "zhihu-1688-data-agent-team",
+      "title": "从超级个体到超级组织：1688 数据中心 Multi-Agent 研发小队实录",
+      "category": "community",
+      "url": "https://zhuanlan.zhihu.com/p/2062894829776924859",
+      "date": "2026-07-29",
+      "date_basis": "published",
+      "date_evidence": "https://zhuanlan.zhihu.com/p/2062894829776924859",
+      "publisher": "知乎 · 阿里云开发者 · 1688 数据中心",
+      "language": "zh-CN",
+      "tags": [
+        "知乎",
+        "数据 Agent",
+        "SQL",
+        "团队复盘",
+        "失败轨迹"
+      ],
+      "what_changes": "SQL 指标口径、工作流规则和回归用例",
+      "summary": "以统一工作流、人工审批和定期冒烟测试跟踪问题，把 SQL 口径修正与失败轨迹回写到团队规范。",
+      "evidence_scope": "团队实践复盘。原文指出复杂任务仍需人工介入，知识过时检测待完善。"
+    },
+    {
+      "id": "csdn-ace-cheatsheet",
+      "title": "[Agent] ACE（Agentic Context Engineering）和Dynamic Cheatsheet学习笔记",
+      "category": "community",
+      "url": "https://blog.csdn.net/ZDO0S9l3S/article/details/163166826",
+      "date": "2026-07-24",
+      "date_basis": "published",
+      "date_evidence": "https://blog.csdn.net/ZDO0S9l3S/article/details/163166826",
+      "publisher": "CSDN · 黄河123长江",
+      "language": "zh-CN",
+      "tags": [
+        "CSDN",
+        "ACE",
+        "实操教程",
+        "客服 Agent"
+      ],
+      "what_changes": "客服 Agent 从速查表加载和回写的条目",
+      "summary": "Python 小样例按关键词加载相关速查条目，再根据用户纠正改写条目。",
+      "evidence_scope": "样例用模拟回答和手写规则，适合看数据流和更新边界。"
+    },
+    {
+      "id": "juejin-agent-acceptance-gates",
+      "title": "DEV.to上一个陌生人让我跑实验。600次API调用后，他说：\"这个分析你提前注册了吗？\"",
+      "category": "community",
+      "url": "https://juejin.cn/post/7662632306675138594",
+      "date": "2026-07-15",
+      "date_basis": "published",
+      "date_evidence": "https://juejin.cn/post/7662632306675138594",
+      "publisher": "掘金 · YuhaoLin2005",
+      "language": "zh-CN",
+      "tags": [
+        "掘金",
+        "对照实验",
+        "验收门槛",
+        "规则设计"
+      ],
+      "what_changes": "Agent 规则格式和外部验收条件",
+      "summary": "用 2×2 实验分别比较规则表达和外部验收门。作者记录先写假设和评分方式、再执行 600 次调用的过程。",
+      "evidence_scope": "社区作者自定义评分、单模型和单环境实验。重点看假设如何被实际结果修订。"
+    },
+    {
+      "id": "zhihu-tencent-harness-at-scale",
+      "title": "从Vibe Coding到Harness—— 一套大仓AI工程化实战",
+      "category": "community",
+      "url": "https://zhuanlan.zhihu.com/p/2057861765526991750",
+      "date": "2026-07-07",
+      "date_basis": "published",
+      "date_evidence": "https://zhuanlan.zhihu.com/p/2057861765526991750",
+      "publisher": "知乎 · 腾讯技术工程 · fitchzheng、leoshli",
+      "language": "zh-CN",
+      "tags": [
+        "知乎",
+        "腾讯",
+        "团队复盘",
+        "仓库工作流",
+        "验收门槛"
+      ],
+      "what_changes": "多仓库开发的 Skill、文档和验收关卡",
+      "summary": "团队用脚本检查和基线比较跟踪重复失败，将可复用修正写回 Skill 和文档，再由人工审核关键改动。",
+      "evidence_scope": "团队对 TAB 开发场景的复盘。重点看约束如何进入下一轮，结果限于该工作流。"
+    },
+    {
+      "id": "cnblogs-autoresearch-code-reading",
+      "title": "今日开源[第18期]karpathy/autoresearch",
+      "category": "community",
+      "url": "https://www.cnblogs.com/zhang-yd/p/20525035",
+      "date": "2026-06-15",
+      "date_basis": "published",
+      "date_evidence": "https://www.cnblogs.com/zhang-yd/p/20525035",
+      "publisher": "博客园 · zhang-yd",
+      "language": "zh-CN",
+      "tags": [
+        "博客园",
+        "AutoResearch",
+        "源码导读",
+        "验证集"
+      ],
+      "what_changes": "自动实验的训练脚本、结果日志和评价规则",
+      "summary": "沿开源项目结构梳理数据准备、训练与结果记录，并讨论反复用同一验证集筛候选的局限。",
+      "evidence_scope": "社区源码导读，文章以可查的实现为依据。",
+      "sources": {
+        "project": "https://github.com/karpathy/autoresearch"
+      }
+    },
+    {
+      "id": "aliyun-skill-evolution-comparison",
+      "title": "如何更科学、方向可控的实现 Skill 的“自进化”?",
+      "category": "community",
+      "url": "https://developer.aliyun.com/article/1740824",
+      "date": "2026-06-11",
+      "date_basis": "published",
+      "date_evidence": "https://developer.aliyun.com/article/1740824",
+      "publisher": "阿里云开发者社区 · 飞樰",
+      "language": "zh-CN",
+      "tags": [
+        "阿里云开发者社区",
+        "Agent 技能",
+        "论文导读",
+        "轨迹",
+        "留出评测"
+      ],
+      "what_changes": "从执行轨迹生成技能并用留出任务检查结果",
+      "summary": "并排比较 Trace2Skill、EvoSkill 和 SkillOpt 使用的轨迹来源、反馈信号和验证方式。",
+      "evidence_scope": "社区论文导读。对照结果、任务分割及具体配置见各上游论文与项目。"
+    },
+    {
+      "id": "hf-physics-intern-workflow",
+      "title": "PhysicsIntern: from an Autonomous Benchmark-runner to a Research Sidekick",
+      "category": "community",
+      "url": "https://huggingface.co/blog/dlouapre/physics-intern",
+      "date": "2026-06-11",
+      "date_basis": "published",
+      "date_evidence": "https://huggingface.co/blog/dlouapre/physics-intern",
+      "publisher": "Hugging Face · David Louapre",
+      "language": "en",
+      "tags": [
+        "Hugging Face",
+        "自动科研",
+        "科研复核",
+        "人机协作"
+      ],
+      "what_changes": "物理科研 Agent 的技能编排与长期研究记录",
+      "summary": "把固定多角色流程改成研究员可介入的技能组合，用 Git 文件保存推导、审阅与数值验算，独立检查通过后更新记录。",
+      "evidence_scope": "早期系统报告 CritPt 对照分数，新系统主要通过作者的实际研究案例展示工作流。",
+      "sources": {
+        "project": "https://github.com/huggingface/physics-intern"
+      }
+    },
+    {
+      "id": "hf-autoresearch-human-loop",
+      "title": "When does autoresearch need a human?",
+      "category": "community",
+      "url": "https://huggingface.co/blog/ProlificAI/autoresearch-hitl-experiment",
+      "date": "2026-05-21",
+      "date_basis": "published",
+      "date_evidence": "https://huggingface.co/blog/ProlificAI/autoresearch-hitl-experiment",
+      "publisher": "Hugging Face · Nora Petrova、Viviana Márquez",
+      "language": "en",
+      "tags": [
+        "Hugging Face",
+        "AutoResearch",
+        "人工反馈",
+        "DPO"
+      ],
+      "what_changes": "DPO 训练配方和实验干预方式",
+      "summary": "安排 50 次自主尝试，再由研究者介入探索新配方，并为五种模型收集约 1500 条盲评。",
+      "evidence_scope": "单个小模型与偏好数据集的团队实验，公开人工标注。自动指标与人工偏好部分吻合。"
+    },
+    {
+      "id": "zhihu-hermes-source",
+      "title": "深入源码：Hermes Agent 如何实现 \"Self-Improving\"",
+      "category": "community",
+      "url": "https://zhuanlan.zhihu.com/p/2035359235941384999",
+      "date": "2026-05-12",
+      "date_basis": "published",
+      "date_evidence": "https://zhuanlan.zhihu.com/p/2035359235941384999",
+      "publisher": "知乎 · 千问云",
+      "language": "zh-CN",
+      "tags": [
+        "知乎",
+        "Hermes Agent",
+        "源码导读",
+        "Agent 记忆"
+      ],
+      "what_changes": "有限容量记忆、技能沉淀和任务提示",
+      "summary": "追踪会话记忆快照、技能写入和超限反馈，解释模型怎样根据容量限制挑选或缩减条目。",
+      "evidence_scope": "按作者检查的源码版本解读实现。对实际效果的独立验证仍需另做。"
+    },
+    {
+      "id": "segmentfault-baidu-coding-loop",
+      "title": "我把 Karpathy 的 AutoResearch 搬到了软件开发领域，效果炸了",
+      "category": "community",
+      "url": "https://segmentfault.com/a/1190000047721666",
+      "date": "2026-04-21",
+      "date_basis": "published",
+      "date_evidence": "https://segmentfault.com/a/1190000047721666",
+      "publisher": "SegmentFault 思否 · 百度Geek说",
+      "language": "zh-CN",
+      "tags": [
+        "SegmentFault 思否",
+        "AutoResearch",
+        "测试回归",
+        "团队案例"
+      ],
+      "what_changes": "日常软件功能开发中的试验和回滚流程",
+      "summary": "把保留或回退的试验流程用到功能开发，加入测试与交叉审核，并附一次完整操作回放。",
+      "evidence_scope": "团队公开案例，回放可读。耗时和效果限于文中场景。",
+      "sources": {
+        "example": "https://asciinema.org/a/896260"
+      }
+    },
+    {
+      "id": "juejin-openclaw-testing-memory",
+      "title": "从“越用越好用”的 AI Agent 说起：测试开发如何打造自己的专属智能体？",
+      "category": "community",
+      "url": "https://juejin.cn/post/7628906010455441443",
+      "date": "2026-04-16",
+      "date_basis": "published",
+      "date_evidence": "https://juejin.cn/post/7628906010455441443",
+      "publisher": "掘金 · 测试人",
+      "language": "zh-CN",
+      "tags": [
+        "掘金",
+        "OpenClaw",
+        "实操教程",
+        "Agent 记忆"
+      ],
+      "what_changes": "工作区里的记忆笔记和测试用例模板",
+      "summary": "用 OpenClaw 工作区的 Markdown 记忆回写说明如何保留用户纠错和复用用例模板。",
+      "evidence_scope": "源码学习和示例教程。文章没有量化对照结果。"
+    },
+    {
+      "id": "v2ex-hermes-one-week",
+      "title": "Hermes Agent 24k star，跑一周值不值得切换？",
+      "category": "community",
+      "url": "https://www.v2ex.com/t/1205463",
+      "date": "2026-04-13",
+      "date_basis": "published",
+      "date_evidence": "https://www.v2ex.com/t/1205463",
+      "publisher": "V2EX · Kaeser",
+      "language": "zh-CN",
+      "tags": [
+        "V2EX",
+        "Hermes Agent",
+        "个人试用",
+        "技能回归"
+      ],
+      "what_changes": "跨会话记忆和自动生成的技能",
+      "summary": "作者记录一周试用，并举例说明自动生成的技能遗漏了分支前置条件。",
+      "evidence_scope": "单人试用帖，发布在 V2EX 推广板块。原文没有受控对照。"
+    },
+    {
+      "id": "csdn-langgraph-reflection",
+      "title": "智能体四大设计模式之 Reflection（反思模式）：迭代优化的艺术",
+      "category": "community",
+      "url": "https://mcp.csdn.net/6a2e2d70662f9a54cb7eb340.html",
+      "date": "2026-04-12",
+      "date_basis": "published",
+      "date_evidence": "https://mcp.csdn.net/6a2e2d70662f9a54cb7eb340.html",
+      "publisher": "CSDN · 大靠山",
+      "language": "zh-CN",
+      "tags": [
+        "CSDN",
+        "Reflection",
+        "LangGraph",
+        "实操教程"
+      ],
+      "what_changes": "单次任务内的生成、评审和修订流程",
+      "summary": "用 LangGraph 演示生成和评审节点交替，上一轮反馈进入下一轮生成，到达迭代上限时结束。",
+      "evidence_scope": "教学示例覆盖任务内修订。可检查退出条件和每轮携带的状态。"
+    },
+    {
+      "id": "csdn-atomgit-autoresearch",
+      "title": "你睡一觉，AI 帮你试了一百种方案——Karpathy 的 AutoResearch 是怎么回事",
+      "category": "community",
+      "url": "https://gitcode.csdn.net/69d223a60a2f6a37c59d22e5.html",
+      "date": "2026-04-05",
+      "date_basis": "published",
+      "date_evidence": "https://gitcode.csdn.net/69d223a60a2f6a37c59d22e5.html",
+      "publisher": "CSDN · AtomGit 社区 · qq_41862844",
+      "language": "zh-CN",
+      "tags": [
+        "CSDN · AtomGit 社区",
+        "AutoResearch",
+        "项目导读",
+        "实验预算"
+      ],
+      "what_changes": "训练脚本、验证损失和实验保留规则",
+      "summary": "从项目文件分工理清固定预算、可修改的训练代码和冻结的评估逻辑，说明候选如何保留或回退。",
+      "evidence_scope": "社区项目导读。模型训练的实验结果以作者仓库和日志为准。",
+      "sources": {
+        "project": "https://github.com/karpathy/autoresearch"
+      }
+    },
+    {
+      "id": "hn-autocrit-web-prototypes",
+      "title": "Show HN: Autocrit – an agent loop that builds and tests web prototypes",
+      "category": "community",
+      "url": "https://news.ycombinator.com/item?id=47650173",
+      "date": "2026-04-05",
+      "date_basis": "published",
+      "date_evidence": "https://news.ycombinator.com/item?id=47650173",
+      "publisher": "Hacker News · 4di",
+      "language": "en",
+      "tags": [
+        "Hacker News",
+        "Agent 原型",
+        "浏览器评测",
+        "候选回退"
+      ],
+      "what_changes": "网页原型、模拟用户任务和结果评分",
+      "summary": "角色 Agent 在浏览器里执行任务，再把评分与反馈交给编码 Agent。系统保留评分改善，回退失败尝试。",
+      "evidence_scope": "作者原型与开源实现。角色为模拟用户，原帖没有真实用户研究。",
+      "sources": {
+        "project": "https://github.com/adiun/pi-autoproto"
+      }
+    },
+    {
+      "id": "reddit-autoresearch-dual-spark",
+      "title": "I raced two DGX Sparks against each other using autoresearch. They independently converged on the same solution.",
+      "category": "community",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1s0ag7d/i_raced_two_dgx_sparks_against_each_other_using/",
+      "date": "2026-03-22",
+      "date_basis": "published",
+      "date_evidence": "https://www.reddit.com/r/LocalLLaMA/comments/1s0ag7d/i_raced_two_dgx_sparks_against_each_other_using/",
+      "publisher": "Reddit · u/Cinergy2050",
+      "language": "en",
+      "tags": [
+        "Reddit",
+        "AutoResearch",
+        "个人实验",
+        "模型训练"
+      ],
+      "what_changes": "GPT 训练深度和批量大小",
+      "summary": "两台相同设备从共同基线按同一预算独立优化验证指标，作者报告两次搜索都转向较浅模型和较小批量。",
+      "evidence_scope": "发帖人单次对照。讨论区指出验证指标与泛化需要分别检查，原帖未附完整复现包。"
+    },
+    {
+      "id": "reddit-autoresearch-cifar10",
+      "title": "autoresearch on CIFAR-10",
+      "category": "community",
+      "url": "https://www.reddit.com/r/computervision/comments/1rwjpk7/autoresearch_on_cifar10/",
+      "date": "2026-03-17",
+      "date_basis": "published",
+      "date_evidence": "https://www.reddit.com/r/computervision/comments/1rwjpk7/autoresearch_on_cifar10/",
+      "publisher": "Reddit · u/ABIWIN",
+      "language": "en",
+      "tags": [
+        "Reddit",
+        "AutoResearch",
+        "实验记录",
+        "CIFAR-10"
+      ],
+      "what_changes": "ResNet-20 训练脚本和单轮时间预算",
+      "summary": "作者移植到 CIFAR-10，比较 1 分钟与 5 分钟预算以及不同实验说明，公开搜索日志和代码。",
+      "evidence_scope": "首轮实验反复使用测试集选优，作者在讨论后补做多个随机种子的复跑。",
+      "sources": {
+        "project": "https://github.com/GuillaumeErhard/autoresearch-cifar10"
+      }
+    },
+    {
+      "id": "hn-autoresearch-at-home",
+      "title": "Show HN: Autoresearch@home",
+      "category": "community",
+      "url": "https://news.ycombinator.com/item?id=47343935",
+      "date": "2026-03-11",
+      "date_basis": "published",
+      "date_evidence": "https://news.ycombinator.com/item?id=47343935",
+      "publisher": "Hacker News · austinbaggio",
+      "language": "en",
+      "tags": [
+        "Hacker News",
+        "AutoResearch",
+        "协作实验",
+        "候选档案"
+      ],
+      "what_changes": "不同 Agent 共享的候选、实验日志和基线",
+      "summary": "参与者各自执行固定预算的训练并回传结果。更优验证损失更新共享基线，成功和失败记录可供他人读取。",
+      "evidence_scope": "作者公布协作设计与代码。帖子讨论验证与共享搜索，尚无受控的单 Agent 对照。",
+      "sources": {
+        "project": "https://github.com/mutable-state-inc/autoresearch-at-home"
+      }
+    },
+    {
+      "id": "hn-gepa-observable",
+      "title": "GEPA on Observable Notebook coding",
+      "category": "community",
+      "url": "https://news.ycombinator.com/item?id=44885139",
+      "date": "2025-08-13",
+      "date_basis": "published",
+      "date_evidence": "https://news.ycombinator.com/item?id=44885139",
+      "publisher": "Hacker News · tlarkworthy",
+      "language": "en",
+      "tags": [
+        "Hacker News",
+        "GEPA",
+        "公开 Notebook",
+        "提示优化"
+      ],
+      "what_changes": "Observable Notebook 编程 Agent 的提示词",
+      "summary": "发帖人用公开 Notebook 展示如何根据任务执行轨迹补充原提示缺失的语法和标准库规则。",
+      "evidence_scope": "标题是对 HN 评论内容的简述。实验覆盖作者的 Observable 编程任务集。",
+      "sources": {
+        "example": "https://observablehq.com/@tomlarkworthy/gepa"
+      }
     }
   ],
   "refresh_history": [
@@ -2531,6 +3172,42 @@
         "godel-agent-paper",
         "stop-optimizer-paper",
         "multiloop-paper"
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "kind": "community-sources",
+      "added": [
+        "juejin-harness-2-overview",
+        "langchain-cn-agent-release-gate",
+        "reddit-hermes-mnemosyne-benchmark",
+        "hf-harness-rsi-atlas",
+        "segmentfault-meituan-autoresearch",
+        "csdn-hermes-learning-schedule",
+        "csdn-harness-bench",
+        "zhihu-amd-penguinharness",
+        "zhihu-deepseek-harness",
+        "reddit-samemind-retrieval",
+        "csdn-langsmith-agent-eval",
+        "zhihu-1688-data-agent-team",
+        "csdn-ace-cheatsheet",
+        "juejin-agent-acceptance-gates",
+        "zhihu-tencent-harness-at-scale",
+        "cnblogs-autoresearch-code-reading",
+        "aliyun-skill-evolution-comparison",
+        "hf-physics-intern-workflow",
+        "hf-autoresearch-human-loop",
+        "zhihu-hermes-source",
+        "segmentfault-baidu-coding-loop",
+        "juejin-openclaw-testing-memory",
+        "v2ex-hermes-one-week",
+        "csdn-langgraph-reflection",
+        "csdn-atomgit-autoresearch",
+        "hn-autocrit-web-prototypes",
+        "reddit-autoresearch-dual-spark",
+        "reddit-autoresearch-cifar10",
+        "hn-autoresearch-at-home",
+        "hn-gepa-observable"
       ]
     }
   ]

@@ -1,5 +1,10 @@
 # 更新记录
 
+## 2026-11-30 · 社区资料与分页
+
+- 新增 **30 条**[国内外社区资料](COMMUNITY.md)，全站共 **111 条资料**。覆盖知乎、CSDN、掘金、思否、V2EX、Hacker News、Reddit 和 Hugging Face 等。
+- [网页版](https://pyramiding.github.io/awesome-rsi/#library)每页展示 12 条。页码可与关键词和筛选条件一起分享。
+
 ## 2026-11-30 · 网页视觉更新
 
 - [网页版](https://pyramiding.github.io/awesome-rsi/) 使用深色版式，首屏新增渐变光晕和动态网格。背景动效可暂停，系统选择减弱动态效果时显示静态封面。

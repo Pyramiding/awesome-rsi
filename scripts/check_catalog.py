@@ -9,7 +9,7 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 CATEGORIES = {
     "agent-rsi", "model-harness", "engineering", "evaluation", "research",
-    "implementation", "sharing", "technical-guide",
+    "implementation", "sharing", "technical-guide", "community",
 }
 DATE_BASES = {"paper_v1", "released", "repo_created", "published", "event"}
 CONFERENCE_TRACKS = ("main", "findings", "workshop", "benchmarks", "industry")

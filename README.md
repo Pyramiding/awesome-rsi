@@ -1,12 +1,12 @@
 # Awesome RSI · 2026
 
-**[打开网页版 →](https://pyramiding.github.io/awesome-rsi/)** · 搜索和分类筛选 · [网页维护说明](WEB.md)
+**[打开网页版 →](https://pyramiding.github.io/awesome-rsi/)** · 搜索、分类和分页 · [网页维护说明](WEB.md)
 
 > 递归式自我改进（Recursive Self-Improvement）的项目与评测索引。看清每个项目改了哪一层、谁接手下一轮，以及改进能否迁移。
 
 A source-checked guide to recursive self-improvement, automated research, and agent evaluation. Chinese notes with original-language sources.
 
-**81 条资料** · **19 个公开代码入口** · 核对截至 **2026-11-30（Asia/Shanghai）**
+**111 条资料** · **19 个公开代码入口** · 核对截至 **2026-11-30（Asia/Shanghai）**
 
 | 你的目标 | 从这里开始 |
 | --- | --- |
@@ -15,6 +15,7 @@ A source-checked guide to recursive self-improvement, automated research, and ag
 | 找可借鉴的实验工具 | [工程工具与自动实验](#工程工具与自动实验) |
 | 找能按示例试用的实现 | [落地项目](#落地项目) → [项目试用路线](PROJECT_GUIDE.md#从示例开始) |
 | 看公开实录和工程方案 | [公开分享与技术方案](TALKS.md) |
+| 看社区实测、教程和讨论 | [国内外社区资料](COMMUNITY.md) → [网页筛选](https://pyramiding.github.io/awesome-rsi/?category=community#library) |
 | 查学术论文与会议去向 | [研究论文索引](PAPERS.md) |
 | 评估改进是否能迁移 | [评测与环境](#评测与环境) → [项目试读路线](PROJECT_GUIDE.md#评估改进能不能迁移) |
 | 给 DataAgent 做一个小实验 | [DataAgent 试用路线](PROJECT_GUIDE.md#给-dataagent-做一个小实验) |
