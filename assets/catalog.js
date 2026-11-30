@@ -31,13 +31,21 @@ const libraryHeading = document.querySelector("#library");
 const query = document.querySelector("#query");
 const categoryContainer = document.querySelector("#categories");
 const results = document.querySelector("#results");
-const template = document.querySelector("#resource-template");
+const rowTemplate = document.querySelector("#result-template");
+const detailTemplate = document.querySelector("#detail-template");
+const desktopDetail = document.querySelector("#desktop-detail");
+const mobileDetail = document.querySelector("#mobile-detail");
+const readerDialog = document.querySelector("#reader-dialog");
+const readerEmpty = document.querySelector("#reader-empty");
+const backToResult = document.querySelector("#back-to-result");
+const wideLayout = matchMedia("(min-width: 55rem)");
 const status = document.querySelector("#result-status");
 const loading = document.querySelector("#loading");
 const empty = document.querySelector("#empty");
 const loadError = document.querySelector("#load-error");
 const retry = document.querySelector("#retry");
 let prepared = [];
+let selectedEntry = null;
 let inputTimer;
 
 function normalize(value) {
@@ -70,50 +78,104 @@ function addLink(container, label, url, title) {
   container.append(link);
 }
 
-function card(entry) {
-  const node = template.content.firstElementChild.cloneNode(true);
-  node.dataset.category = entry.category;
-  node.querySelector(".category").textContent = categories[entry.category];
-  const date = node.querySelector(".resource-date");
+function detail(entry, inDialog = false) {
+  const node = detailTemplate.content.firstElementChild.cloneNode(true);
+  const mainUrl = sourceUrl(entry.url);
+  node.querySelector(".reader-category").textContent = categories[entry.category];
+  const date = node.querySelector(".reader-date");
   date.dateTime = entry.date;
   date.textContent = entry.date + " · " + dateLabels[entry.date_basis];
-  const publisher = node.querySelector(".resource-publisher");
+
+  const heading = document.createElement(inDialog ? "h1" : "h4");
+  heading.className = "reader-title";
+  heading.textContent = entry.title;
+  if (entry.language) heading.lang = entry.language;
+  if (inDialog) heading.id = "mobile-reader-title";
+  else heading.tabIndex = -1;
+  node.querySelector(".reader-heading").append(heading);
+
+  const publisher = node.querySelector(".reader-publisher");
   if (entry.publisher) {
     publisher.textContent = entry.publisher;
     publisher.hidden = false;
   }
-  const title = node.querySelector(".resource-title");
-  title.href = sourceUrl(entry.url);
-  title.textContent = entry.title;
-  if (entry.language) title.lang = entry.language;
-  const arrow = document.createElement("span");
-  arrow.className = "resource-arrow";
-  arrow.setAttribute("aria-hidden", "true");
-  arrow.textContent = "↗";
-  title.append(arrow);
-  node.querySelector(".resource-summary").textContent = entry.summary;
-  node.querySelector(".resource-focus span").textContent = entry.what_changes;
+  node.querySelector(".reader-summary").textContent = entry.summary;
+  node.querySelector(".reader-focus").textContent = entry.what_changes;
+  node.querySelector(".reader-evidence").textContent = entry.evidence_scope;
+  const primary = node.querySelector(".reader-primary");
+  primary.href = mainUrl;
+  primary.querySelector(".reader-primary-label").textContent = entry.github ? "打开代码仓库" : "打开原始资料";
 
-  const sourceList = node.querySelector(".resource-links");
-  const urls = new Set([sourceUrl(entry.url)]);
+  const sourceList = node.querySelector(".reader-links");
+  const urls = new Set([mainUrl]);
   for (const [kind, url] of Object.entries(entry.sources ?? {})) {
-    if (!sourceLabels[kind] || urls.has(sourceUrl(url))) continue;
-    addLink(sourceList, sourceLabels[kind], url, entry.title);
-    urls.add(sourceUrl(url));
+    const href = sourceUrl(url);
+    if (!sourceLabels[kind] || urls.has(href)) continue;
+    addLink(sourceList, sourceLabels[kind], href, entry.title);
+    urls.add(href);
   }
   sourceList.hidden = !sourceList.childElementCount;
 
-  node.querySelector(".evidence p").textContent = entry.evidence_scope;
-  const evidenceLinks = node.querySelector(".evidence-links");
-  addLink(evidenceLinks, "日期来源", entry.date_evidence, entry.title);
+  const evidenceLinks = node.querySelector(".reader-provenance");
+  const release = entry.github?.latest_release;
+  if (entry.date_evidence !== release?.url) {
+    addLink(evidenceLinks, "日期来源", entry.date_evidence, entry.title);
+  }
+  if (release) addLink(evidenceLinks, "版本 " + release.tag, release.url, entry.title);
   if (entry.github) {
     const repo = entry.github;
     const license = repo.license === "pending" ? "许可待补充" : repo.license;
     addLink(evidenceLinks, license, repo.license_evidence, entry.title);
-    if (repo.latest_release) {
-      addLink(evidenceLinks, repo.latest_release.tag, repo.latest_release.url, entry.title);
+  }
+  return node;
+}
+
+function updateRowControls() {
+  for (const button of results.querySelectorAll(".result-row")) {
+    if (wideLayout.matches) {
+      button.setAttribute("aria-pressed", String(button.dataset.entry === selectedEntry?.id));
+      button.setAttribute("aria-controls", "desktop-detail");
+      button.removeAttribute("aria-haspopup");
+    } else {
+      button.setAttribute("aria-haspopup", "dialog");
+      button.setAttribute("aria-controls", "reader-dialog");
+      button.removeAttribute("aria-pressed");
     }
   }
+}
+
+function showSelection(entry) {
+  selectedEntry = entry;
+  desktopDetail.replaceChildren(...(entry ? [detail(entry)] : []));
+  desktopDetail.scrollTop = 0;
+  readerEmpty.hidden = Boolean(entry);
+  backToResult.hidden = !entry;
+  updateRowControls();
+}
+
+function row(item) {
+  const entry = item.entry;
+  const node = rowTemplate.content.firstElementChild.cloneNode(true);
+  const button = node.querySelector(".result-row");
+  const title = node.querySelector(".row-title");
+  title.textContent = entry.title;
+  if (entry.language) title.lang = entry.language;
+  const date = node.querySelector(".row-date");
+  date.dateTime = entry.date;
+  date.textContent = entry.date;
+  node.querySelector(".row-category").textContent = categories[entry.category];
+  button.dataset.entry = entry.id;
+  button.addEventListener("click", (event) => {
+    showSelection(entry);
+    if (wideLayout.matches) {
+      if (event.detail === 0) desktopDetail.querySelector(".reader-title").focus({ preventScroll: true });
+      return;
+    }
+    mobileDetail.replaceChildren(detail(entry, true));
+    button.focus({ preventScroll: true });
+    readerDialog.showModal();
+    readerDialog.scrollTop = 0;
+  });
   return node;
 }
 
@@ -135,13 +197,10 @@ function renderCategories() {
     const label = document.createElement("label");
     label.htmlFor = input.id;
     label.className = "category-label";
-    const dot = document.createElement("span");
-    dot.className = "facet-dot";
-    dot.setAttribute("aria-hidden", "true");
     const count = document.createElement("span");
     count.className = "facet-count";
     count.textContent = counts.get(key) ?? 0;
-    label.append(dot, text + " ", count);
+    label.append(text + " ", count);
     option.append(input, label);
     return option;
   });
@@ -160,7 +219,10 @@ function render({ updateUrl = false } = {}) {
     const titleMatches = (item) => words.every((word) => item.title.includes(word));
     matches.sort((a, b) => Number(titleMatches(b)) - Number(titleMatches(a)));
   }
-  results.replaceChildren(...matches.map(({ entry }) => card(entry)));
+  results.replaceChildren(...matches.map(row));
+  const match = matches.find(({ entry }) => entry.id === selectedEntry?.id);
+  showSelection((match ?? matches[0])?.entry ?? null);
+  results.parentElement.scrollTop = 0;
   empty.hidden = matches.length > 0;
   const scope = selection === "all" ? "" : categories[selection] + " · ";
   status.textContent = scope + "找到 " + matches.length + " 条资料";
@@ -221,6 +283,7 @@ async function loadCatalog(restoreFocus = false) {
     console.error(error);
     form.hidden = true;
     results.replaceChildren();
+    showSelection(null);
     empty.hidden = true;
     status.textContent = "资料暂时加载失败。";
     loadError.hidden = false;
@@ -250,9 +313,18 @@ form.addEventListener("reset", (event) => {
   query.focus({ preventScroll: true });
 });
 retry.addEventListener("click", () => loadCatalog(true));
+backToResult.addEventListener("click", () => results.querySelector('button[aria-pressed="true"]')?.focus());
+readerDialog.addEventListener("close", () => {
+  if (!readerDialog.open) mobileDetail.replaceChildren();
+});
+wideLayout.addEventListener("change", () => {
+  if (wideLayout.matches && readerDialog.open) readerDialog.close();
+  updateRowControls();
+});
 window.addEventListener("popstate", () => {
   if (form.hidden) return;
   clearTimeout(inputTimer);
+  if (readerDialog.open) readerDialog.close();
   restoreFilters();
 });
 loadCatalog();
