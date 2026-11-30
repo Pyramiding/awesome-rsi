@@ -45,6 +45,7 @@ const communityTypeLabels = {
   retrospective: "团队复盘",
   discussion: "讨论",
 };
+const communityRegionLabels = { domestic: "国内", overseas: "海外" };
 const dateLabels = {
   paper_v1: "预印本",
   released: "版本",
@@ -67,6 +68,7 @@ const recommendations = [
   { id: "recurscibench", title: "RecurSciBench" },
   { id: "agent-lightning", title: "Agent Lightning" },
 ];
+const projectCategories = new Set(["implementation", "engineering", "agent-rsi", "model-harness"]);
 
 const cover = document.querySelector(".cover");
 const motionToggle = document.querySelector("#motion-toggle");
@@ -102,7 +104,12 @@ const filterSuggestions = document.querySelector("#filter-suggestions");
 const results = document.querySelector("#results");
 const pagination = document.querySelector("#pagination");
 const pageLinks = document.querySelector("#page-links");
-const rowTemplate = document.querySelector("#result-template");
+const resultTemplates = {
+  paper: document.querySelector("#paper-result-template"),
+  project: document.querySelector("#project-result-template"),
+  community: document.querySelector("#community-result-template"),
+  default: document.querySelector("#result-template"),
+};
 const pickTemplate = document.querySelector("#pick-template");
 const featureTemplate = document.querySelector("#feature-template");
 const detailTemplate = document.querySelector("#detail-template");
@@ -135,6 +142,10 @@ function entryCategoryLabel(entry) {
   const label = categories[entry.category];
   const type = communityTypeLabels[entry.community?.type];
   return type ? label + " · " + type : label;
+}
+
+function communityPlatformLabel(platform) {
+  return Object.hasOwn(communityPlatformLabels, platform) ? communityPlatformLabels[platform] : platform;
 }
 
 function prepare(entry) {
@@ -252,17 +263,83 @@ function renderPicks() {
   document.querySelector("#recommended").hidden = nodes.length === 0;
 }
 
+function resultLayout(entry) {
+  if (entry.category === "research") return "paper";
+  if (entry.category === "community" && entry.community) return "community";
+  if (projectCategories.has(entry.category) && entry.github) return "project";
+  return "default";
+}
+
+function fillPaperCard(node, entry) {
+  const venue = entry.conference;
+  const preprint = entry.date_basis === "paper_v1";
+  node.querySelector(".entry-venue").textContent = venue?.name ?? (preprint ? "预印本" : "研究论文");
+  let author = entry.publisher;
+  if (venue) {
+    const year = node.querySelector(".entry-venue-year");
+    year.textContent = venue.year;
+    year.hidden = false;
+    const track = node.querySelector(".entry-track");
+    track.textContent = trackLabels[venue.track];
+    track.hidden = false;
+    const venuePrefix = venue.name + " " + venue.year;
+    const separator = author?.indexOf(" · ") ?? -1;
+    if (author?.startsWith(venuePrefix) && separator !== -1) author = author.slice(separator + 3);
+  }
+  if (author) {
+    const byline = node.querySelector(".entry-paper-author");
+    byline.textContent = author;
+    byline.hidden = false;
+  }
+  node.querySelector(".entry-topic").textContent = topicLabels[entry.topic];
+}
+
+function fillProjectCard(node, entry) {
+  const repo = entry.github;
+  node.querySelector(".entry-category").textContent = entryCategoryLabel(entry);
+  node.querySelector(".entry-project-target dd").textContent = entry.what_changes;
+  const link = node.querySelector(".entry-repo");
+  link.href = sourceUrl(entry.url);
+  link.querySelector("code").textContent = repo.full_name;
+  node.querySelector(".entry-license").textContent = repo.license === "pending" ? "许可待补充" : repo.license;
+  if (repo.latest_release) {
+    const version = node.querySelector(".entry-version");
+    version.textContent = repo.latest_release.tag;
+    version.hidden = false;
+  }
+}
+
+function fillCommunityCard(node, entry) {
+  const platform = communityPlatformLabel(entry.community.platform);
+  node.querySelector(".entry-platform").textContent = platform;
+  node.querySelector(".entry-region").textContent = communityRegionLabels[entry.community.region];
+  node.querySelector(".entry-type").textContent = communityTypeLabels[entry.community.type];
+  if (entry.publisher) {
+    const byline = node.querySelector(".entry-byline");
+    const prefix = platform + " · ";
+    byline.textContent = entry.publisher.startsWith(prefix) ? entry.publisher.slice(prefix.length) : entry.publisher;
+    byline.hidden = false;
+  }
+}
+
 function row({ entry }) {
-  const node = rowTemplate.content.firstElementChild.cloneNode(true);
+  const layout = resultLayout(entry);
+  const node = resultTemplates[layout].content.firstElementChild.cloneNode(true);
   node.dataset.category = entry.category;
   const date = node.querySelector(".entry-date");
   date.dateTime = entry.date;
-  date.textContent = entry.date + " · " + dateLabels[entry.date_basis];
-  node.querySelector(".entry-category").textContent = entryCategoryLabel(entry);
+  const dateLabel = layout === "paper" && entry.date_basis === "paper_v1" ? "预印本首发" : dateLabels[entry.date_basis];
+  date.textContent = entry.date + " · " + dateLabel;
   node.querySelector(".entry-summary").textContent = entry.summary;
-  node.querySelector(".entry-source").textContent = entry.github
-    ? "GitHub · " + entry.github.full_name
-    : entry.publisher ?? new URL(entry.url).hostname.replace(/^www\./, "");
+  if (layout === "paper") fillPaperCard(node, entry);
+  else if (layout === "project") fillProjectCard(node, entry);
+  else if (layout === "community") fillCommunityCard(node, entry);
+  else {
+    node.querySelector(".entry-category").textContent = entryCategoryLabel(entry);
+    node.querySelector(".entry-source").textContent = entry.github
+      ? "GitHub · " + entry.github.full_name
+      : entry.publisher ?? new URL(entry.url).hostname.replace(/^www\./, "");
+  }
   configureReaderButton(node.querySelector(".entry-button"), entry);
   return node;
 }
@@ -355,7 +432,7 @@ function renderCommunityPlatformOptions(selected = communityPlatform.value) {
   }
   const options = [...available].map(platform => [
     platform,
-    Object.hasOwn(communityPlatformLabels, platform) ? communityPlatformLabels[platform] : platform,
+    communityPlatformLabel(platform),
   ]).sort(([, a], [, b]) => a.localeCompare(b, "zh-CN"));
   communityPlatform.replaceChildren(
     new Option("全部平台", ""),
@@ -561,6 +638,7 @@ function render({ requestedPage = 1, historyAction } = {}) {
   const totalPages = Math.ceil(matches.length / pageSize);
   const page = Math.min(requestedPage, Math.max(1, totalPages));
   const start = (page - 1) * pageSize;
+  results.dataset.scope = selection;
   results.replaceChildren(...matches.slice(start, start + pageSize).map(row));
   empty.hidden = matches.length > 0;
   const scope = selection === "all" ? "" : categories[selection] + " · ";

@@ -8,8 +8,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <link rel="canonical" href="https://pyramiding.github.io/awesome-rsi/">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="./assets/styles.css?v=17">
-  <script type="module" src="./assets/catalog.js?v=14"></script>
+  <link rel="stylesheet" href="./assets/styles.css?v=18">
+  <script type="module" src="./assets/catalog.js?v=15"></script>
   <title>Awesome RSI · 递归式自我改进资料库</title>
 </head>
 <body>
@@ -232,7 +232,7 @@
   </template>
 
   <template id="result-template">
-    <li class="resource card-stack">
+    <li class="resource card-stack entry-default">
       <article class="reading-card catalog-entry">
         <header>
           <div class="entry-meta">
@@ -243,6 +243,72 @@
         </header>
         <p class="entry-summary"></p>
         <p class="entry-source"></p>
+      </article>
+    </li>
+  </template>
+
+  <template id="paper-result-template">
+    <li class="resource card-stack entry-paper">
+      <article class="reading-card catalog-entry">
+        <div class="entry-venue-rail">
+          <span class="entry-venue"></span>
+          <span class="entry-venue-year" hidden></span>
+          <span class="entry-track" hidden></span>
+        </div>
+        <div class="entry-paper-main">
+          <header>
+            <h3><button class="entry-button" type="button" aria-haspopup="dialog" aria-controls="reader-dialog"><span></span><span class="entry-arrow" aria-hidden="true">↗</span></button></h3>
+            <p class="entry-paper-author" hidden></p>
+          </header>
+          <p class="entry-summary"></p>
+          <footer class="entry-paper-meta">
+            <span class="entry-topic"></span>
+            <time class="entry-date"></time>
+          </footer>
+        </div>
+      </article>
+    </li>
+  </template>
+
+  <template id="project-result-template">
+    <li class="resource card-stack entry-project">
+      <article class="reading-card catalog-entry">
+        <header>
+          <div class="entry-meta">
+            <span class="entry-category"></span>
+            <time class="entry-date"></time>
+          </div>
+          <h3><button class="entry-button" type="button" aria-haspopup="dialog" aria-controls="reader-dialog"><span></span><span class="entry-arrow" aria-hidden="true">↗</span></button></h3>
+        </header>
+        <p class="entry-summary"></p>
+        <dl class="entry-project-target">
+          <dt>改进对象</dt>
+          <dd></dd>
+        </dl>
+        <footer class="entry-project-meta">
+          <a class="entry-repo" href=""><span class="entry-repo-label">GitHub</span><code></code><span aria-hidden="true">↗</span></a>
+          <span class="entry-project-badges"><span class="entry-version" hidden></span><span class="entry-license"></span></span>
+        </footer>
+      </article>
+    </li>
+  </template>
+
+  <template id="community-result-template">
+    <li class="resource card-stack entry-community">
+      <article class="reading-card catalog-entry">
+        <header>
+          <div class="entry-community-meta">
+            <div class="entry-community-origin">
+              <span class="entry-platform"></span>
+              <span class="entry-region"></span>
+            </div>
+            <time class="entry-date"></time>
+          </div>
+          <p class="entry-byline" hidden></p>
+          <h3><button class="entry-button" type="button" aria-haspopup="dialog" aria-controls="reader-dialog"><span></span><span class="entry-arrow" aria-hidden="true">↗</span></button></h3>
+        </header>
+        <p class="entry-summary"></p>
+        <footer class="entry-community-meta-footer"><span class="entry-type"></span></footer>
       </article>
     </li>
   </template>

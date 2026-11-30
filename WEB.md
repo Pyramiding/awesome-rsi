@@ -20,7 +20,7 @@
 - `assets/cover-night.webp` 与 `assets/cover-night-small.webp` 是同一封面图的两种尺寸。
 - `.nojekyll` 让 GitHub Pages 直接发布静态内容。
 
-首页概览提供全部资料、论文、评测和社区的数量与入口。推荐阅读以 AutoResearch 为主卡，配三条补充阅读。资料索引在宽屏显示分类侧栏，在窄屏使用分类下拉框。卡片呈现分类、日期、摘要和来源。点击标题可打开原生阅读窗口，查看阅读重点、证据边界和原始链接。
+首页概览提供全部资料、论文、评测和社区的数量与入口。推荐阅读以 AutoResearch 为主卡，配三条补充阅读。资料索引在宽屏显示分类侧栏，在窄屏使用分类下拉框。论文卡突出会议、赛道和研究主题，项目卡展示改进对象、代码仓库和许可证，社区卡呈现平台、作者、发布时间和内容类型。点击标题可打开原生阅读窗口，查看阅读重点、证据边界和原始链接。
 
 `resources.json` 的 `related_topics` 使用现有资料 ID 维护专题及证据说明。同专题成员的详情会链接到其他成员的原文。 [打开 AutoResearch 项目卡片](https://pyramiding.github.io/awesome-rsi/?category=engineering&q=karpathy%2Fautoresearch#library)
 

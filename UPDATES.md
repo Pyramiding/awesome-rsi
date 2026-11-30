@@ -1,5 +1,11 @@
 # 更新记录
 
+## 2026-11-30 · 资料索引卡片
+
+- [论文](https://pyramiding.github.io/awesome-rsi/?category=research#library)使用带会议信息栏的单列列表，同时标出研究主题和预印本首发日期。
+- [落地项目](https://pyramiding.github.io/awesome-rsi/?category=implementation#library)卡片增加改进对象、GitHub 直达入口、许可证和已收录版本。
+- [社区资料](https://pyramiding.github.io/awesome-rsi/?category=community#library)卡片把平台、地区、作者和时间提到标题前，并标出内容类型。
+
 ## 2026-11-30 · 首页与资料库布局
 
 - [首页](https://pyramiding.github.io/awesome-rsi/)增加可点击的分类概览，推荐阅读采用 AutoResearch 主卡和三张补充阅读卡片。
