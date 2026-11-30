@@ -8,8 +8,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <link rel="canonical" href="https://pyramiding.github.io/awesome-rsi/">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="./assets/styles.css?v=4">
-  <script type="module" src="./assets/catalog.js?v=4"></script>
+  <link rel="stylesheet" href="./assets/styles.css?v=5">
+  <script type="module" src="./assets/catalog.js?v=5"></script>
   <title>Awesome RSI · 递归式自我改进资料库</title>
 </head>
 <body>
@@ -95,24 +95,29 @@
   </dialog>
 
   <template id="pick-template">
-    <li class="pick">
-      <p class="pick-category"></p>
-      <h3><button class="pick-button" type="button" aria-haspopup="dialog" aria-controls="reader-dialog"><span></span><span class="pick-arrow" aria-hidden="true">↗</span></button></h3>
-      <p class="pick-summary"></p>
+    <li class="pick card-stack">
+      <article class="reading-card pick-face">
+        <header>
+          <p class="pick-category"></p>
+          <h3><button class="pick-button" type="button" aria-haspopup="dialog" aria-controls="reader-dialog"><span></span><span class="pick-arrow" aria-hidden="true">↗</span></button></h3>
+        </header>
+        <p class="pick-summary"></p>
+      </article>
     </li>
   </template>
 
   <template id="result-template">
-    <li class="resource">
-      <article class="catalog-entry">
-        <div class="entry-meta">
-          <span class="entry-category"></span>
-          <time class="entry-date"></time>
-        </div>
-        <div class="entry-copy">
+    <li class="resource card-stack">
+      <article class="reading-card catalog-entry">
+        <header>
+          <div class="entry-meta">
+            <span class="entry-category"></span>
+            <time class="entry-date"></time>
+          </div>
           <h3><button class="entry-button" type="button" aria-haspopup="dialog" aria-controls="reader-dialog"><span></span><span class="entry-arrow" aria-hidden="true">↗</span></button></h3>
-          <p class="entry-summary"></p>
-        </div>
+        </header>
+        <p class="entry-summary"></p>
+        <p class="entry-source"></p>
       </article>
     </li>
   </template>

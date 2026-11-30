@@ -145,6 +145,7 @@ function renderPicks() {
     const entry = prepared.find(item => item.entry.id === pick.id)?.entry;
     if (!entry) continue;
     const node = pickTemplate.content.firstElementChild.cloneNode(true);
+    node.dataset.category = entry.category;
     node.querySelector(".pick-category").textContent = categories[entry.category];
     node.querySelector(".pick-summary").textContent = entry.what_changes;
     configureReaderButton(node.querySelector(".pick-button"), entry, pick.title);
@@ -156,11 +157,15 @@ function renderPicks() {
 
 function row({ entry }) {
   const node = rowTemplate.content.firstElementChild.cloneNode(true);
+  node.dataset.category = entry.category;
   const date = node.querySelector(".entry-date");
   date.dateTime = entry.date;
   date.textContent = entry.date + " · " + dateLabels[entry.date_basis];
   node.querySelector(".entry-category").textContent = categories[entry.category];
   node.querySelector(".entry-summary").textContent = entry.summary;
+  node.querySelector(".entry-source").textContent = entry.github
+    ? "GitHub · " + entry.github.full_name
+    : entry.publisher ?? new URL(entry.url).hostname.replace(/^www\./, "");
   configureReaderButton(node.querySelector(".entry-button"), entry);
   return node;
 }
