@@ -3,115 +3,117 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fa6447">
-  <meta name="description" content="递归式自我改进资料工作台。搜索项目、评测、公开分享和技术方案，查看改进机制与原始证据。">
+  <meta name="theme-color" content="#faf8f4">
+  <meta name="description" content="递归式自我改进资料库。查阅项目、论文、评测和工程实践，追到原始证据。">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <link rel="canonical" href="https://pyramiding.github.io/awesome-rsi/">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="./assets/styles.css?v=3">
-  <script type="module" src="./assets/catalog.js?v=3"></script>
-  <title>Awesome RSI · 资料工作台</title>
+  <link rel="stylesheet" href="./assets/styles.css?v=4">
+  <script type="module" src="./assets/catalog.js?v=4"></script>
+  <title>Awesome RSI · 递归式自我改进资料库</title>
 </head>
 <body>
   <a class="skip-link" href="#library">跳到资料索引</a>
   <header class="site-header">
-    <div class="shell header-inner">
-      <h1 class="brand">
-        <a href="./">
-          <span class="brand-mark" lang="en">RSI<span aria-hidden="true">.</span></span>
-          <span class="brand-name">递归式自我改进</span>
-        </a>
-      </h1>
+    <div class="shell masthead">
+      <a class="brand" href="./" aria-label="Awesome RSI 首页"><span lang="en">RSI<span class="brand-stop" aria-hidden="true">.</span></span></a>
       <nav class="site-nav" aria-label="主导航">
-        <a href="./?category=implementation#library">落地项目</a>
-        <a href="./?category=sharing#library">公开分享</a>
-        <a class="repo-link" href="https://github.com/Pyramiding/awesome-rsi">GitHub <span aria-hidden="true">↗</span></a>
+        <a href="#library">资料库</a>
+        <a href="https://github.com/Pyramiding/awesome-rsi/blob/main/PROJECT_GUIDE.md">试用路线</a>
+        <a href="https://github.com/Pyramiding/awesome-rsi">GitHub <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </header>
 
-  <main class="shell workbench">
-    <div class="workbench-head">
-      <h2 id="library" tabindex="-1">资料索引</h2>
-      <div id="snapshot" class="snapshot" hidden>
-        <span><strong id="total-resources"></strong> 条资料</span>
-        <span><strong id="total-code"></strong> 个代码入口</span>
-        <span>核对截至 <time id="as-of"></time></span>
-      </div>
-    </div>
-
-    <search class="search-area">
-      <form id="filters" action="./#library" method="get" hidden>
-        <div class="search-field">
-          <label for="query" class="field-label">关键词</label>
-          <div class="search-row">
-            <input id="query" name="q" type="search" placeholder="例如 GEPA、问数、迁移" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">
-            <button class="reset" type="reset">清除筛选</button>
-          </div>
+  <main>
+    <div class="shell">
+      <section class="cover" aria-labelledby="cover-title">
+        <div class="cover-copy">
+          <p class="cover-overline" lang="en">Recursive Self-Improvement</p>
+          <h1 id="cover-title">递归式<span>自我改进</span></h1>
+          <p class="cover-description">从项目、论文和工程案例，了解 AI 怎样改进自身，以及结果如何验证。</p>
+          <a class="primary-link" href="#library">浏览资料 <span aria-hidden="true">↓</span></a>
         </div>
-        <fieldset class="category-field">
-          <legend>分类</legend>
-          <div id="categories" class="categories"></div>
-        </fieldset>
-      </form>
-    </search>
-
-    <div class="desk-layout">
-      <section class="index-pane" aria-labelledby="index-heading">
-        <div class="pane-bar">
-          <h3 id="index-heading">筛选结果</h3>
-          <p id="loading" class="result-status" hidden>正在载入资料…</p>
-          <p id="result-status" class="result-status" role="status"></p>
-        </div>
-        <div class="index-scroll">
-          <p id="empty" class="empty" hidden>试试换个关键词，或清除筛选查看全部资料。</p>
-          <div id="load-error" class="empty" hidden>
-            <button id="retry" class="reset" type="button">重新加载</button>
-            <a href="https://github.com/Pyramiding/awesome-rsi#readme">查看 GitHub 清单 <span aria-hidden="true">↗</span></a>
-          </div>
-          <noscript><p class="empty">可在 <a href="https://github.com/Pyramiding/awesome-rsi#readme">GitHub 清单</a> 浏览全部资料。</p></noscript>
-          <ul id="results" class="result-list" role="list"></ul>
+        <div class="cover-visual">
+          <img src="./assets/cover.jpg" srcset="./assets/cover-small.jpg 800w, ./assets/cover.jpg 1600w" sizes="(min-width: 86rem) 80rem, 100vw" width="1600" height="900" alt="" fetchpriority="high">
         </div>
       </section>
 
-      <aside id="desktop-reader" class="reader-pane" aria-labelledby="reader-label">
-        <div class="reader-bar">
-          <h3 id="reader-label">资料详情</h3>
-          <button id="back-to-result" class="reader-utility" type="button" hidden><span aria-hidden="true">←</span> 返回条目</button>
-        </div>
-        <div id="desktop-detail" class="reader-scroll"></div>
-        <p id="reader-empty" class="reader-placeholder">选中一条资料查看摘要和原始来源。</p>
-      </aside>
+      <section id="recommended" class="recommended" aria-labelledby="recommended-title" hidden>
+        <h2 id="recommended-title">推荐阅读</h2>
+        <ul id="picks" class="pick-list" role="list"></ul>
+      </section>
     </div>
+
+    <section class="library-band">
+      <div class="shell library">
+        <div class="section-head">
+          <h2 id="library" tabindex="-1">资料索引</h2>
+          <p id="snapshot" class="snapshot" hidden><strong id="total-resources"></strong> 条资料 <span aria-hidden="true">·</span> <strong id="total-code"></strong> 个代码入口 <span aria-hidden="true">·</span> 核对截至 <time id="as-of"></time></p>
+        </div>
+        <search>
+          <form id="filters" class="filters" action="./#library" method="get" hidden>
+            <div class="query-field">
+              <label for="query">关键词</label>
+              <input id="query" name="q" type="search" placeholder="例如 GEPA、问数、迁移" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">
+            </div>
+            <div class="category-field">
+              <label for="category">分类</label>
+              <select id="category" name="category"></select>
+            </div>
+            <button class="reset" type="reset">清除筛选</button>
+          </form>
+        </search>
+
+        <p id="loading" class="result-status" hidden>正在载入资料…</p>
+        <p id="result-status" class="result-status" role="status"></p>
+        <p id="empty" class="empty" hidden>试试换个关键词，或清除筛选查看全部资料。</p>
+        <div id="load-error" class="empty" hidden>
+          <button id="retry" class="reset" type="button">重新加载</button>
+          <a href="https://github.com/Pyramiding/awesome-rsi#readme">查看 GitHub 清单 <span aria-hidden="true">↗</span></a>
+        </div>
+        <noscript><p class="empty">可在 <a href="https://github.com/Pyramiding/awesome-rsi#readme">GitHub 清单</a> 浏览全部资料。</p></noscript>
+        <ul id="results" class="catalog-list" role="list"></ul>
+      </div>
+    </section>
   </main>
 
   <footer class="shell site-footer">
-    <a href="https://github.com/Pyramiding/awesome-rsi/blob/main/PROJECT_GUIDE.md">项目试用路线</a>
     <a href="https://github.com/Pyramiding/awesome-rsi/blob/main/METHODOLOGY.md">收录规则</a>
     <a href="https://github.com/Pyramiding/awesome-rsi/blob/main/UPDATES.md">更新记录</a>
     <a href="https://github.com/Pyramiding/awesome-rsi/issues/new">推荐资料</a>
   </footer>
 
-  <dialog id="reader-dialog" class="reader-dialog" aria-labelledby="mobile-reader-title">
+  <dialog id="reader-dialog" class="reader-dialog" aria-labelledby="reader-title">
     <div class="reader-bar">
       <p>资料详情</p>
       <form method="dialog">
-        <button class="reader-utility" type="submit" autofocus>关闭 <span aria-hidden="true">×</span></button>
+        <button class="reader-close" type="submit" autofocus>关闭 <span aria-hidden="true">×</span></button>
       </form>
     </div>
-    <div id="mobile-detail"></div>
+    <div id="reader-body"></div>
   </dialog>
+
+  <template id="pick-template">
+    <li class="pick">
+      <p class="pick-category"></p>
+      <h3><button class="pick-button" type="button" aria-haspopup="dialog" aria-controls="reader-dialog"><span></span><span class="pick-arrow" aria-hidden="true">↗</span></button></h3>
+      <p class="pick-summary"></p>
+    </li>
+  </template>
 
   <template id="result-template">
     <li class="resource">
-      <button class="result-row" type="button">
-        <time class="row-date"></time>
-        <span class="row-info">
-          <span class="row-title"></span>
-          <span class="row-category"></span>
-        </span>
-        <span class="row-mark" aria-hidden="true">›</span>
-      </button>
+      <article class="catalog-entry">
+        <div class="entry-meta">
+          <span class="entry-category"></span>
+          <time class="entry-date"></time>
+        </div>
+        <div class="entry-copy">
+          <h3><button class="entry-button" type="button" aria-haspopup="dialog" aria-controls="reader-dialog"><span></span><span class="entry-arrow" aria-hidden="true">↗</span></button></h3>
+          <p class="entry-summary"></p>
+        </div>
+      </article>
     </li>
   </template>
 
@@ -121,10 +123,9 @@
         <span class="reader-category"></span>
         <time class="reader-date"></time>
       </div>
-      <div class="reader-heading"></div>
+      <h1 id="reader-title" class="reader-title"></h1>
       <p class="reader-publisher" hidden></p>
       <p class="reader-summary"></p>
-
       <dl class="reader-notes">
         <div>
           <dt>阅读重点</dt>
@@ -135,7 +136,6 @@
           <dd class="reader-evidence"></dd>
         </div>
       </dl>
-
       <a class="reader-primary"><span class="reader-primary-label"></span><span aria-hidden="true">↗</span></a>
       <div class="reader-links" hidden></div>
       <div class="reader-provenance"></div>

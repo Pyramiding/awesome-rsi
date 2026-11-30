@@ -1,5 +1,5 @@
 const categories = {
-  all: "全部",
+  all: "全部分类",
   implementation: "落地项目",
   "agent-rsi": "Agent 自改写",
   "model-harness": "模型与 harness",
@@ -25,27 +25,28 @@ const sourceLabels = {
   transcript: "逐字稿",
   companion: "配套材料",
 };
+const recommendations = [
+  { id: "rrsi", title: "Google RRSI" },
+  { id: "recurscibench", title: "RecurSciBench" },
+  { id: "agent-lightning", title: "Agent Lightning" },
+];
 
 const form = document.querySelector("#filters");
 const libraryHeading = document.querySelector("#library");
 const query = document.querySelector("#query");
-const categoryContainer = document.querySelector("#categories");
+const category = document.querySelector("#category");
 const results = document.querySelector("#results");
 const rowTemplate = document.querySelector("#result-template");
+const pickTemplate = document.querySelector("#pick-template");
 const detailTemplate = document.querySelector("#detail-template");
-const desktopDetail = document.querySelector("#desktop-detail");
-const mobileDetail = document.querySelector("#mobile-detail");
 const readerDialog = document.querySelector("#reader-dialog");
-const readerEmpty = document.querySelector("#reader-empty");
-const backToResult = document.querySelector("#back-to-result");
-const wideLayout = matchMedia("(min-width: 55rem)");
+const readerBody = document.querySelector("#reader-body");
 const status = document.querySelector("#result-status");
 const loading = document.querySelector("#loading");
 const empty = document.querySelector("#empty");
 const loadError = document.querySelector("#load-error");
 const retry = document.querySelector("#retry");
 let prepared = [];
-let selectedEntry = null;
 let inputTimer;
 
 function normalize(value) {
@@ -78,7 +79,7 @@ function addLink(container, label, url, title) {
   container.append(link);
 }
 
-function detail(entry, inDialog = false) {
+function detail(entry) {
   const node = detailTemplate.content.firstElementChild.cloneNode(true);
   const mainUrl = sourceUrl(entry.url);
   node.querySelector(".reader-category").textContent = categories[entry.category];
@@ -86,14 +87,9 @@ function detail(entry, inDialog = false) {
   date.dateTime = entry.date;
   date.textContent = entry.date + " · " + dateLabels[entry.date_basis];
 
-  const heading = document.createElement(inDialog ? "h1" : "h4");
-  heading.className = "reader-title";
+  const heading = node.querySelector(".reader-title");
   heading.textContent = entry.title;
   if (entry.language) heading.lang = entry.language;
-  if (inDialog) heading.id = "mobile-reader-title";
-  else heading.tabIndex = -1;
-  node.querySelector(".reader-heading").append(heading);
-
   const publisher = node.querySelector(".reader-publisher");
   if (entry.publisher) {
     publisher.textContent = entry.publisher;
@@ -130,52 +126,42 @@ function detail(entry, inDialog = false) {
   return node;
 }
 
-function updateRowControls() {
-  for (const button of results.querySelectorAll(".result-row")) {
-    if (wideLayout.matches) {
-      button.setAttribute("aria-pressed", String(button.dataset.entry === selectedEntry?.id));
-      button.setAttribute("aria-controls", "desktop-detail");
-      button.removeAttribute("aria-haspopup");
-    } else {
-      button.setAttribute("aria-haspopup", "dialog");
-      button.setAttribute("aria-controls", "reader-dialog");
-      button.removeAttribute("aria-pressed");
-    }
-  }
-}
-
-function showSelection(entry) {
-  selectedEntry = entry;
-  desktopDetail.replaceChildren(...(entry ? [detail(entry)] : []));
-  desktopDetail.scrollTop = 0;
-  readerEmpty.hidden = Boolean(entry);
-  backToResult.hidden = !entry;
-  updateRowControls();
-}
-
-function row(item) {
-  const entry = item.entry;
-  const node = rowTemplate.content.firstElementChild.cloneNode(true);
-  const button = node.querySelector(".result-row");
-  const title = node.querySelector(".row-title");
-  title.textContent = entry.title;
-  if (entry.language) title.lang = entry.language;
-  const date = node.querySelector(".row-date");
-  date.dateTime = entry.date;
-  date.textContent = entry.date;
-  node.querySelector(".row-category").textContent = categories[entry.category];
-  button.dataset.entry = entry.id;
-  button.addEventListener("click", (event) => {
-    showSelection(entry);
-    if (wideLayout.matches) {
-      if (event.detail === 0) desktopDetail.querySelector(".reader-title").focus({ preventScroll: true });
-      return;
-    }
-    mobileDetail.replaceChildren(detail(entry, true));
+function configureReaderButton(button, entry, title = entry.title) {
+  const text = button.firstElementChild;
+  text.textContent = title;
+  if (entry.language) text.lang = entry.language;
+  button.addEventListener("click", () => {
+    readerBody.replaceChildren(detail(entry));
     button.focus({ preventScroll: true });
     readerDialog.showModal();
     readerDialog.scrollTop = 0;
   });
+}
+
+function renderPicks() {
+  const list = document.querySelector("#picks");
+  const nodes = [];
+  for (const pick of recommendations) {
+    const entry = prepared.find(item => item.entry.id === pick.id)?.entry;
+    if (!entry) continue;
+    const node = pickTemplate.content.firstElementChild.cloneNode(true);
+    node.querySelector(".pick-category").textContent = categories[entry.category];
+    node.querySelector(".pick-summary").textContent = entry.what_changes;
+    configureReaderButton(node.querySelector(".pick-button"), entry, pick.title);
+    nodes.push(node);
+  }
+  list.replaceChildren(...nodes);
+  document.querySelector("#recommended").hidden = nodes.length === 0;
+}
+
+function row({ entry }) {
+  const node = rowTemplate.content.firstElementChild.cloneNode(true);
+  const date = node.querySelector(".entry-date");
+  date.dateTime = entry.date;
+  date.textContent = entry.date + " · " + dateLabels[entry.date_basis];
+  node.querySelector(".entry-category").textContent = categories[entry.category];
+  node.querySelector(".entry-summary").textContent = entry.summary;
+  configureReaderButton(node.querySelector(".entry-button"), entry);
   return node;
 }
 
@@ -184,32 +170,15 @@ function renderCategories() {
   for (const { entry } of prepared) {
     counts.set(entry.category, (counts.get(entry.category) ?? 0) + 1);
   }
-  const options = Object.entries(categories).map(([key, text]) => {
-    const option = document.createElement("div");
-    option.className = "category-option";
-    const input = document.createElement("input");
-    input.type = "radio";
-    input.name = "category";
-    input.value = key;
-    input.id = "category-" + key;
-    input.className = "category-input";
-    input.defaultChecked = key === "all";
-    const label = document.createElement("label");
-    label.htmlFor = input.id;
-    label.className = "category-label";
-    const count = document.createElement("span");
-    count.className = "facet-count";
-    count.textContent = counts.get(key) ?? 0;
-    label.append(text + " ", count);
-    option.append(input, label);
-    return option;
-  });
-  categoryContainer.replaceChildren(...options);
+  const options = Object.entries(categories).map(([key, label]) =>
+    new Option(label + "（" + (counts.get(key) ?? 0) + "）", key)
+  );
+  category.replaceChildren(...options);
 }
 
 function render({ updateUrl = false } = {}) {
   const term = query.value.trim();
-  const selection = form.elements.category.value || "all";
+  const selection = category.value || "all";
   const words = normalize(term).split(" ").filter(Boolean);
   const matches = prepared.filter(({ entry, searchText }) =>
     (selection === "all" || entry.category === selection) &&
@@ -220,9 +189,6 @@ function render({ updateUrl = false } = {}) {
     matches.sort((a, b) => Number(titleMatches(b)) - Number(titleMatches(a)));
   }
   results.replaceChildren(...matches.map(row));
-  const match = matches.find(({ entry }) => entry.id === selectedEntry?.id);
-  showSelection((match ?? matches[0])?.entry ?? null);
-  results.parentElement.scrollTop = 0;
   empty.hidden = matches.length > 0;
   const scope = selection === "all" ? "" : categories[selection] + " · ";
   status.textContent = scope + "找到 " + matches.length + " 条资料";
@@ -241,8 +207,8 @@ function render({ updateUrl = false } = {}) {
 function restoreFilters() {
   const params = new URLSearchParams(location.search);
   query.value = params.get("q") ?? "";
-  const category = params.get("category");
-  form.elements.category.value = Object.hasOwn(categories, category) ? category : "all";
+  const selection = params.get("category");
+  category.value = Object.hasOwn(categories, selection) ? selection : "all";
   render();
 }
 
@@ -270,11 +236,12 @@ async function loadCatalog(restoreFocus = false) {
     const date = document.querySelector("#as-of");
     date.dateTime = catalog.as_of;
     date.textContent = catalog.as_of;
+    renderPicks();
     renderCategories();
     restoreFilters();
     document.querySelector("#snapshot").hidden = false;
     form.hidden = false;
-    // An anchor jump can be clamped before the results increase the page height.
+    // Async content can enlarge the page after the browser's first anchor jump.
     if (location.hash === "#library" && libraryHeading.getBoundingClientRect().top > 0) {
       libraryHeading.scrollIntoView();
     }
@@ -283,7 +250,6 @@ async function loadCatalog(restoreFocus = false) {
     console.error(error);
     form.hidden = true;
     results.replaceChildren();
-    showSelection(null);
     empty.hidden = true;
     status.textContent = "资料暂时加载失败。";
     loadError.hidden = false;
@@ -298,9 +264,7 @@ query.addEventListener("input", (event) => {
 });
 query.addEventListener("compositionstart", () => clearTimeout(inputTimer));
 query.addEventListener("compositionend", queueFilters);
-form.addEventListener("change", (event) => {
-  if (event.target.name === "category") applyFilters();
-});
+category.addEventListener("change", applyFilters);
 form.addEventListener("submit", (event) => {
   event.preventDefault();
   applyFilters();
@@ -308,18 +272,13 @@ form.addEventListener("submit", (event) => {
 form.addEventListener("reset", (event) => {
   event.preventDefault();
   query.value = "";
-  form.elements.category.value = "all";
+  category.value = "all";
   applyFilters();
   query.focus({ preventScroll: true });
 });
 retry.addEventListener("click", () => loadCatalog(true));
-backToResult.addEventListener("click", () => results.querySelector('button[aria-pressed="true"]')?.focus());
 readerDialog.addEventListener("close", () => {
-  if (!readerDialog.open) mobileDetail.replaceChildren();
-});
-wideLayout.addEventListener("change", () => {
-  if (wideLayout.matches && readerDialog.open) readerDialog.close();
-  updateRowControls();
+  if (!readerDialog.open) readerBody.replaceChildren();
 });
 window.addEventListener("popstate", () => {
   if (form.hidden) return;
