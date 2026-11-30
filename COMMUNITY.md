@@ -4,6 +4,8 @@
 
 [全部社区资料](https://pyramiding.github.io/awesome-rsi/?category=community#library) · [国内](https://pyramiding.github.io/awesome-rsi/?category=community&region=domestic#library) · [海外](https://pyramiding.github.io/awesome-rsi/?category=community&region=overseas#library) · [知乎](https://pyramiding.github.io/awesome-rsi/?category=community&platform=zhihu#library) · [CSDN](https://pyramiding.github.io/awesome-rsi/?category=community&platform=csdn#library) · [掘金](https://pyramiding.github.io/awesome-rsi/?category=community&platform=juejin#library) · [SegmentFault 思否](https://pyramiding.github.io/awesome-rsi/?category=community&platform=segmentfault#library) · [Hacker News](https://pyramiding.github.io/awesome-rsi/?category=community&platform=hacker-news#library) · [Reddit](https://pyramiding.github.io/awesome-rsi/?category=community&platform=reddit#library) · [Hugging Face](https://pyramiding.github.io/awesome-rsi/?category=community&platform=hugging-face#library)
 
+按内容类型浏览 [实测](https://pyramiding.github.io/awesome-rsi/?category=community&type=experiment#library) · [教程](https://pyramiding.github.io/awesome-rsi/?category=community&type=tutorial#library) · [源码导读](https://pyramiding.github.io/awesome-rsi/?category=community&type=source-guide#library) · [团队复盘](https://pyramiding.github.io/awesome-rsi/?category=community&type=retrospective#library) · [讨论](https://pyramiding.github.io/awesome-rsi/?category=community&type=discussion#library)
+
 部分知乎文章会限制自动化访问，本索引从可见的知乎原文索引核对标题、署名、日期和内容。社区体验与案例的结果按文中环境理解。
 
 ## 中文社区

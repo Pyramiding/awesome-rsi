@@ -2430,7 +2430,8 @@
       "publisher": "掘金 · 高调的涵涵",
       "community": {
         "region": "domestic",
-        "platform": "juejin"
+        "platform": "juejin",
+        "type": "discussion"
       },
       "language": "zh-CN",
       "tags": [
@@ -2454,7 +2455,8 @@
       "publisher": "LangChain 中文社区 · admin",
       "community": {
         "region": "domestic",
-        "platform": "langchain-cn"
+        "platform": "langchain-cn",
+        "type": "tutorial"
       },
       "language": "zh-CN",
       "tags": [
@@ -2478,7 +2480,8 @@
       "publisher": "Reddit · u/Ch0sen84",
       "community": {
         "region": "overseas",
-        "platform": "reddit"
+        "platform": "reddit",
+        "type": "experiment"
       },
       "language": "en",
       "tags": [
@@ -2502,7 +2505,8 @@
       "publisher": "Hugging Face · Xin lucas-Yu",
       "community": {
         "region": "overseas",
-        "platform": "hugging-face"
+        "platform": "hugging-face",
+        "type": "discussion"
       },
       "language": "en",
       "tags": [
@@ -2529,7 +2533,8 @@
       "publisher": "SegmentFault 思否 · 美团技术团队",
       "community": {
         "region": "domestic",
-        "platform": "segmentfault"
+        "platform": "segmentfault",
+        "type": "retrospective"
       },
       "language": "zh-CN",
       "tags": [
@@ -2556,7 +2561,8 @@
       "publisher": "CSDN · 张忠琳",
       "community": {
         "region": "domestic",
-        "platform": "csdn"
+        "platform": "csdn",
+        "type": "source-guide"
       },
       "language": "zh-CN",
       "tags": [
@@ -2580,7 +2586,8 @@
       "publisher": "CSDN · 添财小哥",
       "community": {
         "region": "domestic",
-        "platform": "csdn"
+        "platform": "csdn",
+        "type": "discussion"
       },
       "language": "zh-CN",
       "tags": [
@@ -2608,7 +2615,8 @@
       "publisher": "知乎 · AMD中国 · 张宁、高钰洋、郑耀威",
       "community": {
         "region": "domestic",
-        "platform": "zhihu"
+        "platform": "zhihu",
+        "type": "experiment"
       },
       "language": "zh-CN",
       "tags": [
@@ -2633,7 +2641,8 @@
       "publisher": "知乎 · 海外独角兽",
       "community": {
         "region": "domestic",
-        "platform": "zhihu"
+        "platform": "zhihu",
+        "type": "source-guide"
       },
       "language": "zh-CN",
       "tags": [
@@ -2657,7 +2666,8 @@
       "publisher": "Reddit · u/Alexender_Grebeshok",
       "community": {
         "region": "overseas",
-        "platform": "reddit"
+        "platform": "reddit",
+        "type": "experiment"
       },
       "language": "en",
       "tags": [
@@ -2684,7 +2694,8 @@
       "publisher": "CSDN · 大模型启示录",
       "community": {
         "region": "domestic",
-        "platform": "csdn"
+        "platform": "csdn",
+        "type": "tutorial"
       },
       "language": "zh-CN",
       "tags": [
@@ -2708,7 +2719,8 @@
       "publisher": "知乎 · 阿里云开发者 · 1688 数据中心",
       "community": {
         "region": "domestic",
-        "platform": "zhihu"
+        "platform": "zhihu",
+        "type": "retrospective"
       },
       "language": "zh-CN",
       "tags": [
@@ -2733,7 +2745,8 @@
       "publisher": "CSDN · 黄河123长江",
       "community": {
         "region": "domestic",
-        "platform": "csdn"
+        "platform": "csdn",
+        "type": "tutorial"
       },
       "language": "zh-CN",
       "tags": [
@@ -2757,7 +2770,8 @@
       "publisher": "掘金 · YuhaoLin2005",
       "community": {
         "region": "domestic",
-        "platform": "juejin"
+        "platform": "juejin",
+        "type": "experiment"
       },
       "language": "zh-CN",
       "tags": [
@@ -2781,7 +2795,8 @@
       "publisher": "知乎 · 腾讯技术工程 · fitchzheng、leoshli",
       "community": {
         "region": "domestic",
-        "platform": "zhihu"
+        "platform": "zhihu",
+        "type": "retrospective"
       },
       "language": "zh-CN",
       "tags": [
@@ -2806,7 +2821,8 @@
       "publisher": "博客园 · zhang-yd",
       "community": {
         "region": "domestic",
-        "platform": "cnblogs"
+        "platform": "cnblogs",
+        "type": "source-guide"
       },
       "language": "zh-CN",
       "tags": [
@@ -2833,7 +2849,8 @@
       "publisher": "阿里云开发者社区 · 飞樰",
       "community": {
         "region": "domestic",
-        "platform": "aliyun"
+        "platform": "aliyun",
+        "type": "discussion"
       },
       "language": "zh-CN",
       "tags": [
@@ -2858,7 +2875,8 @@
       "publisher": "Hugging Face · David Louapre",
       "community": {
         "region": "overseas",
-        "platform": "hugging-face"
+        "platform": "hugging-face",
+        "type": "retrospective"
       },
       "language": "en",
       "tags": [
@@ -2885,7 +2903,8 @@
       "publisher": "Hugging Face · Nora Petrova、Viviana Márquez",
       "community": {
         "region": "overseas",
-        "platform": "hugging-face"
+        "platform": "hugging-face",
+        "type": "experiment"
       },
       "language": "en",
       "tags": [
@@ -2909,7 +2928,8 @@
       "publisher": "知乎 · 千问云",
       "community": {
         "region": "domestic",
-        "platform": "zhihu"
+        "platform": "zhihu",
+        "type": "source-guide"
       },
       "language": "zh-CN",
       "tags": [
@@ -2933,7 +2953,8 @@
       "publisher": "SegmentFault 思否 · 百度Geek说",
       "community": {
         "region": "domestic",
-        "platform": "segmentfault"
+        "platform": "segmentfault",
+        "type": "retrospective"
       },
       "language": "zh-CN",
       "tags": [
@@ -2960,7 +2981,8 @@
       "publisher": "掘金 · 测试人",
       "community": {
         "region": "domestic",
-        "platform": "juejin"
+        "platform": "juejin",
+        "type": "tutorial"
       },
       "language": "zh-CN",
       "tags": [
@@ -2984,7 +3006,8 @@
       "publisher": "V2EX · Kaeser",
       "community": {
         "region": "domestic",
-        "platform": "v2ex"
+        "platform": "v2ex",
+        "type": "experiment"
       },
       "language": "zh-CN",
       "tags": [
@@ -3008,7 +3031,8 @@
       "publisher": "CSDN · 大靠山",
       "community": {
         "region": "domestic",
-        "platform": "csdn"
+        "platform": "csdn",
+        "type": "tutorial"
       },
       "language": "zh-CN",
       "tags": [
@@ -3032,7 +3056,8 @@
       "publisher": "CSDN · AtomGit 社区 · qq_41862844",
       "community": {
         "region": "domestic",
-        "platform": "csdn"
+        "platform": "csdn",
+        "type": "source-guide"
       },
       "language": "zh-CN",
       "tags": [
@@ -3059,7 +3084,8 @@
       "publisher": "Hacker News · 4di",
       "community": {
         "region": "overseas",
-        "platform": "hacker-news"
+        "platform": "hacker-news",
+        "type": "discussion"
       },
       "language": "en",
       "tags": [
@@ -3086,7 +3112,8 @@
       "publisher": "Reddit · u/Cinergy2050",
       "community": {
         "region": "overseas",
-        "platform": "reddit"
+        "platform": "reddit",
+        "type": "experiment"
       },
       "language": "en",
       "tags": [
@@ -3110,7 +3137,8 @@
       "publisher": "Reddit · u/ABIWIN",
       "community": {
         "region": "overseas",
-        "platform": "reddit"
+        "platform": "reddit",
+        "type": "experiment"
       },
       "language": "en",
       "tags": [
@@ -3137,7 +3165,8 @@
       "publisher": "Hacker News · austinbaggio",
       "community": {
         "region": "overseas",
-        "platform": "hacker-news"
+        "platform": "hacker-news",
+        "type": "discussion"
       },
       "language": "en",
       "tags": [
@@ -3164,7 +3193,8 @@
       "publisher": "Hacker News · tlarkworthy",
       "community": {
         "region": "overseas",
-        "platform": "hacker-news"
+        "platform": "hacker-news",
+        "type": "experiment"
       },
       "language": "en",
       "tags": [

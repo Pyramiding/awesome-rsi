@@ -16,6 +16,8 @@
 
 社区条目的 `community.region` 按刊载平台分为国内（`domestic`）或海外（`overseas`），`community.platform` 记录可用于筛选的平台标识。CSDN 的 AtomGit、MCP 和 DeepSeek 子社区与 CSDN 博客统一归于 `csdn`。
 
+社区条目按主要内容填写一个 `community.type`。可选实测（`experiment`）、教程（`tutorial`）、源码导读（`source-guide`）、团队复盘（`retrospective`）和讨论（`discussion`）。
+
 ## 日期与热度
 
 `date_basis` 解释 `date` 的来源。 `paper_v1` 取首次预印本提交日，`released` 取官方版本发布日期，`repo_created` 记录 GitHub 建库日期，`published` 取材料公开日，`event` 取主办方标注的活动日期。精确的 GitHub 时间保留 UTC 原值。

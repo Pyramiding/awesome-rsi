@@ -15,6 +15,7 @@ DATE_BASES = {"paper_v1", "released", "repo_created", "published", "event"}
 CONFERENCE_TRACKS = ("main", "findings", "workshop", "benchmarks", "industry")
 PAPER_TOPICS = ("training", "agents", "evaluation")
 COMMUNITY_REGIONS = ("domestic", "overseas")
+COMMUNITY_TYPES = ("experiment", "tutorial", "source-guide", "retrospective", "discussion")
 
 
 def require(condition, message):
@@ -44,6 +45,7 @@ def check_community(entry):
     community = entry.get("community")
     require(isinstance(community, dict), f"{item_id}: missing or invalid community metadata")
     require(community.get("region") in COMMUNITY_REGIONS, f"{item_id}: invalid community region")
+    require(community.get("type") in COMMUNITY_TYPES, f"{item_id}: invalid community type")
     platform = community.get("platform")
     require(
         isinstance(platform, str) and re.fullmatch(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*", platform),

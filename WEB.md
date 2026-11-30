@@ -8,7 +8,7 @@
 
 选择「研究论文」后，可组合主题、会议、会议年份、赛道和关键词。URL 用 `topic` 保存主题，`conference`、`year`、`track` 对应论文会议字段中的 `name`、`year`、`track`。会议年份按发表或录用的会议届次填写。尚无会议去向的预印本可以按主题筛选。 [查看 EMNLP 2026 Findings 的 Agent 工作流与记忆论文](https://pyramiding.github.io/awesome-rsi/?category=research&topic=agents&conference=EMNLP&year=2026&track=findings#library)
 
-选择「社区资料」后，可按地区或平台筛选并叠加关键词。选择地区时，平台选项随之调整。链接用 `region` 和 `platform` 保存来源筛选。 [查看 CSDN 与其子社区](https://pyramiding.github.io/awesome-rsi/?category=community&platform=csdn#library)
+选择「社区资料」后，可组合地区、平台、内容类型与关键词。选择地区时，平台选项随之调整。链接用 `region`、`platform` 和 `type` 保存筛选条件。 [查看国内 CSDN 教程](https://pyramiding.github.io/awesome-rsi/?category=community&region=domestic&platform=csdn&type=tutorial#library)
 
 - `index.html` 提供封面、推荐阅读、分类筛选和资料详情模板。
 - `assets/catalog.js` 读取索引并生成推荐条目，处理搜索、筛选、分页、资料详情和首屏动效开关。

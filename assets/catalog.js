@@ -36,6 +36,13 @@ const communityPlatformLabels = {
   reddit: "Reddit",
   "hugging-face": "Hugging Face",
 };
+const communityTypeLabels = {
+  experiment: "实测",
+  tutorial: "教程",
+  "source-guide": "源码导读",
+  retrospective: "团队复盘",
+  discussion: "讨论",
+};
 const dateLabels = {
   paper_v1: "预印本",
   released: "版本",
@@ -72,9 +79,10 @@ const conferenceTrack = document.querySelector("#conference-track");
 const paperFilters = [paperTopic, conference, conferenceYear, conferenceTrack];
 const communityRegion = document.querySelector("#community-region");
 const communityPlatform = document.querySelector("#community-platform");
+const communityType = document.querySelector("#community-type");
 const filterGroups = [
   { category: "research", fieldset: document.querySelector("#paper-filters"), inputs: paperFilters },
-  { category: "community", fieldset: document.querySelector("#community-filters"), inputs: [communityRegion, communityPlatform] },
+  { category: "community", fieldset: document.querySelector("#community-filters"), inputs: [communityRegion, communityPlatform, communityType] },
 ];
 const facetInputs = filterGroups.flatMap(({ inputs }) => inputs);
 const results = document.querySelector("#results");
@@ -105,10 +113,16 @@ function normalize(value) {
   return value.normalize("NFKC").toLowerCase().trim().replace(/[\s\p{Pd}_]+/gu, " ");
 }
 
+function entryCategoryLabel(entry) {
+  const label = categories[entry.category];
+  const type = communityTypeLabels[entry.community?.type];
+  return type ? label + " · " + type : label;
+}
+
 function prepare(entry) {
   const title = normalize(entry.title);
   const searchText = normalize([
-    entry.title, entry.id, categories[entry.category], entry.summary,
+    entry.title, entry.id, entryCategoryLabel(entry), entry.summary,
     entry.what_changes, entry.evidence_scope, entry.publisher,
     entry.github?.full_name, ...(entry.tags ?? []),
   ].filter(Boolean).join(" "));
@@ -134,7 +148,7 @@ function addLink(container, label, url, title) {
 function detail(entry) {
   const node = detailTemplate.content.firstElementChild.cloneNode(true);
   const mainUrl = sourceUrl(entry.url);
-  node.querySelector(".reader-category").textContent = categories[entry.category];
+  node.querySelector(".reader-category").textContent = entryCategoryLabel(entry);
   const date = node.querySelector(".reader-date");
   date.dateTime = entry.date;
   date.textContent = entry.date + " · " + dateLabels[entry.date_basis];
@@ -198,7 +212,7 @@ function renderPicks() {
     if (!entry) continue;
     const node = pickTemplate.content.firstElementChild.cloneNode(true);
     node.dataset.category = entry.category;
-    node.querySelector(".pick-category").textContent = categories[entry.category];
+    node.querySelector(".pick-category").textContent = entryCategoryLabel(entry);
     node.querySelector(".pick-summary").textContent = entry.what_changes;
     configureReaderButton(node.querySelector(".pick-button"), entry, pick.title);
     nodes.push(node);
@@ -213,7 +227,7 @@ function row({ entry }) {
   const date = node.querySelector(".entry-date");
   date.dateTime = entry.date;
   date.textContent = entry.date + " · " + dateLabels[entry.date_basis];
-  node.querySelector(".entry-category").textContent = categories[entry.category];
+  node.querySelector(".entry-category").textContent = entryCategoryLabel(entry);
   node.querySelector(".entry-summary").textContent = entry.summary;
   node.querySelector(".entry-source").textContent = entry.github
     ? "GitHub · " + entry.github.full_name
@@ -359,6 +373,7 @@ function render({ requestedPage = 1, historyAction } = {}) {
   const track = conferenceTrack.value;
   const region = communityRegion.value;
   const platform = communityPlatform.value;
+  const type = communityType.value;
   const words = normalize(term).split(" ").filter(Boolean);
   const matches = prepared.filter(({ entry, searchText }) =>
     (selection === "all" || entry.category === selection) &&
@@ -368,6 +383,7 @@ function render({ requestedPage = 1, historyAction } = {}) {
     (!track || entry.conference?.track === track) &&
     (!region || entry.community?.region === region) &&
     (!platform || entry.community?.platform === platform) &&
+    (!type || entry.community?.type === type) &&
     words.every((word) => searchText.includes(word))
   );
   if (words.length) {
@@ -399,7 +415,7 @@ function restoreFilters() {
   query.value = params.get("q") ?? "";
   const selection = params.get("category");
   category.value = Object.hasOwn(categories, selection) ? selection : "all";
-  for (const filter of [...paperFilters, communityRegion]) {
+  for (const filter of [...paperFilters, communityRegion, communityType]) {
     filter.value = params.get(filter.name) ?? "";
     if (filter.selectedIndex === -1) filter.value = "";
   }
@@ -435,6 +451,10 @@ async function loadCatalog(restoreFocus = false) {
     renderPicks();
     renderCategories();
     renderPaperFilterOptions();
+    communityType.replaceChildren(
+      new Option("全部类型", ""),
+      ...Object.entries(communityTypeLabels).map(([type, label]) => new Option(label, type))
+    );
     restoreFilters();
     document.querySelector("#snapshot").hidden = false;
     form.hidden = false;
@@ -477,7 +497,7 @@ communityRegion.addEventListener("change", () => {
   renderCommunityPlatformOptions();
   applyFilters();
 });
-for (const filter of [...paperFilters, communityPlatform]) filter.addEventListener("change", applyFilters);
+for (const filter of [...paperFilters, communityPlatform, communityType]) filter.addEventListener("change", applyFilters);
 pagination.addEventListener("click", (event) => {
   if (event.defaultPrevented || event.button !== 0 ||
     event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;

@@ -5,6 +5,7 @@
 - 新增 **30 条**[国内外社区资料](COMMUNITY.md)，全站共 **111 条资料**。覆盖知乎、CSDN、掘金、思否、V2EX、Hacker News、Reddit 和 Hugging Face 等。
 - [网页版](https://pyramiding.github.io/awesome-rsi/#library)每页展示 12 条。页码可与关键词和筛选条件一起分享。
 - [网页版社区资料](https://pyramiding.github.io/awesome-rsi/?category=community#library)新增地区和平台筛选，可与关键词及分页一起使用。
+- 社区卡片标明内容类型，可在地区、平台和关键词筛选中叠加实测、教程、源码导读、团队复盘或讨论。
 
 ## 2026-11-30 · 网页视觉更新
 
