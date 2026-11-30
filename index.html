@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0a101e">
+  <meta name="theme-color" content="#f8f7ef">
   <meta name="description" content="递归式自我改进项目与工程资料库。搜索 Agent 自改写、落地项目、评测、公开分享和技术方案。">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <link rel="canonical" href="https://pyramiding.github.io/awesome-rsi/">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="./assets/styles.css">
-  <script type="module" src="./assets/catalog.js"></script>
+  <link rel="stylesheet" href="./assets/styles.css?v=2">
+  <script type="module" src="./assets/catalog.js?v=2"></script>
   <title>Awesome RSI · 递归式自我改进资料库</title>
 </head>
 <body>
@@ -27,61 +27,53 @@
   </header>
 
   <main>
-    <section class="hero-band">
-      <div class="shell hero">
-        <div class="hero-copy">
-          <p class="hero-kicker" lang="en">Recursive Self-Improvement</p>
-          <h1>递归式<span>自我改进</span></h1>
-          <p class="hero-description">从研究到落地，按改进对象查 Agent 自改写、自动实验、评测和技术分享。</p>
-          <div class="hero-actions">
-            <a class="primary-link" href="#library">搜索资料 <span aria-hidden="true">↓</span></a>
-            <a class="guide-link" href="https://github.com/Pyramiding/awesome-rsi/blob/main/PROJECT_GUIDE.md">试用路线 <span aria-hidden="true">↗</span></a>
-          </div>
-          <ul id="snapshot" class="snapshot" role="list" hidden>
+    <section class="shell masthead">
+      <div class="masthead-copy">
+        <p class="masthead-kicker" lang="en">Recursive Self-Improvement</p>
+        <h1>递归式<span>自我改进</span></h1>
+        <p class="masthead-description">项目、论文与工程实践。沿一手资料看系统改了什么，以及改进怎样验证。</p>
+      </div>
+      <div class="edition">
+        <div id="snapshot" hidden>
+          <ul class="snapshot-totals" role="list">
             <li><strong id="total-resources"></strong> 条资料</li>
             <li><strong id="total-code"></strong> 个代码入口</li>
-            <li>核对截至 <time id="as-of"></time></li>
           </ul>
+          <p class="snapshot-date">核对截至 <time id="as-of"></time></p>
         </div>
-
-        <aside class="cycle" aria-labelledby="cycle-title">
-          <h2 id="cycle-title">一次改进循环</h2>
-          <ol class="cycle-steps" role="list">
-            <li><span class="cycle-dot" aria-hidden="true"></span>提出改动</li>
-            <li><span class="cycle-dot" aria-hidden="true"></span>固定评测</li>
-            <li><span class="cycle-dot" aria-hidden="true"></span>保留版本</li>
-            <li><span class="cycle-dot" aria-hidden="true"></span>接手下一轮</li>
-          </ol>
-          <a href="./?category=agent-rsi#library">看 Agent 自改写 <span aria-hidden="true">↗</span></a>
-        </aside>
+        <a class="guide-link" href="https://github.com/Pyramiding/awesome-rsi/blob/main/PROJECT_GUIDE.md">项目试用路线 <span aria-hidden="true">↗</span></a>
       </div>
     </section>
 
     <section class="shell library">
-      <h2 id="library" tabindex="-1">探索资料</h2>
-      <search>
-        <form id="filters" action="./#library" method="get" hidden>
-          <label for="query" class="field-label">关键词</label>
-          <div class="search-row">
-            <input id="query" name="q" type="search" placeholder="例如 GEPA、问数" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">
-            <button class="reset" type="reset">清除筛选</button>
-          </div>
-          <fieldset class="category-field">
-            <legend>分类</legend>
-            <div id="categories" class="categories"></div>
-          </fieldset>
-        </form>
-      </search>
+      <h2 id="library" tabindex="-1">资料索引</h2>
+      <div class="library-layout">
+        <search class="index-controls">
+          <form id="filters" action="./#library" method="get" hidden>
+            <label for="query" class="field-label">关键词</label>
+            <div class="search-row">
+              <input id="query" name="q" type="search" placeholder="例如 GEPA、问数" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">
+              <button class="reset" type="reset">清除筛选</button>
+            </div>
+            <fieldset class="category-field">
+              <legend>分类目录</legend>
+              <div id="categories" class="categories"></div>
+            </fieldset>
+          </form>
+        </search>
 
-      <p id="loading" class="result-status" hidden>正在载入资料…</p>
-      <p id="result-status" class="result-status" role="status"></p>
-      <p id="empty" class="empty" hidden>试试换个关键词，或清除筛选看看全部资料。</p>
-      <div id="load-error" class="empty" hidden>
-        <button id="retry" class="reset" type="button">重新加载</button>
-        <a href="https://github.com/Pyramiding/awesome-rsi#readme">查看 GitHub 清单 <span aria-hidden="true">↗</span></a>
+        <div class="catalog-pane">
+          <p id="loading" class="result-status" hidden>正在载入资料…</p>
+          <p id="result-status" class="result-status" role="status"></p>
+          <p id="empty" class="empty" hidden>试试换个关键词，或清除筛选看看全部资料。</p>
+          <div id="load-error" class="empty" hidden>
+            <button id="retry" class="reset" type="button">重新加载</button>
+            <a href="https://github.com/Pyramiding/awesome-rsi#readme">查看 GitHub 清单 <span aria-hidden="true">↗</span></a>
+          </div>
+          <noscript><p class="empty">可在 <a href="https://github.com/Pyramiding/awesome-rsi#readme">GitHub 清单</a> 浏览全部资料。</p></noscript>
+          <ul id="results" class="resource-list" role="list"></ul>
+        </div>
       </div>
-      <noscript><p class="empty">可在 <a href="https://github.com/Pyramiding/awesome-rsi#readme">GitHub 清单</a> 浏览全部资料。</p></noscript>
-      <ul id="results" class="resource-grid" role="list"></ul>
     </section>
   </main>
 
@@ -96,18 +88,21 @@
     <li class="resource">
       <article>
         <div class="resource-meta">
-          <span class="category"></span>
           <time class="resource-date"></time>
+          <span class="category"></span>
+          <span class="resource-publisher" hidden></span>
         </div>
-        <h3><a class="resource-title"></a></h3>
-        <p class="resource-summary"></p>
-        <p class="resource-focus"><strong>阅读重点</strong> <span></span></p>
-        <div class="resource-links" hidden></div>
-        <details class="evidence">
-          <summary>证据与来源</summary>
-          <p></p>
-          <div class="evidence-links"></div>
-        </details>
+        <div class="resource-body">
+          <h3><a class="resource-title"></a></h3>
+          <p class="resource-summary"></p>
+          <p class="resource-focus"><strong>阅读重点</strong> <span></span></p>
+          <div class="resource-links" hidden></div>
+          <details class="evidence">
+            <summary>证据与来源</summary>
+            <p></p>
+            <div class="evidence-links"></div>
+          </details>
+        </div>
       </article>
     </li>
   </template>

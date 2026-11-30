@@ -77,6 +77,11 @@ function card(entry) {
   const date = node.querySelector(".resource-date");
   date.dateTime = entry.date;
   date.textContent = entry.date + " · " + dateLabels[entry.date_basis];
+  const publisher = node.querySelector(".resource-publisher");
+  if (entry.publisher) {
+    publisher.textContent = entry.publisher;
+    publisher.hidden = false;
+  }
   const title = node.querySelector(".resource-title");
   title.href = sourceUrl(entry.url);
   title.textContent = entry.title;
