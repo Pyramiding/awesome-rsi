@@ -6,7 +6,7 @@
 
 A source-checked guide to recursive self-improvement, automated research, and agent evaluation. Chinese notes with original-language sources.
 
-**30 条资料** · **19 个公开代码入口** · 核对截至 **2026-11-30（Asia/Shanghai）**
+**39 条资料** · **19 个公开代码入口** · 核对截至 **2026-11-30（Asia/Shanghai）**
 
 | 你的目标 | 从这里开始 |
 | --- | --- |
@@ -95,6 +95,22 @@ A source-checked guide to recursive self-improvement, automated research, and ag
 | RSI-Exam | 用可执行的长程机器学习研究任务比较基线、预算和 harness 演化方案。 | [代码](https://github.com/aiming-lab/RSI-Exam) · [评测说明](https://rsi-exam.ai/blog.html) |
 
 ## 研究论文
+
+[在网页筛选研究论文](https://pyramiding.github.io/awesome-rsi/?category=research#library)
+
+新增 9 篇论文。先看改进对象和比较基线，再确认哪一版系统参与了后续轮次。日期取 arXiv 首次提交日。
+
+| 论文 | 首次提交 | 阅读重点 |
+| --- | --- | --- |
+| [MULTILOOP](https://arxiv.org/abs/2611.15754) | 2026-11-11 | 自动改写多 Agent 编排后，任务成绩上升，哪些协作失败仍存在？ |
+| [Agent Self-Improvement with Frozen Weights](https://arxiv.org/abs/2611.11342) | 2026-11-08 | 在同样的搜索流程下，看到失败轨迹能额外带来多少收益？ |
+| [Infinity Machine](https://arxiv.org/abs/2610.35579) | 2026-10-26 | 留出评测和成本门槛怎样筛掉候选？论文逐项报告了未通过的尝试。 |
+| [MASS](https://arxiv.org/abs/2610.12176) | 2026-10-08 | 工作流搜索生成的轨迹怎样训练下一轮模型？看两轮实验的每 token 表现。 |
+| [RSI-Forge](https://arxiv.org/abs/2610.09426) | 2026-10-07 | 怎样把论文变成可运行、可打分的科研任务？重点看复现基线与专家对评分器的复核。 |
+| [Huxley-Gödel Machine](https://arxiv.org/abs/2510.21614) | 2025-10-24 | 当下做题表现与未来改进潜力怎样分开衡量？可对照 DGM 的候选档案。 |
+| [Agentic Context Engineering](https://arxiv.org/abs/2510.04618) | 2025-10-06 | 如何用执行反馈增量更新策略手册，并保留可复用的细节？ |
+| [Gödel Agent](https://arxiv.org/abs/2410.04444) | 2024-10-06 | Agent 可以修改哪些运行逻辑？ [ACL 2025 正式版](https://aclanthology.org/2025.acl-long.1354/) |
+| [Self-Taught Optimizer (STOP)](https://arxiv.org/abs/2310.02304) | 2023-10-03 | 把改进器本身作为搜索输入，比较原版与改写后的版本在下游任务上的表现。 |
 
 - **AIDE²** 让被接受的研究 Agent 改写接手下一轮研究，在保留任务上检查搜索策略和记忆改进是否迁移。 [论文](https://arxiv.org/abs/2609.26457)
 - **Recursive Harness Self-Improvement (RHI)** 将 Agent 运行循环写成提示词描述，用历史修订和执行轨迹的成对反馈进行迭代。 [论文](https://arxiv.org/abs/2607.15524)

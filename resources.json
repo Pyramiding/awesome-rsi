@@ -823,6 +823,212 @@
       "what_changes": "评测题、评分方式和轨迹诊断",
       "summary": "从已知失败构建任务，用代码、模型或人工判分对照实际产物，记录改动前后的能力与回归。",
       "evidence_scope": "作者的评测工程方案与实践经验，适合制定评测反馈和留出题协议。"
+    },
+    {
+      "id": "multiloop-paper",
+      "title": "MULTILOOP: Evolving Multi-Agent Harnesses for Complex Information-Seeking Tasks",
+      "category": "research",
+      "url": "https://arxiv.org/abs/2611.15754",
+      "date": "2026-11-11",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2611.15754",
+      "publisher": "Daniela Gottesman et al.",
+      "language": "en",
+      "tags": [
+        "MULTILOOP",
+        "多 Agent",
+        "信息检索",
+        "运行框架",
+        "DeepSearchQA"
+      ],
+      "what_changes": "多 Agent 的提示、工具与编排代码",
+      "summary": "让编码 Agent 根据执行轨迹诊断失败，反复评估并修改多 Agent 的运行框架。DeepSearchQA 案例中准确率有所改善，分工与信息共享的失败仍普遍存在。",
+      "evidence_scope": "基于 DeepSearchQA 的案例使用了 10 条训练样本。论文标注为 NeurIPS 2026 CL4FMAgents Workshop。阅读对照时可核查优化器与被优化系统各做了什么。"
+    },
+    {
+      "id": "frozen-weights-failure-traces",
+      "title": "Agent Self-Improvement with Frozen Weights: The Added Value and Limits of Failure Traces",
+      "category": "research",
+      "url": "https://arxiv.org/abs/2611.11342",
+      "date": "2026-11-08",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2611.11342",
+      "publisher": "Arkid Mitra and Snehil Saluja",
+      "language": "en",
+      "tags": [
+        "失败轨迹",
+        "冻结权重",
+        "配对基线",
+        "客服 Agent",
+        "负结果"
+      ],
+      "what_changes": "固定权重 Agent 使用的策略笔记",
+      "summary": "用同样的搜索过程，对比教师模型看到失败轨迹与看不到失败轨迹时写出的笔记。论文在生成的客服单步决策上测得额外收益，完整客服对话未显示同样的收益。",
+      "evidence_scope": "对照对象是单个固定权重的 9B 模型与更大的教师模型。工具调用任务中，作者另发现评测题存在较多缺陷。",
+      "sources": {
+        "project": "https://github.com/hopit-ai/harness-mistakes-artifacts"
+      }
+    },
+    {
+      "id": "infinity-machine",
+      "title": "Infinity Machine: a self-improving AI agent for research",
+      "category": "research",
+      "url": "https://arxiv.org/abs/2610.35579",
+      "date": "2026-10-26",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2610.35579",
+      "publisher": "Harish Santhanalakshmi Ganesan",
+      "language": "en",
+      "tags": [
+        "Infinity Machine",
+        "自动科研",
+        "验收门槛",
+        "留出集",
+        "评分器",
+        "成本"
+      ],
+      "what_changes": "候选研究方案以及提示、工具、技能和改进器",
+      "summary": "候选 Agent 只看到公开评分，独立留出数据与成本检查决定结果能否保留。研究流程还纳入独立验算和对评分器的复核。",
+      "evidence_scope": "作者报告的是可用程序或数据核查的研究任务。论文记载，唯一一轮由系统提出的运行框架改动因成本未通过验收。"
+    },
+    {
+      "id": "mass-self-supervision",
+      "title": "Recursive Self-Improvement through Multi-Agent Self-Supervision",
+      "category": "research",
+      "url": "https://arxiv.org/abs/2610.12176",
+      "date": "2026-10-08",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2610.12176",
+      "publisher": "Hyunin Lee et al.",
+      "language": "en",
+      "tags": [
+        "MASS",
+        "多 Agent",
+        "自监督",
+        "模型微调",
+        "轨迹",
+        "工作流"
+      ],
+      "what_changes": "多 Agent 工作流以及生成工作流的模型权重",
+      "summary": "交替进行工作流的进化搜索和监督微调。模型提出、运行并评估多 Agent 工作流，生成的轨迹用于训练下一轮模型。",
+      "evidence_scope": "结果来自 Qwen3.6-27B 的两轮实验。论文报告了四个开放式基准上的每输出 token 表现，阅读时可对照计算预算与能力指标。"
+    },
+    {
+      "id": "rsi-forge",
+      "title": "RSI-Forge: From Research Papers to Environments for Recursive Self-Improvement",
+      "category": "research",
+      "url": "https://arxiv.org/abs/2610.09426",
+      "date": "2026-10-07",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2610.09426",
+      "publisher": "Renxiong Wang et al.",
+      "language": "en",
+      "tags": [
+        "RSI-Forge",
+        "科研评测",
+        "可执行环境",
+        "评分器",
+        "基线",
+        "经验继承"
+      ],
+      "what_changes": "可执行科研任务、评分器和独立复现的基线",
+      "summary": "从已发表论文构建可运行的任务，并独立复现论文方法作为对照。冻结模型权重，在三轮尝试中让后续轮次继承此前代码和笔记。",
+      "evidence_scope": "作者报告了跨学科环境和独立专家复核。专家对防捷径和原文忠实度的评价更严格，可据此检查由论文生成的评测是否可靠。"
+    },
+    {
+      "id": "huxley-godel-machine-paper",
+      "title": "Huxley-Gödel Machine: Human-Level Coding Agent Development by an Approximation of the Optimal Self-Improving Machine",
+      "category": "research",
+      "url": "https://arxiv.org/abs/2510.21614",
+      "date": "2025-10-24",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2510.21614",
+      "publisher": "Wenyi Wang et al.",
+      "language": "en",
+      "tags": [
+        "HGM",
+        "Huxley-Godel Machine",
+        "Agent 自改写",
+        "候选档案",
+        "谱系搜索",
+        "编码 Agent"
+      ],
+      "what_changes": "编码 Agent 的自改写版本与扩展规则",
+      "summary": "用候选后代的表现估计每条改进谱系的潜力，再决定继续扩展哪些 Agent 版本。适合与 DGM 的档案搜索并排阅读。",
+      "evidence_scope": "作者在 SWE-bench Verified 和 Polyglot 上比较自改写搜索，并在其他编码数据集和底座模型上检查迁移。",
+      "sources": {
+        "project": "https://github.com/metauto-ai/HGM"
+      }
+    },
+    {
+      "id": "ace-paper",
+      "title": "Agentic Context Engineering: Evolving Contexts for Self-Improving Language Models",
+      "category": "research",
+      "url": "https://arxiv.org/abs/2510.04618",
+      "date": "2025-10-06",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2510.04618",
+      "publisher": "Qizheng Zhang et al.",
+      "language": "en",
+      "tags": [
+        "ACE",
+        "上下文",
+        "策略手册",
+        "反馈",
+        "经验复用",
+        "Agent 记忆",
+        "AppWorld"
+      ],
+      "what_changes": "上下文中的策略手册、系统提示和 Agent 记忆",
+      "summary": "把可复用策略存成可增量更新的手册，经过生成、反思与整理逐步修订。可从 AppWorld 实验了解执行反馈如何进入下一轮。",
+      "evidence_scope": "ICLR 2026 论文。文章对比了 Agent 和领域推理任务中的上下文适配。可核对何时有结果反馈，以及策略是如何保留与合并的。"
+    },
+    {
+      "id": "godel-agent-paper",
+      "title": "Gödel Agent: A Self-Referential Agent Framework for Recursive Self-Improvement",
+      "category": "research",
+      "url": "https://arxiv.org/abs/2410.04444",
+      "date": "2024-10-06",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2410.04444",
+      "publisher": "Xunjian Yin et al.",
+      "language": "en",
+      "tags": [
+        "Gödel Agent",
+        "Godel Agent",
+        "Agent 自改写",
+        "运行逻辑",
+        "数学推理"
+      ],
+      "what_changes": "Agent 自己的运行逻辑和行为",
+      "summary": "由高层任务目标引导同一个 Agent 检查并修改自身逻辑，再让修改后的版本继续迭代。适合从较早的实验理解自改写。",
+      "evidence_scope": "ACL 2025 主会长文。作者在数学推理和复杂 Agent 任务上验证了这一机制。",
+      "sources": {
+        "paper": "https://aclanthology.org/2025.acl-long.1354/",
+        "project": "https://github.com/Arvid-pku/Godel_Agent"
+      }
+    },
+    {
+      "id": "stop-optimizer-paper",
+      "title": "Self-Taught Optimizer (STOP): Recursively Self-Improving Code Generation",
+      "category": "research",
+      "url": "https://arxiv.org/abs/2310.02304",
+      "date": "2023-10-03",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2310.02304",
+      "publisher": "Eric Zelikman et al.",
+      "language": "en",
+      "tags": [
+        "STOP",
+        "Self-Taught Optimizer",
+        "改进器",
+        "候选搜索",
+        "程序生成",
+        "冻结权重"
+      ],
+      "what_changes": "用语言模型搜索程序的改进器代码",
+      "summary": "让一个按效用函数搜索程序候选的改进器，把自己的源码作为下一次优化的输入。对照种子改进器和改写后的版本在下游任务上的表现。",
+      "evidence_scope": "语言模型权重固定，实验集中在少量可评分的程序任务。论文可用来区分优化普通任务程序与改写搜索程序这两个层次。"
     }
   ],
   "refresh_history": [
@@ -866,6 +1072,21 @@
         "learning-in-production",
         "openai-in-house-data-agent",
         "anthropic-agent-evals"
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "kind": "research-papers",
+      "added": [
+        "multiloop-paper",
+        "frozen-weights-failure-traces",
+        "infinity-machine",
+        "mass-self-supervision",
+        "rsi-forge",
+        "huxley-godel-machine-paper",
+        "ace-paper",
+        "godel-agent-paper",
+        "stop-optimizer-paper"
       ]
     }
   ]

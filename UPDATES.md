@@ -1,5 +1,10 @@
 # 更新记录
 
+## 2026-11-30 · 论文补录
+
+- 新增 **9 篇论文**，总计 **39 条资料**。包括 5 篇 2026 年 10–11 月论文，以及 4 篇较早的基础与对照工作。
+- 每篇记录初次预印本日期、改进对象、实验结论和证据范围。新增材料可从 [README 研究论文](README.md#研究论文) 和 [网页论文筛选](https://pyramiding.github.io/awesome-rsi/?category=research#library) 查阅。
+
 ## 2026-11-30 · 网页版和落地资料
 
 - 发布 [网页版](https://pyramiding.github.io/awesome-rsi/)，支持组合搜索与分类筛选、链接分享，以及直接打开一手材料。

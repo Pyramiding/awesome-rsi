@@ -21,6 +21,7 @@
 | 是否适应了更陌生的任务？ | [SelfImprove-Bench](https://arxiv.org/abs/2611.02797) | 按场景、难度和任务族分层报分。 |
 | 是否只是换来更高的平均分？ | [RecurSciBench](https://arxiv.org/abs/2611.32508) | 保留题级前后结果，单列退化与跨领域迁移。 |
 | 是否来自更高的工具或推理预算？ | [Flex-RSI](https://arxiv.org/abs/2611.08946) · [RSI-Exam](https://rsi-exam.ai/blog.html) | 固定预算与评分器，对照没有更新的原版本。 |
+| 失败轨迹有没有额外帮助？ | [Agent Self-Improvement with Frozen Weights](https://arxiv.org/abs/2611.11342) | 用相同搜索流程对比可见与不可见的失败轨迹，分别检查单步任务和完整对话。 |
 
 ## 从示例开始
 
