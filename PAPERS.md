@@ -4,6 +4,8 @@
 
 [网页全部论文](https://pyramiding.github.io/awesome-rsi/?category=research#library) · [主会](https://pyramiding.github.io/awesome-rsi/?category=research&track=main#library) · [Findings](https://pyramiding.github.io/awesome-rsi/?category=research&track=findings#library) · [工作坊](https://pyramiding.github.io/awesome-rsi/?category=research&track=workshop#library) · [基准赛道](https://pyramiding.github.io/awesome-rsi/?category=research&track=benchmarks#library) · [行业赛道](https://pyramiding.github.io/awesome-rsi/?category=research&track=industry#library)
 
+网页版主题筛选可与会议条件叠加。 [自训练与纠错](https://pyramiding.github.io/awesome-rsi/?category=research&topic=training#library) · [Agent 工作流与记忆](https://pyramiding.github.io/awesome-rsi/?category=research&topic=agents#library) · [自动科研与评测](https://pyramiding.github.io/awesome-rsi/?category=research&topic=evaluation#library)
+
 表内日期是 arXiv v1 提交日。论文标题优先链接会议论文集或官方议程。已进入议程并等待正式论文集发布的条目标为「录用」。工作坊口头报告按主办方公布的信息记录。 [ICLR 2026 RSI 工作坊录用名单](https://recursive-workshop.github.io/papers) · [NeurIPS 2026 官方论文与活动目录](https://neurips.cc/Downloads/2026)
 
 ## 模型自训练与推理纠错

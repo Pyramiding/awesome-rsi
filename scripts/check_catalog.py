@@ -13,6 +13,7 @@ CATEGORIES = {
 }
 DATE_BASES = {"paper_v1", "released", "repo_created", "published", "event"}
 CONFERENCE_TRACKS = ("main", "findings", "workshop", "benchmarks", "industry")
+PAPER_TOPICS = ("training", "agents", "evaluation")
 
 
 def require(condition, message):
@@ -57,6 +58,10 @@ def main():
         require(date.fromisoformat(entry["date"]) <= cutoff, f"{item_id}: date after cutoff")
         for field in ("title", "summary", "what_changes", "evidence_scope"):
             require(entry[field].strip(), f"{item_id}: missing {field}")
+        if entry["category"] == "research":
+            require(entry.get("topic") in PAPER_TOPICS, f"{item_id}: missing or invalid paper topic")
+        else:
+            require("topic" not in entry, f"{item_id}: paper topic outside research")
         if "conference" in entry:
             check_conference(entry)
         source_urls = [entry["date_evidence"], *entry.get("sources", {}).values()]

@@ -97,7 +97,7 @@ A source-checked guide to recursive self-improvement, automated research, and ag
 
 ## 研究论文
 
-[按主题浏览 53 篇论文](PAPERS.md) · [网页按会议、年份与赛道筛选](https://pyramiding.github.io/awesome-rsi/?category=research#library) · [筛选 41 篇主会论文](https://pyramiding.github.io/awesome-rsi/?category=research&track=main#library)
+[按主题浏览 53 篇论文](PAPERS.md) · [打开网页论文筛选](https://pyramiding.github.io/awesome-rsi/?category=research#library) · [筛选 41 篇主会论文](https://pyramiding.github.io/awesome-rsi/?category=research&track=main#library)
 
 本次新增 **42 篇**，其中 **37 篇**发表于或已获会议主会录用，覆盖 ICLR、ICML、NeurIPS、ACL、EMNLP、AAAI 和 COLM。另收录 Findings、基准赛道、行业赛道和递归自我改进工作坊论文。
 

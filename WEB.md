@@ -4,7 +4,7 @@
 
 站点直接读取 `resources.json`。新增或编辑资料时同步更新索引、README 和更新记录，搜索与分类数量随索引变化。关键词匹配项目名、机构、分类、标签和导读。URL 中的 `q` 与 `category` 保存浏览条件，可直接分享。
 
-选择「研究论文」后，可组合会议、会议年份、赛道与关键词。URL 参数 `conference`、`year`、`track` 分别对应论文的 `conference.name`、`conference.year` 和 `conference.track`。会议年份按发表或录用的会议届次填写。预印本在三个下拉框都选「全部」时可见。 [查看 EMNLP 2026 Findings](https://pyramiding.github.io/awesome-rsi/?category=research&conference=EMNLP&year=2026&track=findings#library)
+选择「研究论文」后，可组合主题、会议、会议年份、赛道和关键词。URL 用 `topic` 保存主题，`conference`、`year`、`track` 对应论文会议字段中的 `name`、`year`、`track`。会议年份按发表或录用的会议届次填写。尚无会议去向的预印本可以按主题筛选。 [查看 EMNLP 2026 Findings 的 Agent 工作流与记忆论文](https://pyramiding.github.io/awesome-rsi/?category=research&topic=agents&conference=EMNLP&year=2026&track=findings#library)
 
 - `index.html` 提供封面、推荐阅读、分类筛选和资料详情模板。
 - `assets/catalog.js` 读取同一份索引并生成推荐条目，处理搜索、筛选与资料详情。

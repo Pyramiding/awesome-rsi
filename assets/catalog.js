@@ -9,6 +9,11 @@ const categories = {
   "technical-guide": "技术方案",
   research: "研究论文",
 };
+const topicLabels = {
+  training: "自训练与纠错",
+  agents: "Agent 工作流与记忆",
+  evaluation: "自动科研与评测",
+};
 const trackLabels = {
   main: "主会",
   findings: "Findings",
@@ -43,10 +48,11 @@ const libraryHeading = document.querySelector("#library");
 const query = document.querySelector("#query");
 const category = document.querySelector("#category");
 const paperFilterGroup = document.querySelector("#paper-filters");
+const paperTopic = document.querySelector("#paper-topic");
 const conference = document.querySelector("#conference");
 const conferenceYear = document.querySelector("#conference-year");
 const conferenceTrack = document.querySelector("#conference-track");
-const paperFilters = [conference, conferenceYear, conferenceTrack];
+const paperFilters = [paperTopic, conference, conferenceYear, conferenceTrack];
 const results = document.querySelector("#results");
 const rowTemplate = document.querySelector("#result-template");
 const pickTemplate = document.querySelector("#pick-template");
@@ -200,6 +206,10 @@ function renderPaperFilterOptions() {
   const names = [...new Set(conferences.map(({ name }) => name))].sort();
   const years = [...new Set(conferences.map(({ year }) => year))].sort((a, b) => b - a);
   const tracks = new Set(conferences.map(({ track }) => track));
+  paperTopic.replaceChildren(
+    new Option("全部主题", ""),
+    ...Object.entries(topicLabels).map(([topic, label]) => new Option(label, topic))
+  );
   conference.replaceChildren(
     new Option("全部会议", ""),
     ...names.map(name => new Option(name, name))
@@ -225,12 +235,14 @@ function render({ updateUrl = false } = {}) {
   if (!showPaperFilters) {
     for (const filter of paperFilters) filter.value = "";
   }
+  const topic = paperTopic.value;
   const name = conference.value;
   const year = conferenceYear.value;
   const track = conferenceTrack.value;
   const words = normalize(term).split(" ").filter(Boolean);
   const matches = prepared.filter(({ entry, searchText }) =>
     (selection === "all" || entry.category === selection) &&
+    (!topic || entry.topic === topic) &&
     (!name || entry.conference?.name === name) &&
     (!year || entry.conference?.year === Number(year)) &&
     (!track || entry.conference?.track === track) &&
