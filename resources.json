@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "as_of": "2026-11-30",
   "timezone": "Asia/Shanghai",
-  "scope": "递归式自我改进、相邻的自动实验与 Agent 评测。中文注释，一手来源。",
+  "scope": "递归式自我改进、自动实验、Agent 评测、落地项目、公开分享和技术方案。中文注释，一手来源。",
   "resources": [
     {
       "id": "rrsi",
@@ -429,6 +429,400 @@
       "sources": {
         "paper": "https://arxiv.org/abs/2607.15524"
       }
+    },
+    {
+      "id": "agent-lightning",
+      "title": "Agent Lightning",
+      "category": "implementation",
+      "url": "https://github.com/microsoft/agent-lightning",
+      "date": "2026-11-03",
+      "date_basis": "released",
+      "date_evidence": "https://github.com/microsoft/agent-lightning/releases/tag/v1.0.3",
+      "publisher": "Microsoft",
+      "language": "en",
+      "tags": [
+        "Text-to-SQL",
+        "Spider",
+        "强化学习",
+        "rollout",
+        "Data Agent"
+      ],
+      "what_changes": "Agent 运行轨迹、评分结果与底座模型训练",
+      "summary": "将现有 Agent 的工具调用和任务轨迹接到训练端。按新版 Quick Start 读本地 rollout；做问数实验时，沿旧版 Spider 示例看如何用执行结果提供奖励。",
+      "evidence_scope": "MIT。v1.0.3 的 Calc-X 快速路径需要 GPU；Spider 是 v0.3.0 档位，示例与依赖按旧版文档搭配。",
+      "sources": {
+        "docs": "https://github.com/microsoft/agent-lightning/blob/v1.0.3/docs/01-quick-start.md",
+        "example": "https://github.com/microsoft/agent-lightning/blob/v0.3.0/examples/spider/README.md"
+      },
+      "github": {
+        "full_name": "microsoft/agent-lightning",
+        "stars": 19017,
+        "stars_as_of": "2026-11-30",
+        "archived": false,
+        "license": "MIT",
+        "license_evidence": "https://api.github.com/repos/microsoft/agent-lightning/license",
+        "default_branch_commit": {
+          "url": "https://github.com/microsoft/agent-lightning/commit/6d7f272806d0f210f6c98b32081adeccdeb343f7",
+          "committed_at": "2026-11-26T06:47:21Z"
+        },
+        "latest_release": {
+          "tag": "v1.0.3",
+          "published_at": "2026-11-03T08:47:17Z",
+          "url": "https://github.com/microsoft/agent-lightning/releases/tag/v1.0.3"
+        }
+      }
+    },
+    {
+      "id": "hermes-agent",
+      "title": "Hermes Agent",
+      "category": "implementation",
+      "url": "https://github.com/NousResearch/hermes-agent",
+      "date": "2026-11-28",
+      "date_basis": "released",
+      "date_evidence": "https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.5",
+      "publisher": "Nous Research",
+      "language": "en",
+      "tags": [
+        "Skills",
+        "记忆",
+        "会话",
+        "经验复用",
+        "持久状态"
+      ],
+      "what_changes": "可复用的技能和记忆",
+      "summary": "从一段重复的文本整理或分析任务入手，观察 Agent 怎样保存并在后续会话按需载入技能。把产物与原任务结果一起检查。",
+      "evidence_scope": "MIT。官方技能文档说明了 Agent 可创建、更新和按需加载技能。能力边界来自该运行时的配置与任务反馈。",
+      "sources": {
+        "docs": "https://hermes-agent.nousresearch.com/docs/user-guide/features/skills"
+      },
+      "github": {
+        "full_name": "NousResearch/hermes-agent",
+        "stars": 267090,
+        "stars_as_of": "2026-11-30",
+        "archived": false,
+        "license": "MIT",
+        "license_evidence": "https://api.github.com/repos/NousResearch/hermes-agent/license",
+        "default_branch_commit": {
+          "url": "https://github.com/NousResearch/hermes-agent/commit/14c58b599d9c683feab93f99598cd48060aff219",
+          "committed_at": "2026-11-30T06:49:16Z"
+        },
+        "latest_release": {
+          "tag": "v0.23.5",
+          "published_at": "2026-11-28T03:20:13Z",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.5"
+        }
+      }
+    },
+    {
+      "id": "agentic-context-engine",
+      "title": "Agentic Context Engine (ACE)",
+      "category": "implementation",
+      "url": "https://github.com/kayba-ai/agentic-context-engine",
+      "date": "2026-09-23",
+      "date_basis": "released",
+      "date_evidence": "https://github.com/kayba-ai/agentic-context-engine/releases/tag/v0.13.0",
+      "publisher": "Kayba AI",
+      "language": "en",
+      "tags": [
+        "playbook",
+        "上下文",
+        "反馈",
+        "经验复用"
+      ],
+      "what_changes": "基于反馈演进的上下文 playbook",
+      "summary": "按 Quick Start 把任务结果和反馈收集进可复用的 playbook，再用未参与更新的查询检查条目是否带来收益。",
+      "evidence_scope": "Apache-2.0 仓库与公开文档可读。文档同时提供接入方式，运行按所选模型或服务配置。",
+      "sources": {
+        "example": "https://kayba-ai.github.io/agentic-context-engine/latest/getting-started/quick-start/"
+      },
+      "github": {
+        "full_name": "kayba-ai/agentic-context-engine",
+        "stars": 2616,
+        "stars_as_of": "2026-11-30",
+        "archived": false,
+        "license": "Apache-2.0",
+        "license_evidence": "https://api.github.com/repos/kayba-ai/agentic-context-engine/license",
+        "default_branch_commit": {
+          "url": "https://github.com/kayba-ai/agentic-context-engine/commit/3a319831785ede6ba4a3a4002756233095c59e17",
+          "committed_at": "2026-09-23T14:08:35Z"
+        },
+        "latest_release": {
+          "tag": "v0.13.0",
+          "published_at": "2026-09-23T14:10:51Z",
+          "url": "https://github.com/kayba-ai/agentic-context-engine/releases/tag/v0.13.0"
+        }
+      }
+    },
+    {
+      "id": "aide-ml",
+      "title": "AIDE ML",
+      "category": "implementation",
+      "url": "https://github.com/WecoAI/aideml",
+      "date": "2025-11-05",
+      "date_basis": "released",
+      "date_evidence": "https://github.com/WecoAI/aideml/releases/tag/v0.2.2",
+      "publisher": "Weco AI",
+      "language": "en",
+      "tags": [
+        "机器学习工程",
+        "房价预测",
+        "代码树搜索",
+        "自动实验"
+      ],
+      "what_changes": "任务候选代码与搜索树",
+      "summary": "用固定版的 House Prices 样例观察草拟、调试、比较验证指标与分支选择，适合和 AIDE² 的外层 Agent 自改写作对照。",
+      "evidence_scope": "MIT。v0.2.2 有 CLI、房价样例和模型配置。这里收录 AIDE 算法的参考实现，证据来自任务代码搜索。",
+      "sources": {
+        "example": "https://github.com/WecoAI/aideml/tree/v0.2.2"
+      },
+      "github": {
+        "full_name": "WecoAI/aideml",
+        "stars": 1638,
+        "stars_as_of": "2026-11-30",
+        "archived": false,
+        "license": "MIT",
+        "license_evidence": "https://api.github.com/repos/WecoAI/aideml/license",
+        "default_branch_commit": {
+          "url": "https://github.com/WecoAI/aideml/commit/b39bb0e145e7785bcbc29e1b5d123f01d8f04c2c",
+          "committed_at": "2026-11-21T21:59:37Z"
+        },
+        "latest_release": {
+          "tag": "v0.2.2",
+          "published_at": "2025-11-05T11:11:13Z",
+          "url": "https://github.com/WecoAI/aideml/releases/tag/v0.2.2"
+        }
+      }
+    },
+    {
+      "id": "agentevolver",
+      "title": "AgentEvolver",
+      "category": "implementation",
+      "url": "https://github.com/modelscope/AgentEvolver",
+      "date": "2025-11-13",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2511.10395",
+      "publisher": "ModelScope",
+      "language": "en",
+      "tags": [
+        "强化学习",
+        "AppWorld",
+        "经验复用",
+        "模型训练"
+      ],
+      "what_changes": "训练任务、经验导航与轨迹奖励",
+      "summary": "从 AppWorld 的 basic 配置读起，再与引入 ReMe 的完整配置对照，看任务生成、经验复用和奖励归因如何进入训练。",
+      "evidence_scope": "Apache-2.0 研究代码。AppWorld 模拟环境和训练配置可查，运行需要按上游准备环境、模型和训练资源。",
+      "sources": {
+        "example": "https://github.com/modelscope/AgentEvolver/blob/a5a8db8689d6493b028107dcb4c27415441581dc/examples/basic.yaml",
+        "paper": "https://arxiv.org/abs/2511.10395"
+      },
+      "github": {
+        "full_name": "modelscope/AgentEvolver",
+        "stars": 1594,
+        "stars_as_of": "2026-11-30",
+        "archived": false,
+        "license": "Apache-2.0",
+        "license_evidence": "https://api.github.com/repos/modelscope/AgentEvolver/license",
+        "default_branch_commit": {
+          "url": "https://github.com/modelscope/AgentEvolver/commit/a5a8db8689d6493b028107dcb4c27415441581dc",
+          "committed_at": "2026-03-28T04:58:20Z"
+        }
+      }
+    },
+    {
+      "id": "openevolve",
+      "title": "OpenEvolve",
+      "category": "implementation",
+      "url": "https://github.com/algorithmicsuperintelligence/openevolve",
+      "date": "2026-11-02",
+      "date_basis": "released",
+      "date_evidence": "https://github.com/algorithmicsuperintelligence/openevolve/releases/tag/v0.4.1",
+      "publisher": "Algorithmic Superintelligence",
+      "language": "en",
+      "tags": [
+        "进化搜索",
+        "函数最小化",
+        "程序变体",
+        "自动实验"
+      ],
+      "what_changes": "由可执行评分器衡量的目标程序",
+      "summary": "从 v0.4.1 的函数最小化示例比较初始程序、评分函数与迭代结果，核对单次运行的迭代预算。",
+      "evidence_scope": "Apache-2.0 框架与示例。默认示例优化目标程序，可观察候选搜索与评分；模型接入按配置准备。",
+      "sources": {
+        "example": "https://github.com/algorithmicsuperintelligence/openevolve/blob/v0.4.1/examples/function_minimization/config.yaml"
+      },
+      "github": {
+        "full_name": "algorithmicsuperintelligence/openevolve",
+        "stars": 7895,
+        "stars_as_of": "2026-11-30",
+        "archived": false,
+        "license": "Apache-2.0",
+        "license_evidence": "https://api.github.com/repos/algorithmicsuperintelligence/openevolve/license",
+        "default_branch_commit": {
+          "url": "https://github.com/algorithmicsuperintelligence/openevolve/commit/01cb16ad23d40de836f58ecaf9283318bd4d52c6",
+          "committed_at": "2026-11-29T02:40:36Z"
+        },
+        "latest_release": {
+          "tag": "v0.4.1",
+          "published_at": "2026-11-02T06:35:08Z",
+          "url": "https://github.com/algorithmicsuperintelligence/openevolve/releases/tag/v0.4.1"
+        }
+      }
+    },
+    {
+      "id": "ronacher-software-atelier",
+      "title": "The Software Atelier",
+      "category": "sharing",
+      "url": "https://ai.engineer/code/2026/talks/armin-ronacher",
+      "date": "2026-11-12",
+      "date_basis": "event",
+      "date_evidence": "https://ai.engineer/code/2026/talks/armin-ronacher",
+      "publisher": "Armin Ronacher · AI Engineer CODE",
+      "language": "en",
+      "tags": [
+        "pi-autoresearch",
+        "harness",
+        "实录",
+        "性能优化"
+      ],
+      "what_changes": "何时需要额外的实验 harness",
+      "summary": "在 42:11 左右看 Ronacher 如何用 pi-autoresearch 的性能优化任务说明，为什么要随模型能力重新评估额外的运行逻辑。",
+      "evidence_scope": "主办方页面提供分段回放与带时间戳的机器转写。把分享视为工程经验，并对照自己的任务做重复评测。"
+    },
+    {
+      "id": "socher-automated-research",
+      "title": "First Steps Toward Automated AI Research",
+      "category": "sharing",
+      "url": "https://about.you.com/resources/richard-socher-ai-engineer-eureka-machine-recursive-self-improvement",
+      "date": "2026-07-30",
+      "date_basis": "published",
+      "date_evidence": "https://about.you.com/resources/richard-socher-ai-engineer-eureka-machine-recursive-self-improvement",
+      "publisher": "Richard Socher · AI Engineer",
+      "language": "en",
+      "tags": [
+        "nanochat",
+        "自动实验",
+        "实录",
+        "基线",
+        "随机种子"
+      ],
+      "what_changes": "自动搜索训练方案与实验对照",
+      "summary": "从 nanochat 的例子读起，关注单候选时间、完整搜索预算、清理后的基线与多种子评测。",
+      "evidence_scope": "讲者团队发布逐字稿及视频入口。分享中的效果来自团队报告，实验预算和硬件条件应一起阅读。",
+      "sources": {
+        "recording": "https://ai.engineer/talks/pWXUkLP9uWM-first-steps-toward-automated-ai-research"
+      }
+    },
+    {
+      "id": "karpathy-loopy-era",
+      "title": "Andrej Karpathy on Code Agents, AutoResearch, and the Loopy Era of AI",
+      "category": "sharing",
+      "url": "https://www.youtube.com/watch?v=kwSVtQ7dziU",
+      "date": "2026-03-20",
+      "date_basis": "published",
+      "date_evidence": "https://www.youtube.com/watch?v=kwSVtQ7dziU",
+      "publisher": "Andrej Karpathy / Sarah Guo",
+      "language": "en",
+      "tags": [
+        "autoresearch",
+        "单 GPU",
+        "nanochat",
+        "实录"
+      ],
+      "what_changes": "研究者定义的实验指令与训练循环",
+      "summary": "从 Karpathy 自己的分享了解为何用可度量的小实验约束修改，并对照仓库中的实验协议和验证指标。",
+      "evidence_scope": "公开视频。原始仓库提供配套代码与实验约定。",
+      "sources": {
+        "companion": "https://github.com/karpathy/autoresearch"
+      }
+    },
+    {
+      "id": "performance-factory",
+      "title": "How OpenAI’s Performance Factory keeps ChatGPT fast",
+      "category": "technical-guide",
+      "url": "https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast/",
+      "date": "2026-11-19",
+      "date_basis": "published",
+      "date_evidence": "https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast/",
+      "publisher": "OpenAI Engineering",
+      "language": "en",
+      "tags": [
+        "生产回归",
+        "轨迹",
+        "性能优化",
+        "验证",
+        "人工审核"
+      ],
+      "what_changes": "性能回归排查流程及可积累的运行指令",
+      "summary": "沿一次性能告警看 Agent 如何取证、提出修复、提交工程师审核，并由后续 Agent 在部署后验证是否回到基线。",
+      "evidence_scope": "团队发布的生产工程案例。可借鉴触发、修复与回验的责任拆分；实际工具、遥测与工作流由内部平台提供。"
+    },
+    {
+      "id": "learning-in-production",
+      "title": "Autonomous Agent Learning in Production",
+      "category": "technical-guide",
+      "url": "https://bauplanlabs.github.io/SAO-workshop/papers/86.pdf",
+      "date": "2026-05-26",
+      "date_basis": "event",
+      "date_evidence": "https://bauplanlabs.github.io/SAO-workshop/",
+      "publisher": "SAO Workshop · ACM CAIS",
+      "language": "en",
+      "tags": [
+        "生产轨迹",
+        "评测快照",
+        "回归",
+        "候选搜索",
+        "LLM-as-judge"
+      ],
+      "what_changes": "生产 Agent 的提示、工具或运行逻辑候选",
+      "summary": "从生产请求构造固定评测快照，按项目定义的评分规则比较候选改动。观察数据集如何分别面向弱点、当前流量与历史回归。",
+      "evidence_scope": "工作坊短文公开技术设计与实验说明。生产流量、判分规则与完整实现未作为本文附件收录。",
+      "sources": {
+        "project": "https://bauplanlabs.github.io/SAO-workshop/"
+      }
+    },
+    {
+      "id": "openai-in-house-data-agent",
+      "title": "Inside OpenAI’s in-house data agent",
+      "category": "technical-guide",
+      "url": "https://openai.com/index/inside-our-in-house-data-agent/",
+      "date": "2026-01-29",
+      "date_basis": "published",
+      "date_evidence": "https://openai.com/index/inside-our-in-house-data-agent/",
+      "publisher": "OpenAI Engineering",
+      "language": "en",
+      "tags": [
+        "Data Agent",
+        "问数",
+        "Text-to-SQL",
+        "业务口径",
+        "记忆",
+        "Golden SQL"
+      ],
+      "what_changes": "经用户确认的业务记忆与问数回归",
+      "summary": "看用户纠正怎样进入个人或全局记忆，以及团队怎样用人工编写的标准 SQL、真实执行结果和持续评测检查问数变更。",
+      "evidence_scope": "团队架构文章描述内部系统。可借鉴记忆确认、数据权限与结果比对设计。"
+    },
+    {
+      "id": "anthropic-agent-evals",
+      "title": "Demystifying evals for AI agents",
+      "category": "technical-guide",
+      "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+      "date": "2026-01-09",
+      "date_basis": "published",
+      "date_evidence": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+      "publisher": "Anthropic",
+      "language": "en",
+      "tags": [
+        "评测闭环",
+        "测试集",
+        "评分器",
+        "执行轨迹",
+        "回归"
+      ],
+      "what_changes": "评测题、评分方式和轨迹诊断",
+      "summary": "从已知失败构建任务，用代码、模型或人工判分对照实际产物，记录改动前后的能力与回归。",
+      "evidence_scope": "作者的评测工程方案与实践经验，适合制定评测反馈和留出题协议。"
     }
   ],
   "refresh_history": [
@@ -453,6 +847,25 @@
         "rsi-exam",
         "aide2",
         "rhi"
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "kind": "implementation-and-sharing",
+      "added": [
+        "agent-lightning",
+        "hermes-agent",
+        "agentic-context-engine",
+        "aide-ml",
+        "agentevolver",
+        "openevolve",
+        "ronacher-software-atelier",
+        "socher-automated-research",
+        "karpathy-loopy-era",
+        "performance-factory",
+        "learning-in-production",
+        "openai-in-house-data-agent",
+        "anthropic-agent-evals"
       ]
     }
   ]

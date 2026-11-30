@@ -22,6 +22,15 @@
 | 是否只是换来更高的平均分？ | [RecurSciBench](https://arxiv.org/abs/2611.32508) | 保留题级前后结果，单列退化与跨领域迁移。 |
 | 是否来自更高的工具或推理预算？ | [Flex-RSI](https://arxiv.org/abs/2611.08946) · [RSI-Exam](https://rsi-exam.ai/blog.html) | 固定预算与评分器，对照没有更新的原版本。 |
 
+## 从示例开始
+
+| 可试的问题 | 起点 | 先核对的输出 |
+| --- | --- | --- |
+| SQL 结果怎样成为训练奖励？ | [Agent Lightning v0.3.0 · Spider](https://github.com/microsoft/agent-lightning/blob/v0.3.0/examples/spider/README.md) | 对照模型 SQL、实际执行结果和评分逻辑。新版 [v1.0.3 Quick Start](https://github.com/microsoft/agent-lightning/blob/v1.0.3/docs/01-quick-start.md) 使用 Calc-X 和 GPU 环境。 |
+| 一次经验能否帮到下一次？ | [ACE Quick Start](https://kayba-ai.github.io/agentic-context-engine/latest/getting-started/quick-start/) · [Hermes 技能](https://hermes-agent.nousresearch.com/docs/user-guide/features/skills) | 比较更新前后的上下文或技能内容，复跑相似任务和留出任务。 |
+| 如何用单一指标筛选程序变体？ | [AIDE ML 房价预测](https://github.com/WecoAI/aideml/tree/v0.2.2) · [OpenEvolve 函数最小化](https://github.com/algorithmicsuperintelligence/openevolve/blob/v0.4.1/examples/function_minimization/config.yaml) | 保存初始指标、候选、选中版本和迭代预算。 |
+| 如何把任务生成与轨迹归因接入训练？ | [AgentEvolver AppWorld](https://github.com/modelscope/AgentEvolver/blob/a5a8db8689d6493b028107dcb4c27415441581dc/examples/basic.yaml) | 用基础配置和完整配置对照采样、经验和奖励。 |
+
 ## 给 DataAgent 做一个小实验
 
 以“减少业务指标口径错误”为目标。先用 GEPA 比较外置提示词的候选版本，再用 SelfImprove-Bench 和 RecurSciBench 的思路检查迁移。
@@ -32,3 +41,5 @@
 4. **用同样条件比较。** 给基线与候选相同的快照、预算和评分器。保留数据查询证据、失败样例和版本差异，便于审核与复测。
 
 继续向 RSI 推进时，可以把改进对象从提示扩展到候选生成或实验调度策略。为改进器本身保留独立的版本和评测记录，检验换用它后下一轮是否更省成本或更容易发现有效改动。
+
+可对照 [OpenAI 内部 Data Agent 的工程案例](https://openai.com/index/inside-our-in-house-data-agent/)。把会话外可复用的纠正整理成经确认的记忆，再用人工维护的标准 SQL 和实际结果集做回归。

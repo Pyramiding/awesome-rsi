@@ -7,18 +7,22 @@
 | `agent-rsi` | 有公开实现的 Agent 自改写实验，验证过的 Agent 或 harness 版本可继续参与下一轮。 |
 | `model-harness` | 有公开实现或产物入口的模型训练、经验与 Agent 运行逻辑联动。 |
 | `engineering` | 自动跑实验、优化程序、提示、技能或状态的工程组件，对照其默认改进对象。 |
+| `implementation` | 有公开代码和可查示例或使用文档的实践入口，标明版本、启动条件与可以观察的结果。 |
 | `evaluation` | 公开说明任务、反馈、干预条件或版本选择规则的评测和环境。 |
+| `sharing` | 有作者或主办方公开实录、逐字稿或讲义的技术分享。 |
+| `technical-guide` | 第一方工程案例、技术方案或可复用的评测设计，标明它验证的范围。 |
 | `research` | 本合集以论文为主入口的自改进方法和实验。 |
 
 ## 日期与热度
 
-`date_basis` 解释 `date` 的来源。 `paper_v1` 取首次预印本提交日，`released` 取官方发布日，`repo_created` 记录 GitHub 建库日期。精确的 GitHub 时间保留 UTC 原值。GitHub 创建记录与公开发布记录分别保留。
+`date_basis` 解释 `date` 的来源。 `paper_v1` 取首次预印本提交日，`released` 取官方版本发布日期，`repo_created` 记录 GitHub 建库日期，`published` 取材料公开日，`event` 取主办方标注的活动日期。精确的 GitHub 时间保留 UTC 原值。
 
 `github.stars` 是 `github.stars_as_of` 当天的累计 Star 快照。README 只摘录代表项目。版本公告、预印本首发与默认分支提交分别表示不同的近期信号。发布说明优先用于判断具体变化，日常提交用来定位上游核对点。
 
 ## 证据与访问
 
 - 每条记录只计一次。附带的论文、项目页、版本、许可证和提交链接用于核验。
+- `publisher` 和 `tags` 提供检索线索，`language` 标明原始标题的语言。实录与示例链接标为 `sources.recording` 和 `sources.example`。只有文档公开的生产项目保留在技术方案。
 - `github` 字段标识收录的公开代码入口。使用前按 `github.license_evidence` 核对许可。Flex-RSI 标为 `pending`，OpenRSI 的原创材料标为 `CC-BY-NC-4.0`。上游单独分发的权重和数据可能适用其他条款。
 - 关注改进前后的同一模型、任务、预算和评分规则。区分用来选择候选的题、最终留出题和跨域迁移。论文中的结果按作者实验条件解读。
 - 首轮核对范围为一手材料、代码入口及仓库元数据。复现结果应另记运行版本、环境、预算、配置和结果附件。

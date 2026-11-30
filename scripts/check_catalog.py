@@ -7,8 +7,11 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-CATEGORIES = {"agent-rsi", "model-harness", "engineering", "evaluation", "research"}
-DATE_BASES = {"paper_v1", "released", "repo_created"}
+CATEGORIES = {
+    "agent-rsi", "model-harness", "engineering", "evaluation", "research",
+    "implementation", "sharing", "technical-guide",
+}
+DATE_BASES = {"paper_v1", "released", "repo_created", "published", "event"}
 
 
 def require(condition, message):
@@ -42,6 +45,12 @@ def main():
         for field in ("title", "summary", "what_changes", "evidence_scope"):
             require(entry[field].strip(), f"{item_id}: missing {field}")
         source_urls = [entry["date_evidence"], *entry.get("sources", {}).values()]
+        if entry["category"] == "implementation":
+            require("github" in entry, f"{item_id}: implementation without a code repository")
+            require(
+                {"docs", "example"} & entry.get("sources", {}).keys(),
+                f"{item_id}: implementation without documentation or example",
+            )
         if "github" in entry:
             repo = entry["github"]
             require(url == f"https://github.com/{repo['full_name']}", f"{item_id}: GitHub URL mismatch")

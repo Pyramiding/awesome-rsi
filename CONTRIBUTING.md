@@ -6,6 +6,8 @@
 
 编辑索引时沿用已有条目 ID。新条目在 [resources.json](resources.json) 中补齐字段，在 [README.md](README.md) 放入适合读者的入口，并在 [UPDATES.md](UPDATES.md) 标明本次变化。上游许可与所收录证据的范围按 [收录规则](METHODOLOGY.md) 写清。
 
+落地项目请附可核对的示例或使用文档，以及对应版本。公开分享请带原始回放、逐字稿或讲义入口。网页直接读取同一份索引。
+
 ```sh
 python3 scripts/check_catalog.py
 ```

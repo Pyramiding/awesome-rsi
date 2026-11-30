@@ -1,20 +1,37 @@
 # Awesome RSI · 2026
 
+**[打开网页版 →](https://pyramiding.github.io/awesome-rsi/)** · 搜索和分类筛选 · [网页维护说明](WEB.md)
+
 > 递归式自我改进（Recursive Self-Improvement）的项目与评测索引。看清每个项目改了哪一层、谁接手下一轮，以及改进能否迁移。
 
 A source-checked guide to recursive self-improvement, automated research, and agent evaluation. Chinese notes with original-language sources.
 
-**17 条资料** · **13 个公开代码入口** · 核对截至 **2026-11-30（Asia/Shanghai）**
+**30 条资料** · **19 个公开代码入口** · 核对截至 **2026-11-30（Asia/Shanghai）**
 
 | 你的目标 | 从这里开始 |
 | --- | --- |
 | 看最近有什么值得跟 | [近期发布与社区关注](#近期发布与社区关注) |
 | 理解 Agent 怎样改进自身 | [Agent 自改写](#agent-自改写) → [模型与 harness 联动](#模型与-harness-联动) |
 | 找可借鉴的实验工具 | [工程工具与自动实验](#工程工具与自动实验) |
+| 找能按示例试用的实现 | [落地项目](#落地项目) → [项目试用路线](PROJECT_GUIDE.md#从示例开始) |
+| 看公开实录和工程方案 | [公开分享与技术方案](TALKS.md) |
 | 评估改进是否能迁移 | [评测与环境](#评测与环境) → [项目试读路线](PROJECT_GUIDE.md#评估改进能不能迁移) |
 | 给 DataAgent 做一个小实验 | [DataAgent 试用路线](PROJECT_GUIDE.md#给-dataagent-做一个小实验) |
 
 [收录规则](METHODOLOGY.md) · [更新记录](UPDATES.md) · [机器可读索引](resources.json) · [贡献指南](CONTRIBUTING.md)
+
+## 落地项目
+
+| 项目 | 从哪里开始 | 可对照的变化 |
+| --- | --- | --- |
+| [Agent Lightning](https://github.com/microsoft/agent-lightning) | [v1.0.3 快速开始](https://github.com/microsoft/agent-lightning/blob/v1.0.3/docs/01-quick-start.md) · [旧版 v0.3.0 Spider 示例](https://github.com/microsoft/agent-lightning/blob/v0.3.0/examples/spider/README.md) | 读 Agent 轨迹怎样进入训练。问数场景沿旧版示例检查 SQL 执行结果与奖励。 |
+| [Hermes Agent](https://github.com/NousResearch/hermes-agent) | [技能系统文档](https://hermes-agent.nousresearch.com/docs/user-guide/features/skills) | 复做同类任务，观察技能怎样被创建、更新、再加载。 |
+| [Agentic Context Engine](https://github.com/kayba-ai/agentic-context-engine) | [Quick Start](https://kayba-ai.github.io/agentic-context-engine/latest/getting-started/quick-start/) | 将任务反馈沉淀到 playbook，在新任务里检查可复用性。 |
+| [AIDE ML](https://github.com/WecoAI/aideml) | [v0.2.2 房价预测示例](https://github.com/WecoAI/aideml/tree/v0.2.2) | 从候选代码树追到验证指标、分支扩展与调试。 |
+| [AgentEvolver](https://github.com/modelscope/AgentEvolver) | [AppWorld 基础配置](https://github.com/modelscope/AgentEvolver/blob/a5a8db8689d6493b028107dcb4c27415441581dc/examples/basic.yaml) | 对照基础版与带经验复用版怎样产生任务和奖励。 |
+| [OpenEvolve](https://github.com/algorithmicsuperintelligence/openevolve) | [v0.4.1 函数最小化示例](https://github.com/algorithmicsuperintelligence/openevolve/blob/v0.4.1/examples/function_minimization/config.yaml) | 对比初始程序、评分器和迭代后的候选。 |
+
+公开分享里可以从 [Karpathy 的 AutoResearch 实录](https://www.youtube.com/watch?v=kwSVtQ7dziU) 开始，工程方案里可以先读 [OpenAI 内部 Data Agent 的记忆与标准 SQL 评测](https://openai.com/index/inside-our-in-house-data-agent/) 与 [Performance Factory 上线后的回验](https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast/)。 [完整导航](TALKS.md)
 
 ## 近期发布与社区关注
 
