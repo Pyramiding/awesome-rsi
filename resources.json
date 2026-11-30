@@ -1,0 +1,459 @@
+{
+  "schema_version": "1.0",
+  "as_of": "2026-11-30",
+  "timezone": "Asia/Shanghai",
+  "scope": "递归式自我改进、相邻的自动实验与 Agent 评测。中文注释，一手来源。",
+  "resources": [
+    {
+      "id": "rrsi",
+      "title": "RRSI · Regularized Recursive Self-Improvement of Agent Harnesses",
+      "category": "agent-rsi",
+      "url": "https://github.com/google-research/rrsi",
+      "date": "2026-09-21",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2609.24972",
+      "what_changes": "提示词、工具、记忆和控制流等 Agent harness 组件",
+      "summary": "限制每轮候选修改的范围与复杂度，在评测后选出后续迭代使用的 harness。可对照有无正则化时的迁移表现和用量。",
+      "evidence_scope": "论文和 Apache-2.0 代码可读。论文结果基于冻结的底座模型和指定评测。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2609.24972",
+        "project": "https://regularized-rsi.com/"
+      },
+      "github": {
+        "full_name": "google-research/rrsi",
+        "stars": 1842,
+        "stars_as_of": "2026-11-30",
+        "archived": false,
+        "license": "Apache-2.0",
+        "license_evidence": "https://api.github.com/repos/google-research/rrsi/license",
+        "default_branch_commit": {
+          "url": "https://github.com/google-research/rrsi/commit/be50316e1db05914068a973f322770ef08ed7ba1",
+          "committed_at": "2026-09-23T22:16:24Z"
+        }
+      }
+    },
+    {
+      "id": "dgm",
+      "title": "Darwin Gödel Machine (DGM)",
+      "category": "agent-rsi",
+      "url": "https://github.com/jennyzzt/dgm",
+      "date": "2025-05-29",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2505.22954",
+      "what_changes": "编码 Agent 的代码与工具",
+      "summary": "从候选档案中选一个 Agent 改写，以编码基准评判，保留可继续演化的变体。适合读候选保留与跨代选择。",
+      "evidence_scope": "论文和 Apache-2.0 代码可读。记录的是选定编码基准上的改进。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2505.22954",
+        "project": "https://sakana.ai/dgm/"
+      },
+      "github": {
+        "full_name": "jennyzzt/dgm",
+        "stars": 2557,
+        "stars_as_of": "2026-11-30",
+        "archived": false,
+        "license": "Apache-2.0",
+        "license_evidence": "https://api.github.com/repos/jennyzzt/dgm/license",
+        "default_branch_commit": {
+          "url": "https://github.com/jennyzzt/dgm/commit/a565fd2d1dca504ef5104a7cc0f3bdc4ab9b4fd2",
+          "committed_at": "2025-08-13T10:40:14Z"
+        }
+      }
+    },
+    {
+      "id": "mgm",
+      "title": "Mendel Gödel Machine (MGM)",
+      "category": "agent-rsi",
+      "url": "https://github.com/RealLcz/MGM",
+      "date": "2026-08-07",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2608.07645",
+      "what_changes": "编码 Agent 的 harness 与工具",
+      "summary": "比较已有候选在多项任务上的表现，生成修改并从不同谱系复用有用组件。论文另测跨任务和跨模型迁移。",
+      "evidence_scope": "论文和 Apache-2.0 研究代码可读。迁移结论来自作者选定的编码任务和底座模型。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2608.07645",
+        "project": "https://reallcz.github.io/MGM/"
+      },
+      "github": {
+        "full_name": "RealLcz/MGM",
+        "stars": 40,
+        "stars_as_of": "2026-11-30",
+        "archived": false,
+        "license": "Apache-2.0",
+        "license_evidence": "https://api.github.com/repos/RealLcz/MGM/license",
+        "default_branch_commit": {
+          "url": "https://github.com/RealLcz/MGM/commit/64e8b3d1fa243e67b7d8a0915c125b434d6a17fd",
+          "committed_at": "2026-11-20T10:17:53Z"
+        }
+      }
+    },
+    {
+      "id": "sica",
+      "title": "A Self-Improving Coding Agent (SICA)",
+      "category": "agent-rsi",
+      "url": "https://github.com/MaximeRobeyns/self_improving_coding_agent",
+      "date": "2025-04-21",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2504.15228",
+      "what_changes": "编码 Agent 自己的 Python 代码",
+      "summary": "用同一套编码 Agent 完成任务和修改自身代码，结合基准验证下一版 Agent。",
+      "evidence_scope": "论文和 MIT 研究原型可读。与 DGM 对照时，阅读重点是自改接口和候选选择。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2504.15228"
+      },
+      "github": {
+        "full_name": "MaximeRobeyns/self_improving_coding_agent",
+        "stars": 427,
+        "stars_as_of": "2026-11-30",
+        "archived": false,
+        "license": "MIT",
+        "license_evidence": "https://api.github.com/repos/MaximeRobeyns/self_improving_coding_agent/license",
+        "default_branch_commit": {
+          "url": "https://github.com/MaximeRobeyns/self_improving_coding_agent/commit/ed8275dca4d3c5dbf77229964351fe9b424797dc",
+          "committed_at": "2025-04-23T23:28:08Z"
+        }
+      }
+    },
+    {
+      "id": "openrsi",
+      "title": "OpenRSI · OpenMLE / Frontis-MA1",
+      "category": "model-harness",
+      "url": "https://github.com/FrontisAI/OpenRSI",
+      "date": "2026-07-31",
+      "date_basis": "released",
+      "date_evidence": "https://github.com/FrontisAI/OpenRSI/blob/71ae803a035d5e3b78c19fa49ed9f67d0550cbaa/README.md",
+      "what_changes": "机器学习工程搜索系统、实验轨迹与模型后训练",
+      "summary": "把程序草拟、改进、调试和交叉组合用于搜索，借助可执行反馈构造训练数据，再让训练后的模型参与搜索。",
+      "evidence_scope": "作者公开代码及独立分发的权重和数据入口。仓库原创材料采用非商业许可，各分发物条款需分别核对。论文结果是模型与搜索系统的组合表现。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2607.28568"
+      },
+      "github": {
+        "full_name": "FrontisAI/OpenRSI",
+        "stars": 932,
+        "stars_as_of": "2026-11-30",
+        "archived": false,
+        "license": "CC-BY-NC-4.0",
+        "license_evidence": "https://github.com/FrontisAI/OpenRSI/blob/71ae803a035d5e3b78c19fa49ed9f67d0550cbaa/LICENSE",
+        "default_branch_commit": {
+          "url": "https://github.com/FrontisAI/OpenRSI/commit/71ae803a035d5e3b78c19fa49ed9f67d0550cbaa",
+          "committed_at": "2026-09-17T14:17:35Z"
+        }
+      }
+    },
+    {
+      "id": "autoresearch",
+      "title": "Karpathy autoresearch",
+      "category": "engineering",
+      "url": "https://github.com/karpathy/autoresearch",
+      "date": "2026-03-06",
+      "date_basis": "repo_created",
+      "date_evidence": "https://api.github.com/repos/karpathy/autoresearch",
+      "what_changes": "单 GPU nanochat 训练脚本",
+      "summary": "Agent 在固定实验时限内修改训练脚本、执行并比较验证指标，保留有收益的修改。适合学习可计分的自动实验。",
+      "evidence_scope": "MIT 声明见上游 README。默认循环优化训练实验，Agent 的运行机制由外部提供。",
+      "github": {
+        "full_name": "karpathy/autoresearch",
+        "stars": 100801,
+        "stars_as_of": "2026-11-30",
+        "archived": false,
+        "license": "MIT",
+        "license_evidence": "https://github.com/karpathy/autoresearch#license",
+        "default_branch_commit": {
+          "url": "https://github.com/karpathy/autoresearch/commit/228791fb499afffb54b46200aca536f79142f117",
+          "committed_at": "2026-03-26T00:07:37Z"
+        }
+      }
+    },
+    {
+      "id": "prime",
+      "title": "Prime Agent",
+      "category": "engineering",
+      "url": "https://github.com/PrimeIntellect-ai/prime-agent",
+      "date": "2026-11-18",
+      "date_basis": "released",
+      "date_evidence": "https://github.com/PrimeIntellect-ai/prime-agent/releases/tag/v0.10.5",
+      "what_changes": "可持久化的补充提示、记忆、技能和子 Agent 规格",
+      "summary": "RLM 运行时提供程序化上下文和工具调用，Continual Harness 用轨迹做小步更新并记录可回退版本。",
+      "evidence_scope": "公开运行时和 MIT 声明可读。文档中的 /refine 更新补充状态，基础系统提示固定。",
+      "github": {
+        "full_name": "PrimeIntellect-ai/prime-agent",
+        "stars": 22958,
+        "stars_as_of": "2026-11-30",
+        "archived": false,
+        "license": "MIT",
+        "license_evidence": "https://github.com/PrimeIntellect-ai/prime-agent/blob/f0b1850746d2176ea150972c3ca2bbef51f7031c/LICENSE",
+        "default_branch_commit": {
+          "url": "https://github.com/PrimeIntellect-ai/prime-agent/commit/f0b1850746d2176ea150972c3ca2bbef51f7031c",
+          "committed_at": "2026-11-30T05:40:00Z"
+        },
+        "latest_release": {
+          "tag": "v0.10.5",
+          "published_at": "2026-11-18T19:15:02Z",
+          "url": "https://github.com/PrimeIntellect-ai/prime-agent/releases/tag/v0.10.5"
+        }
+      }
+    },
+    {
+      "id": "pi-autoresearch",
+      "title": "pi-autoresearch",
+      "category": "engineering",
+      "url": "https://github.com/davebcn87/pi-autoresearch",
+      "date": "2026-11-28",
+      "date_basis": "released",
+      "date_evidence": "https://github.com/davebcn87/pi-autoresearch/releases/tag/v2.0.0",
+      "what_changes": "用户指定的代码和可测量目标",
+      "summary": "pi 扩展将执行基准、检查、指标解析、保留或回退和日志合到一个实验操作中。v2.0.0 提供重新设计的实验接口。",
+      "evidence_scope": "MIT 仓库和版本说明可读。默认改进对象由实验配置和被测项目决定。",
+      "github": {
+        "full_name": "davebcn87/pi-autoresearch",
+        "stars": 8279,
+        "stars_as_of": "2026-11-30",
+        "archived": false,
+        "license": "MIT",
+        "license_evidence": "https://api.github.com/repos/davebcn87/pi-autoresearch/license",
+        "default_branch_commit": {
+          "url": "https://github.com/davebcn87/pi-autoresearch/commit/4a82acab036604f48dd7f71eb4f262dca720801d",
+          "committed_at": "2026-11-28T11:02:50Z"
+        },
+        "latest_release": {
+          "tag": "v2.0.0",
+          "published_at": "2026-11-28T11:03:25Z",
+          "url": "https://github.com/davebcn87/pi-autoresearch/releases/tag/v2.0.0"
+        }
+      }
+    },
+    {
+      "id": "gepa",
+      "title": "GEPA · Reflective Prompt Evolution",
+      "category": "engineering",
+      "url": "https://github.com/gepa-ai/gepa",
+      "date": "2025-07-25",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2507.19457",
+      "what_changes": "可外置的提示词、配置或代码",
+      "summary": "用执行轨迹和文字反馈生成候选修改，再按样例表现保留有用的候选。可作为 DataAgent 提示词优化的起点。",
+      "evidence_scope": "MIT 库与论文可读。由调用方定义优化目标、反馈和候选边界。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2507.19457"
+      },
+      "github": {
+        "full_name": "gepa-ai/gepa",
+        "stars": 7641,
+        "stars_as_of": "2026-11-30",
+        "archived": false,
+        "license": "MIT",
+        "license_evidence": "https://api.github.com/repos/gepa-ai/gepa/license",
+        "default_branch_commit": {
+          "url": "https://github.com/gepa-ai/gepa/commit/ce5b0d6e3d6af6c6dbec6de2c54536bbb961d309",
+          "committed_at": "2026-11-09T09:07:36Z"
+        },
+        "latest_release": {
+          "tag": "v0.1.4",
+          "published_at": "2026-07-15T14:50:58Z",
+          "url": "https://github.com/gepa-ai/gepa/releases/tag/v0.1.4"
+        }
+      }
+    },
+    {
+      "id": "shinka",
+      "title": "ShinkaEvolve",
+      "category": "engineering",
+      "url": "https://github.com/SakanaAI/ShinkaEvolve",
+      "date": "2025-09-17",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2509.19349",
+      "what_changes": "有可执行评分器的目标程序",
+      "summary": "用 LLM 提议程序变体，用进化搜索选择和复用候选。适合对照单一路径试验与多候选档案。",
+      "evidence_scope": "Apache-2.0 代码和论文可读。公开框架可用于程序搜索，默认例子以外部目标和评分器驱动。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2509.19349"
+      },
+      "github": {
+        "full_name": "SakanaAI/ShinkaEvolve",
+        "stars": 1556,
+        "stars_as_of": "2026-11-30",
+        "archived": false,
+        "license": "Apache-2.0",
+        "license_evidence": "https://api.github.com/repos/SakanaAI/ShinkaEvolve/license",
+        "default_branch_commit": {
+          "url": "https://github.com/SakanaAI/ShinkaEvolve/commit/d9d53e81591ff585275bf65145a88245d05a0db6",
+          "committed_at": "2026-11-29T13:47:33Z"
+        },
+        "latest_release": {
+          "tag": "v0.0.8",
+          "published_at": "2026-11-13T21:05:57Z",
+          "url": "https://github.com/SakanaAI/ShinkaEvolve/releases/tag/v0.0.8"
+        }
+      }
+    },
+    {
+      "id": "recurscibench",
+      "title": "RecurSciBench",
+      "category": "evaluation",
+      "url": "https://arxiv.org/abs/2611.32508",
+      "date": "2026-11-24",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2611.32508",
+      "what_changes": "比较科研 Agent 积累的经验在新任务上的迁移",
+      "summary": "用可执行的数据建模与分析任务，比较同类、跨类和跨领域迁移，记录总体提升和单项退化。",
+      "evidence_scope": "本批收录预印本和其中的评测协议。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2611.32508"
+      }
+    },
+    {
+      "id": "flex-rsi",
+      "title": "Flex-RSI",
+      "category": "evaluation",
+      "url": "https://github.com/flex-rsi/rsi-bench",
+      "date": "2026-11-06",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2611.08946",
+      "what_changes": "固定预算下的解题产物、执行器和改进器",
+      "summary": "执行器提交改动，改进器在任务反馈后迭代 harness。评测覆盖视觉、推理和机器人等任务，可对照改进器是否随轮次变化。",
+      "evidence_scope": "论文、项目页与公开源码可读。截至核对日仓库 README 的许可证区标明待补充。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2611.08946",
+        "project": "https://flex-rsi.github.io/"
+      },
+      "github": {
+        "full_name": "flex-rsi/rsi-bench",
+        "stars": 14,
+        "stars_as_of": "2026-11-30",
+        "archived": false,
+        "license": "pending",
+        "license_evidence": "https://github.com/flex-rsi/rsi-bench#license",
+        "default_branch_commit": {
+          "url": "https://github.com/flex-rsi/rsi-bench/commit/ebff61558d15dfd0ad64f636ca8318aec0386adb",
+          "committed_at": "2026-11-04T23:44:02Z"
+        }
+      }
+    },
+    {
+      "id": "selfimprove-bench",
+      "title": "SelfImprove-Bench",
+      "category": "evaluation",
+      "url": "https://github.com/theseus-labs-rsi/SelfImprove-Bench",
+      "date": "2026-11-02",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2611.02797",
+      "what_changes": "评估在不同任务、难度与场景上的迁移",
+      "summary": "将探索、规划、推理组织为可控任务，用 G0 到 G4 的层次衡量演化后的迁移。",
+      "evidence_scope": "预印本与公开评测代码可读。仓库说明采用 MIT，捆绑的第三方组件保有独立条款。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2611.02797"
+      },
+      "github": {
+        "full_name": "theseus-labs-rsi/SelfImprove-Bench",
+        "stars": 7,
+        "stars_as_of": "2026-11-30",
+        "archived": false,
+        "license": "MIT",
+        "license_evidence": "https://github.com/theseus-labs-rsi/SelfImprove-Bench/blob/569438708d3de1989ba9cbcd0667bf79d2cc5d30/LICENSE",
+        "default_branch_commit": {
+          "url": "https://github.com/theseus-labs-rsi/SelfImprove-Bench/commit/569438708d3de1989ba9cbcd0667bf79d2cc5d30",
+          "committed_at": "2026-11-05T11:43:38Z"
+        }
+      }
+    },
+    {
+      "id": "rsi-env",
+      "title": "RSI-Env",
+      "category": "evaluation",
+      "url": "https://arxiv.org/abs/2611.01736",
+      "date": "2026-11-01",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2611.01736",
+      "what_changes": "模型、harness 与跨轮次研究状态",
+      "summary": "独立控制器负责服务、评测和版本。在 Self 设置下，被接受的模型和 harness 接手下一轮。可对照不同目标说明和基准可见性。",
+      "evidence_scope": "本批收录预印本和附录中的环境与实验协议。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2611.01736"
+      }
+    },
+    {
+      "id": "rsi-exam",
+      "title": "RSI-Exam",
+      "category": "evaluation",
+      "url": "https://github.com/aiming-lab/RSI-Exam",
+      "date": "2026-08-26",
+      "date_basis": "repo_created",
+      "date_evidence": "https://api.github.com/repos/aiming-lab/RSI-Exam",
+      "what_changes": "长程机器学习研究任务中的可执行改进",
+      "summary": "把研究问题和评分做成可执行环境，对照基础 Agent、预算干预和 harness 迭代后的改进效果。",
+      "evidence_scope": "MIT 仓库、公开协议和榜单可读。跨系统对照应对齐任务、预算和评分口径。",
+      "sources": {
+        "project": "https://rsi-exam.ai/blog.html"
+      },
+      "github": {
+        "full_name": "aiming-lab/RSI-Exam",
+        "stars": 208,
+        "stars_as_of": "2026-11-30",
+        "archived": false,
+        "license": "MIT",
+        "license_evidence": "https://api.github.com/repos/aiming-lab/RSI-Exam/license",
+        "default_branch_commit": {
+          "url": "https://github.com/aiming-lab/RSI-Exam/commit/085036f6efabe2db832332b1de87fffffb913e87",
+          "committed_at": "2026-11-06T08:23:51Z"
+        }
+      }
+    },
+    {
+      "id": "aide2",
+      "title": "AIDE² · Recursive self-improvement of AI research agents",
+      "category": "research",
+      "url": "https://arxiv.org/abs/2609.26457",
+      "date": "2026-09-22",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2609.26457",
+      "what_changes": "研究 Agent 自己的搜索策略、记忆和其他代码",
+      "summary": "内层 Agent 在任务上做研究，外层评估候选；被接受的改写成为下一轮的研究 Agent。论文另用保留任务检查迁移。",
+      "evidence_scope": "本批收录预印本。八天得到七次改进是该论文的特定实验记录。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2609.26457"
+      }
+    },
+    {
+      "id": "rhi",
+      "title": "Recursive Harness Self-Improvement (RHI)",
+      "category": "research",
+      "url": "https://arxiv.org/abs/2607.15524",
+      "date": "2026-07-17",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2607.15524",
+      "what_changes": "以提示词描述的 Agent 运行循环",
+      "summary": "在若干轮内比较同一 harness 的历史修订与执行轨迹，用成对反馈调整下一版运行描述。",
+      "evidence_scope": "本批收录预印本，适合读 harness 迭代与训练轨迹质量的联系。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2607.15524"
+      }
+    }
+  ],
+  "refresh_history": [
+    {
+      "date": "2026-11-30",
+      "kind": "initial",
+      "added": [
+        "rrsi",
+        "dgm",
+        "mgm",
+        "sica",
+        "openrsi",
+        "autoresearch",
+        "prime",
+        "pi-autoresearch",
+        "gepa",
+        "shinka",
+        "recurscibench",
+        "flex-rsi",
+        "selfimprove-bench",
+        "rsi-env",
+        "rsi-exam",
+        "aide2",
+        "rhi"
+      ]
+    }
+  ]
+}
