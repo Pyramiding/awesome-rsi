@@ -832,14 +832,17 @@
       "date": "2026-11-11",
       "date_basis": "paper_v1",
       "date_evidence": "https://arxiv.org/abs/2611.15754",
-      "publisher": "Daniela Gottesman et al.",
+      "publisher": "NeurIPS 2026 CL4FMAgents 工作坊录用 · Daniela Gottesman et al.",
       "language": "en",
       "tags": [
         "MULTILOOP",
         "多 Agent",
         "信息检索",
         "运行框架",
-        "DeepSearchQA"
+        "DeepSearchQA",
+        "会议论文",
+        "会议工作坊",
+        "NeurIPS 2026 CL4FMAgents"
       ],
       "what_changes": "多 Agent 的提示、工具与编排代码",
       "summary": "让编码 Agent 根据执行轨迹诊断失败，反复评估并修改多 Agent 的运行框架。DeepSearchQA 案例中准确率有所改善，分工与信息共享的失败仍普遍存在。",
@@ -939,11 +942,11 @@
       "id": "huxley-godel-machine-paper",
       "title": "Huxley-Gödel Machine: Human-Level Coding Agent Development by an Approximation of the Optimal Self-Improving Machine",
       "category": "research",
-      "url": "https://arxiv.org/abs/2510.21614",
+      "url": "https://iclr.cc/virtual/2026/poster/10009359",
       "date": "2025-10-24",
       "date_basis": "paper_v1",
       "date_evidence": "https://arxiv.org/abs/2510.21614",
-      "publisher": "Wenyi Wang et al.",
+      "publisher": "ICLR 2026 主会 · Wenyi Wang et al.",
       "language": "en",
       "tags": [
         "HGM",
@@ -951,24 +954,28 @@
         "Agent 自改写",
         "候选档案",
         "谱系搜索",
-        "编码 Agent"
+        "编码 Agent",
+        "会议论文",
+        "会议主会",
+        "ICLR 2026"
       ],
       "what_changes": "编码 Agent 的自改写版本与扩展规则",
       "summary": "用候选后代的表现估计每条改进谱系的潜力，再决定继续扩展哪些 Agent 版本。适合与 DGM 的档案搜索并排阅读。",
       "evidence_scope": "作者在 SWE-bench Verified 和 Polyglot 上比较自改写搜索，并在其他编码数据集和底座模型上检查迁移。",
       "sources": {
-        "project": "https://github.com/metauto-ai/HGM"
+        "project": "https://github.com/metauto-ai/HGM",
+        "paper": "https://arxiv.org/abs/2510.21614"
       }
     },
     {
       "id": "ace-paper",
       "title": "Agentic Context Engineering: Evolving Contexts for Self-Improving Language Models",
       "category": "research",
-      "url": "https://arxiv.org/abs/2510.04618",
+      "url": "https://iclr.cc/virtual/2026/poster/10008343",
       "date": "2025-10-06",
       "date_basis": "paper_v1",
       "date_evidence": "https://arxiv.org/abs/2510.04618",
-      "publisher": "Qizheng Zhang et al.",
+      "publisher": "ICLR 2026 主会 · Qizheng Zhang et al.",
       "language": "en",
       "tags": [
         "ACE",
@@ -977,34 +984,43 @@
         "反馈",
         "经验复用",
         "Agent 记忆",
-        "AppWorld"
+        "AppWorld",
+        "会议论文",
+        "会议主会",
+        "ICLR 2026"
       ],
       "what_changes": "上下文中的策略手册、系统提示和 Agent 记忆",
       "summary": "把可复用策略存成可增量更新的手册，经过生成、反思与整理逐步修订。可从 AppWorld 实验了解执行反馈如何进入下一轮。",
-      "evidence_scope": "ICLR 2026 论文。文章对比了 Agent 和领域推理任务中的上下文适配。可核对何时有结果反馈，以及策略是如何保留与合并的。"
+      "evidence_scope": "ICLR 2026 论文。文章对比了 Agent 和领域推理任务中的上下文适配。可核对何时有结果反馈，以及策略是如何保留与合并的。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2510.04618"
+      }
     },
     {
       "id": "godel-agent-paper",
       "title": "Gödel Agent: A Self-Referential Agent Framework for Recursive Self-Improvement",
       "category": "research",
-      "url": "https://arxiv.org/abs/2410.04444",
+      "url": "https://aclanthology.org/2025.acl-long.1354/",
       "date": "2024-10-06",
       "date_basis": "paper_v1",
       "date_evidence": "https://arxiv.org/abs/2410.04444",
-      "publisher": "Xunjian Yin et al.",
+      "publisher": "ACL 2025 主会 · Xunjian Yin et al.",
       "language": "en",
       "tags": [
         "Gödel Agent",
         "Godel Agent",
         "Agent 自改写",
         "运行逻辑",
-        "数学推理"
+        "数学推理",
+        "会议论文",
+        "会议主会",
+        "ACL 2025"
       ],
       "what_changes": "Agent 自己的运行逻辑和行为",
       "summary": "由高层任务目标引导同一个 Agent 检查并修改自身逻辑，再让修改后的版本继续迭代。适合从较早的实验理解自改写。",
       "evidence_scope": "ACL 2025 主会长文。作者在数学推理和复杂 Agent 任务上验证了这一机制。",
       "sources": {
-        "paper": "https://aclanthology.org/2025.acl-long.1354/",
+        "paper": "https://arxiv.org/abs/2410.04444",
         "project": "https://github.com/Arvid-pku/Godel_Agent"
       }
     },
@@ -1012,11 +1028,11 @@
       "id": "stop-optimizer-paper",
       "title": "Self-Taught Optimizer (STOP): Recursively Self-Improving Code Generation",
       "category": "research",
-      "url": "https://arxiv.org/abs/2310.02304",
+      "url": "https://proceedings.colm.cc/paper_files/paper/2024/hash/52eb24c316c78cc144dfa54f1f4bb4ec-Abstract-Conference.html",
       "date": "2023-10-03",
       "date_basis": "paper_v1",
       "date_evidence": "https://arxiv.org/abs/2310.02304",
-      "publisher": "Eric Zelikman et al.",
+      "publisher": "COLM 2024 主会 · Eric Zelikman et al.",
       "language": "en",
       "tags": [
         "STOP",
@@ -1024,11 +1040,1096 @@
         "改进器",
         "候选搜索",
         "程序生成",
-        "冻结权重"
+        "冻结权重",
+        "会议论文",
+        "会议主会",
+        "COLM 2024"
       ],
       "what_changes": "用语言模型搜索程序的改进器代码",
       "summary": "让一个按效用函数搜索程序候选的改进器，把自己的源码作为下一次优化的输入。对照种子改进器和改写后的版本在下游任务上的表现。",
-      "evidence_scope": "语言模型权重固定，实验集中在少量可评分的程序任务。论文可用来区分优化普通任务程序与改写搜索程序这两个层次。"
+      "evidence_scope": "语言模型权重固定，实验集中在少量可评分的程序任务。论文可用来区分优化普通任务程序与改写搜索程序这两个层次。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2310.02304"
+      }
+    },
+    {
+      "id": "star-paper",
+      "title": "STaR: Bootstrapping Reasoning With Reasoning",
+      "category": "research",
+      "url": "https://papers.nips.cc/paper/2022/hash/639a9a172c044fbb64175b5fad42e9a5-Abstract-Conference.html",
+      "date": "2022-03-28",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2203.14465",
+      "publisher": "NeurIPS 2022 主会 · Eric Zelikman et al.",
+      "language": "en",
+      "tags": [
+        "会议论文",
+        "会议主会",
+        "NeurIPS 2022",
+        "STaR",
+        "迭代自训练",
+        "推理轨迹"
+      ],
+      "what_changes": "模型权重与训练用推理轨迹",
+      "summary": "用已知正确答案筛选模型生成的推理轨迹。答错时以正确答案为条件补写轨迹，再用保留的轨迹微调并重复。",
+      "evidence_scope": "依赖可核对的训练答案。可检查多轮自训练与直接用答案监督的差异。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2203.14465"
+      }
+    },
+    {
+      "id": "self-rewarding-lm-paper",
+      "title": "Self-Rewarding Language Models",
+      "category": "research",
+      "url": "https://proceedings.mlr.press/v235/yuan24d.html",
+      "date": "2024-01-18",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2401.10020",
+      "publisher": "ICML 2024 主会 · Weizhe Yuan et al.",
+      "language": "en",
+      "tags": [
+        "会议论文",
+        "会议主会",
+        "ICML 2024",
+        "自奖励",
+        "迭代自训练",
+        "DPO"
+      ],
+      "what_changes": "模型权重、回答和偏好评分能力",
+      "summary": "用模型给自行生成的回答评分并构建偏好对，把这些数据送进下一轮 DPO。",
+      "evidence_scope": "用指令遵循与评判任务衡量模型变化。可对照固定评审者与跟随迭代更新的评审者。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2401.10020"
+      }
+    },
+    {
+      "id": "score-self-correct-paper",
+      "title": "Training Language Models to Self-Correct via Reinforcement Learning",
+      "category": "research",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/871ac99fdc5282d0301934d23945ebaa-Abstract-Conference.html",
+      "date": "2024-09-19",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2409.12917",
+      "publisher": "ICLR 2025 主会 · Aviral Kumar et al.",
+      "language": "en",
+      "tags": [
+        "会议论文",
+        "会议主会",
+        "ICLR 2025",
+        "SCoRe",
+        "自我纠错",
+        "强化学习"
+      ],
+      "what_changes": "模型的两轮作答与纠错策略",
+      "summary": "用多轮强化学习训练模型修改自己的回答，并针对第二轮相对第一轮的改进设计奖励。",
+      "evidence_scope": "实验覆盖数学和编程。可按第一轮答对、答错拆开看第二轮的修正与误改。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2409.12917"
+      }
+    },
+    {
+      "id": "meta-rewarding-lm-paper",
+      "title": "Meta-Rewarding Language Models: Self-Improving Alignment with LLM-as-a-Meta-Judge",
+      "category": "research",
+      "url": "https://aclanthology.org/2025.emnlp-main.583/",
+      "date": "2024-07-28",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2407.19594",
+      "publisher": "EMNLP 2025 主会 · Tianhao Wu et al.",
+      "language": "en",
+      "tags": [
+        "会议论文",
+        "会议主会",
+        "EMNLP 2025",
+        "自奖励",
+        "评审模型",
+        "迭代自训练"
+      ],
+      "what_changes": "模型的作答能力与评审能力",
+      "summary": "在迭代自奖励中加入对评审理由的再次评分，同时用回答偏好和评审偏好更新模型。",
+      "evidence_scope": "在指令遵循和评审任务中比较版本。可和 Self-Rewarding 对照评分反馈进入训练的方式。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2407.19594"
+      }
+    },
+    {
+      "id": "self-refine-paper",
+      "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+      "category": "research",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/91edff07232fb1b55a505a9e9f6c0ff3-Abstract-Conference.html",
+      "date": "2023-03-30",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2303.17651",
+      "publisher": "NeurIPS 2023 主会 · Aman Madaan et al.",
+      "language": "en",
+      "tags": [
+        "会议论文",
+        "会议主会",
+        "NeurIPS 2023",
+        "Self-Refine",
+        "推理时改进",
+        "自我反馈"
+      ],
+      "what_changes": "单个任务的输出与上下文",
+      "summary": "同一模型轮流生成初答、给反馈和修订输出，让前一轮的结果进入下一轮。",
+      "evidence_scope": "对照多种文本任务的单次回答和迭代修订，用于区分输出变好与跨任务学习。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2303.17651"
+      }
+    },
+    {
+      "id": "quiet-star-paper",
+      "title": "Quiet-STaR: Language Models Can Teach Themselves to Think Before Speaking",
+      "category": "research",
+      "url": "https://proceedings.colm.cc/paper_files/paper/2024/hash/e01c431bbb83153632c0dcfaf8ccda0a-Abstract-Conference.html",
+      "date": "2024-03-14",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2403.09629",
+      "publisher": "COLM 2024 主会 · Eric Zelikman et al.",
+      "language": "en",
+      "tags": [
+        "会议论文",
+        "会议主会",
+        "COLM 2024",
+        "Quiet-STaR",
+        "继续预训练",
+        "内在推理"
+      ],
+      "what_changes": "模型权重与生成内部推理的能力",
+      "summary": "继续预训练时让模型先生成内部推理，用后续文本预测的质量作为训练信号。",
+      "evidence_scope": "报告困惑度和零样本推理变化。可与依赖标准答案的 STaR 对照监督来源。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2403.09629"
+      }
+    },
+    {
+      "id": "spin-self-play-paper",
+      "title": "Self-Play Fine-Tuning Converts Weak Language Models to Strong Language Models",
+      "category": "research",
+      "url": "https://proceedings.mlr.press/v235/chen24j.html",
+      "date": "2024-01-02",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2401.01335",
+      "publisher": "ICML 2024 主会 · Zixiang Chen et al.",
+      "language": "en",
+      "tags": [
+        "会议论文",
+        "会议主会",
+        "ICML 2024",
+        "SPIN",
+        "自博弈",
+        "迭代自训练"
+      ],
+      "what_changes": "模型权重与下一轮生成的回答",
+      "summary": "按轮次把前一版模型的生成样本与现有人类示范配对，微调模型并用更新后的模型生成新样本。",
+      "evidence_scope": "使用现有人类示范作为对照信号。作者报告多个基准上的迭代结果。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2401.01335"
+      }
+    },
+    {
+      "id": "rise-introspection-paper",
+      "title": "Recursive Introspection: Teaching Language Model Agents How to Self-Improve",
+      "category": "research",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/639d992f819c2b40387d4d5170b8ffd7-Abstract-Conference.html",
+      "date": "2024-07-25",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2407.18219",
+      "publisher": "NeurIPS 2024 主会 · Yuxiao Qu et al.",
+      "language": "en",
+      "tags": [
+        "会议论文",
+        "会议主会",
+        "NeurIPS 2024",
+        "RISE",
+        "多轮推理",
+        "自我纠错"
+      ],
+      "what_changes": "模型权重与多轮修订策略",
+      "summary": "在多轮作答轨迹上训练模型，让它在看到自己的前序回答后继续修订。",
+      "evidence_scope": "可比较单轮作答与多轮修订的准确率，以及增加推理预算时的表现。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2407.18219"
+      }
+    },
+    {
+      "id": "s2r-paper",
+      "title": "S2R: Teaching LLMs to Self-verify and Self-correct via Reinforcement Learning",
+      "category": "research",
+      "url": "https://aclanthology.org/2025.acl-long.1104/",
+      "date": "2025-02-18",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2502.12853",
+      "publisher": "ACL 2025 主会 · Ruotian Ma et al.",
+      "language": "en",
+      "tags": [
+        "会议论文",
+        "会议主会",
+        "ACL 2025",
+        "S2R",
+        "自我验证",
+        "强化学习"
+      ],
+      "what_changes": "模型的主动验证与修订能力",
+      "summary": "先用少量示范引导验证与修订，再以结果级和过程级反馈训练数学推理。",
+      "evidence_scope": "作者报告数学基准成绩和验证过程的变化，可与只按最终答案给奖励的方案对照。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2502.12853"
+      }
+    },
+    {
+      "id": "temporal-self-reward-paper",
+      "title": "Temporal Self-Rewarding Language Models: Decoupling Chosen-Rejected via Past-Future",
+      "category": "research",
+      "url": "https://proceedings.mlr.press/v306/wang26ik.html",
+      "date": "2025-08-08",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2508.06026",
+      "publisher": "ICML 2026 主会 · Yidong Wang et al.",
+      "language": "en",
+      "tags": [
+        "会议论文",
+        "会议主会",
+        "ICML 2026",
+        "自奖励",
+        "DPO",
+        "迭代自训练"
+      ],
+      "what_changes": "自奖励训练中的偏好数据和模型权重",
+      "summary": "固定初始模型生成的拒绝样本，用迭代后的模型生成新的优选样本，保留偏好对的质量差距。",
+      "evidence_scope": "对比 AlpacaEval 2.0 与若干迁移任务上的自奖励基线。阅读时可比较多轮数据构成。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2508.06026"
+      }
+    },
+    {
+      "id": "multi-agent-evolve-paper",
+      "title": "Multi-Agent Evolve: LLM Self-Improve through Co-evolution",
+      "category": "research",
+      "url": "https://aclanthology.org/2026.emnlp-main.1734/",
+      "date": "2025-10-27",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2510.23595",
+      "publisher": "EMNLP 2026 主会 · Yixing Chen et al.",
+      "language": "en",
+      "tags": [
+        "会议论文",
+        "会议主会",
+        "EMNLP 2026",
+        "MAE",
+        "自博弈",
+        "强化学习",
+        "多 Agent"
+      ],
+      "what_changes": "出题、解题和评判角色的模型策略",
+      "summary": "让出题者、解题者和评判者通过交互与强化学习共同迭代。",
+      "evidence_scope": "用数学和一般知识任务比较多角色演化。可核对何时由内部评判提供反馈。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2510.23595"
+      }
+    },
+    {
+      "id": "siri-paper",
+      "title": "SIRI: Self-Internalizing Reinforcement Learning with Intrinsic Skills for LLM Agent Training",
+      "category": "research",
+      "url": "https://aclanthology.org/2026.emnlp-main.192/",
+      "date": "2026-06-01",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2606.02355",
+      "publisher": "EMNLP 2026 主会 · Zhongyu He et al.",
+      "language": "en",
+      "tags": [
+        "会议论文",
+        "会议主会",
+        "EMNLP 2026",
+        "SIRI",
+        "技能内化",
+        "强化学习",
+        "经验复用"
+      ],
+      "what_changes": "来自自身成功轨迹的技能及模型权重",
+      "summary": "从成功轨迹中提取技能，通过配对运行检验技能是否改善结果，再用有效动作更新模型。",
+      "evidence_scope": "可对照技能提示的即时效果与训练后模型不提供提示时的表现。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2606.02355"
+      }
+    },
+    {
+      "id": "agent0-paper",
+      "title": "Agent0: Unleashing Self-Evolving Agents from Zero Data via Tool-Integrated Reasoning",
+      "category": "research",
+      "url": "https://proceedings.colm.cc/paper_files/paper/2026/hash/01977a08d8e76cf4df40b5b57407c9eb-Abstract-Conference.html",
+      "date": "2025-11-20",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2511.16043",
+      "publisher": "COLM 2026 主会 · Peng Xia et al.",
+      "language": "en",
+      "tags": [
+        "会议论文",
+        "会议主会",
+        "COLM 2026",
+        "Agent0",
+        "自博弈",
+        "课程学习",
+        "工具推理",
+        "工作坊口头报告"
+      ],
+      "what_changes": "课程出题者与使用工具的解题者",
+      "summary": "从同一底座初始化出题与解题组件。出题者随解题能力调整题目，解题者利用工具反馈迭代。",
+      "evidence_scope": "COLM 主会论文，也曾在 ICLR 递归自我改进工作坊作口头报告。可核对零外部训练数据设置下的验证信号。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2511.16043",
+        "companion": "https://recursive-workshop.github.io/papers"
+      }
+    },
+    {
+      "id": "automated-agent-design-paper",
+      "title": "Automated Design of Agentic Systems",
+      "category": "research",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/36b7acf6f6010652b3f2a433774a66fe-Abstract-Conference.html",
+      "date": "2024-08-15",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2408.08435",
+      "publisher": "ICLR 2025 主会 · Shengran Hu et al.",
+      "language": "en",
+      "tags": [
+        "会议论文",
+        "会议主会",
+        "ICLR 2025",
+        "ADAS",
+        "Meta Agent Search",
+        "Agent 设计",
+        "候选档案"
+      ],
+      "what_changes": "候选 Agent 的代码与组合逻辑",
+      "summary": "让元 Agent 参考历史设计档案，生成、打分并保存新 Agent 的代码；随后用扩展后的档案继续搜索。",
+      "evidence_scope": "作者在数学、编程和科学任务上检验设计表现与部分迁移。可对照设计器和被设计的 Agent 各自承担什么。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2408.08435"
+      }
+    },
+    {
+      "id": "aflow-paper",
+      "title": "AFlow: Automating Agentic Workflow Generation",
+      "category": "research",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/5492ecbce4439401798dcd2c90be94cd-Abstract-Conference.html",
+      "date": "2024-10-14",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2410.10762",
+      "publisher": "ICLR 2025 主会 · Jiayi Zhang et al.",
+      "language": "en",
+      "tags": [
+        "会议论文",
+        "会议主会",
+        "ICLR 2025",
+        "AFlow",
+        "工作流搜索",
+        "蒙特卡洛树搜索"
+      ],
+      "what_changes": "可执行 Agent 工作流的代码",
+      "summary": "用蒙特卡洛树搜索积累测试结果，指导下一次工作流代码修改。在六个基准上比较生成出的工作流。",
+      "evidence_scope": "实验聚焦可执行、可打分的任务。可核对验证集、搜索成本和最终测试采用的模型设置。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2410.10762"
+      }
+    },
+    {
+      "id": "gptswarm-paper",
+      "title": "GPTSwarm: Language Agents as Optimizable Graphs",
+      "category": "research",
+      "url": "https://proceedings.mlr.press/v235/zhuge24a.html",
+      "date": "2024-02-26",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2402.16823",
+      "publisher": "ICML 2024 主会 · Mingchen Zhuge et al.",
+      "language": "en",
+      "tags": [
+        "会议论文",
+        "会议主会",
+        "ICML 2024",
+        "GPTSwarm",
+        "多 Agent",
+        "提示优化",
+        "图结构"
+      ],
+      "what_changes": "Agent 图的节点提示和边连接",
+      "summary": "用可执行图表示 Agent，再分别优化节点的文本提示和跨节点连接。",
+      "evidence_scope": "可对照提示改写与编排改写各自的贡献，以及固定 Agent 所在的任务环境。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2402.16823"
+      }
+    },
+    {
+      "id": "a-mem-paper",
+      "title": "A-Mem: Agentic Memory for LLM Agents",
+      "category": "research",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/19909c36f51abc4856b4560aff3d36d6-Abstract-Conference.html",
+      "date": "2025-02-17",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2502.12110",
+      "publisher": "NeurIPS 2025 主会 · Wujiang Xu et al.",
+      "language": "en",
+      "tags": [
+        "会议论文",
+        "会议主会",
+        "NeurIPS 2025",
+        "A-Mem",
+        "Agent 记忆",
+        "长对话"
+      ],
+      "what_changes": "旧记忆的属性和记忆之间的链接",
+      "summary": "借鉴卡片盒笔记组织记忆。写入新记忆时，模型选择有关联的条目，并可据此更新旧条目的属性。",
+      "evidence_scope": "作者比较六个底座模型，重点可看长对话任务中维护记忆的代价和收益。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2502.12110"
+      }
+    },
+    {
+      "id": "expel-paper",
+      "title": "ExpeL: LLM Agents Are Experiential Learners",
+      "category": "research",
+      "url": "https://doi.org/10.1609/aaai.v38i17.29936",
+      "date": "2023-08-20",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2308.10144",
+      "publisher": "AAAI 2024 主会 · Andrew Zhao et al.",
+      "language": "en",
+      "tags": [
+        "会议论文",
+        "会议主会",
+        "AAAI 2024",
+        "ExpeL",
+        "经验复用",
+        "Agent 记忆",
+        "冻结权重"
+      ],
+      "what_changes": "可检索的任务经验和轨迹",
+      "summary": "从任务轨迹提炼自然语言经验，后续遇到任务时检索经验和相关轨迹辅助决策。",
+      "evidence_scope": "底座模型权重固定。可与只在同一任务重试时累计反思的 Reflexion 对照。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2308.10144"
+      }
+    },
+    {
+      "id": "mipro-paper",
+      "title": "Optimizing Instructions and Demonstrations for Multi-Stage Language Model Programs",
+      "category": "research",
+      "url": "https://aclanthology.org/2024.emnlp-main.525/",
+      "date": "2024-06-17",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2406.11695",
+      "publisher": "EMNLP 2024 主会 · Krista Opsahl-Ong et al.",
+      "language": "en",
+      "tags": [
+        "会议论文",
+        "会议主会",
+        "EMNLP 2024",
+        "MIPRO",
+        "DSPy",
+        "提示优化",
+        "工作流"
+      ],
+      "what_changes": "多阶段程序中各模块的指令和示范",
+      "summary": "用小批次评估结果拟合代理目标，联合搜索每个模块的指令与示范。",
+      "evidence_scope": "论文比较七个程序上的基线优化器。可对照固定程序结构下如何分配评估预算。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2406.11695"
+      }
+    },
+    {
+      "id": "memevolve-paper",
+      "title": "MemEvolve: Meta-Evolution of Agent Memory Systems",
+      "category": "research",
+      "url": "https://proceedings.mlr.press/v306/zhang26fa.html",
+      "date": "2025-12-21",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2512.18746",
+      "publisher": "ICML 2026 主会 · Guibin Zhang et al.",
+      "language": "en",
+      "tags": [
+        "会议论文",
+        "会议主会",
+        "ICML 2026",
+        "MemEvolve",
+        "Agent 记忆",
+        "经验复用",
+        "架构搜索"
+      ],
+      "what_changes": "Agent 记忆内容与记忆系统架构",
+      "summary": "同时迭代经验和记忆架构，在编码、存储、检索与管理模块上搜索可用配置。",
+      "evidence_scope": "作者在四个 Agent 基准比较。可检查系统架构变化和经验数据的收益是否分别评估。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2512.18746"
+      }
+    },
+    {
+      "id": "seagent-paper",
+      "title": "SEAgent: Self-Evolving Computer Use Agent with Autonomous Learning from Experience",
+      "category": "research",
+      "url": "https://proceedings.mlr.press/v306/sun26w.html",
+      "date": "2025-08-06",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2508.04700",
+      "publisher": "ICML 2026 主会 · Zeyi Sun et al.",
+      "language": "en",
+      "tags": [
+        "会议论文",
+        "会议主会",
+        "ICML 2026",
+        "SEAgent",
+        "计算机操作",
+        "GUI",
+        "课程学习"
+      ],
+      "what_changes": "计算机操作 Agent 的训练任务和策略",
+      "summary": "自动构造由易到难的 GUI 任务，用逐步评估的交互轨迹训练策略。",
+      "evidence_scope": "作者在 OSWorld 针对五类新软件比较。可核对课程生成与轨迹反馈各自的作用。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2508.04700"
+      }
+    },
+    {
+      "id": "agent-workflow-memory-paper",
+      "title": "Agent Workflow Memory",
+      "category": "research",
+      "url": "https://proceedings.mlr.press/v267/wang25bx.html",
+      "date": "2024-09-11",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2409.07429",
+      "publisher": "ICML 2025 主会 · Zora Zhiruo Wang et al.",
+      "language": "en",
+      "tags": [
+        "会议论文",
+        "会议主会",
+        "ICML 2025",
+        "AWM",
+        "Agent 记忆",
+        "工作流复用",
+        "浏览器 Agent"
+      ],
+      "what_changes": "可在后续任务中检索的工作流记忆",
+      "summary": "从交互轨迹归纳可复用工作流，并将其作为新任务中的操作指南。支持离线归纳和在线更新。",
+      "evidence_scope": "Mind2Web 和 WebArena 实验可对比工作流复用、任务拆分与学习时机。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2409.07429"
+      }
+    },
+    {
+      "id": "umem-paper",
+      "title": "UMEM: Unified Memory Extraction and Management Framework for Generalizable Memory",
+      "category": "research",
+      "url": "https://proceedings.mlr.press/v306/ye26j.html",
+      "date": "2026-02-11",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2602.10652",
+      "publisher": "ICML 2026 主会 · Yongshi Ye et al.",
+      "language": "en",
+      "tags": [
+        "会议论文",
+        "会议主会",
+        "ICML 2026",
+        "UMEM",
+        "Agent 记忆",
+        "迁移评测"
+      ],
+      "what_changes": "任务轨迹提取出的经验及记忆库更新策略",
+      "summary": "联合训练经验提取和记忆管理，让跨任务表现为两步提供反馈。",
+      "evidence_scope": "作者在五个基准评估，并用语义相关任务检验经验能否复用。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2602.10652"
+      }
+    },
+    {
+      "id": "reflexion-paper",
+      "title": "Reflexion: Language Agents with Verbal Reinforcement Learning",
+      "category": "research",
+      "url": "https://proceedings.neurips.cc/paper/2023/hash/1b44b878bb782e6954cd888628510e90-Abstract-Conference.html",
+      "date": "2023-03-20",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2303.11366",
+      "publisher": "NeurIPS 2023 主会 · Noah Shinn et al.",
+      "language": "en",
+      "tags": [
+        "会议论文",
+        "会议主会",
+        "NeurIPS 2023",
+        "Reflexion",
+        "Agent 记忆",
+        "自然语言反馈"
+      ],
+      "what_changes": "下一次尝试能读取的反思记忆",
+      "summary": "把任务结果或外部反馈整理成自然语言反思，写入情景记忆，供同一 Agent 重试。",
+      "evidence_scope": "覆盖决策、推理和编程。可核对任务反馈来自哪里、记忆保留到哪一步。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2303.11366"
+      }
+    },
+    {
+      "id": "retrospective-harness-paper",
+      "title": "Evolving Agents in the Dark: Retrospective Harness Optimization via Self-Preference",
+      "category": "research",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2439/",
+      "date": "2026-06-04",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2606.05922",
+      "publisher": "EMNLP 2026 Findings · Wenbo Pan et al.",
+      "language": "en",
+      "tags": [
+        "会议论文",
+        "Findings",
+        "EMNLP 2026",
+        "RHO",
+        "harness",
+        "历史轨迹",
+        "成对偏好"
+      ],
+      "what_changes": "利用历史轨迹筛选的 harness 修改",
+      "summary": "回看任务日志并挑出较困难的轨迹，用成对自偏好比较候选 harness。",
+      "evidence_scope": "优化过程中不使用带标注的验证集。可检查这种比较信号在论文任务中的有效性。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2606.05922"
+      }
+    },
+    {
+      "id": "ael-harness-paper",
+      "title": "AEL: Evolving Agent Harness in Open-Ended Environments",
+      "category": "research",
+      "url": "https://aclanthology.org/2026.findings-emnlp.1316/",
+      "date": "2026-04-23",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2604.21725",
+      "publisher": "EMNLP 2026 Findings · Wujiang Xu et al.",
+      "language": "en",
+      "tags": [
+        "会议论文",
+        "Findings",
+        "EMNLP 2026",
+        "AEL",
+        "harness",
+        "在线学习",
+        "检索"
+      ],
+      "what_changes": "Agent 的检索策略与候选策略库",
+      "summary": "在任务流中在线选择检索策略。表现停滞后，反思模块另行生成新策略并加入候选。",
+      "evidence_scope": "作者在投资组合与工单路由的任务流中评估。可读快慢两条更新路径如何使用反馈。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2604.21725"
+      }
+    },
+    {
+      "id": "mem2evolve-paper",
+      "title": "Mem²Evolve: Towards Self-Evolving Agents via Co-Evolutionary Capability Expansion and Experience Distillation",
+      "category": "research",
+      "url": "https://aclanthology.org/2026.acl-long.952/",
+      "date": "2026-04-13",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2604.10923",
+      "publisher": "ACL 2026 主会 · Zihao Cheng et al.",
+      "language": "en",
+      "tags": [
+        "会议论文",
+        "会议主会",
+        "ACL 2026",
+        "Mem2Evolve",
+        "Agent 记忆",
+        "工具生成",
+        "经验复用"
+      ],
+      "what_changes": "任务经验与工具资产两类记忆",
+      "summary": "从历史任务提炼经验，据此创建工具等可复用资产。Agent 使用这些资产解决后续任务，再把执行经验写回。",
+      "evidence_scope": "可检查记忆与工具扩展各自的贡献，以及两者是否形成持续更新的循环。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2604.10923"
+      }
+    },
+    {
+      "id": "parthenon-law-paper",
+      "title": "Parthenon Law: A Self-Evolving Legal-Agent Framework",
+      "category": "research",
+      "url": "https://aclanthology.org/2026.emnlp-industry.28/",
+      "date": "2026-06-03",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2606.04602",
+      "publisher": "EMNLP 2026 Industry Track · Hejia Geng and Yuxuan Liu",
+      "language": "en",
+      "tags": [
+        "会议论文",
+        "会议行业赛道",
+        "EMNLP 2026",
+        "Parthenon Law",
+        "行业案例",
+        "技能复用",
+        "冻结权重"
+      ],
+      "what_changes": "法律任务所用的可复用技能、工具与知识",
+      "summary": "检查任务失败并更新外部资产，由固定的底座模型在后续任务里复用。",
+      "evidence_scope": "行业赛道论文。适合读领域任务反馈怎样驱动资产更新，以及评测覆盖的范围。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2606.04602"
+      }
+    },
+    {
+      "id": "alma-agentic-memory-paper",
+      "title": "Learning to Continually Learn via Meta-learning Agentic Memory Designs",
+      "category": "research",
+      "url": "https://neurips.cc/virtual/2026/loc/sydney/poster/149494",
+      "date": "2026-02-08",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2602.07755",
+      "publisher": "NeurIPS 2026 主会录用 · Yiming Xiong et al.",
+      "language": "en",
+      "tags": [
+        "会议论文",
+        "会议主会",
+        "NeurIPS 2026",
+        "ALMA",
+        "持续学习",
+        "Agent 记忆",
+        "架构搜索",
+        "工作坊口头报告"
+      ],
+      "what_changes": "持续学习 Agent 的记忆设计",
+      "summary": "用元搜索生成并评估 Agent 记忆设计，比较候选在多任务连续学习中的表现。",
+      "evidence_scope": "NeurIPS 主会录用，也曾在 ICLR 递归自我改进工作坊作口头报告。可和 MemEvolve 对照记忆架构搜索。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2602.07755",
+        "companion": "https://recursive-workshop.github.io/papers"
+      }
+    },
+    {
+      "id": "autosaddler-paper",
+      "title": "AutoSaddler: Automatic Harness Optimization with Durable Updates from Agent Execution Traces",
+      "category": "research",
+      "url": "https://neurips.cc/virtual/2026/loc/sydney/poster/151256",
+      "date": "2026-08-24",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2608.23041",
+      "publisher": "NeurIPS 2026 主会录用 · Sungho Park et al.",
+      "language": "en",
+      "tags": [
+        "会议论文",
+        "会议主会",
+        "NeurIPS 2026",
+        "AutoSaddler",
+        "harness",
+        "失败轨迹",
+        "留出评测"
+      ],
+      "what_changes": "Agent harness 的代码改动",
+      "summary": "离线分批分析执行失败，提出 harness 代码修改，并用留出任务筛选能推广的修改。",
+      "evidence_scope": "NeurIPS 主会录用。可与 MULTILOOP 对照失败轨迹的使用方式和留出验证。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2608.23041",
+        "project": "https://github.com/microsoft/AutoSaddler"
+      }
+    },
+    {
+      "id": "mle-bench-paper",
+      "title": "MLE-bench: Evaluating Machine Learning Agents on Machine Learning Engineering",
+      "category": "research",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/7e3767db483c942b883eb4f8cfb74e31-Abstract-Conference.html",
+      "date": "2024-10-09",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2410.07095",
+      "publisher": "ICLR 2025 主会 · Jun Shern Chan et al.",
+      "language": "en",
+      "tags": [
+        "会议论文",
+        "会议主会",
+        "ICLR 2025",
+        "MLE-bench",
+        "机器学习工程",
+        "自动实验",
+        "评测"
+      ],
+      "what_changes": "机器学习实验的端到端任务与评分",
+      "summary": "把 Kaggle 竞赛打包成可执行任务，按竞赛指标与人类成绩档位评估数据处理、建模和训练。",
+      "evidence_scope": "论文比较多种模型和 Agent 框架，并检查资源预算与潜在数据污染。适合作为自动实验基线。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2410.07095"
+      }
+    },
+    {
+      "id": "appworld-paper",
+      "title": "AppWorld: A Controllable World of Apps and People for Benchmarking Interactive Coding Agents",
+      "category": "research",
+      "url": "https://aclanthology.org/2024.acl-long.850/",
+      "date": "2024-07-26",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2407.18901",
+      "publisher": "ACL 2024 主会 · Harsh Trivedi et al.",
+      "language": "en",
+      "tags": [
+        "会议论文",
+        "会议主会",
+        "ACL 2024",
+        "AppWorld",
+        "Agent 环境",
+        "工具调用",
+        "评测"
+      ],
+      "what_changes": "交互式 Agent 的状态化任务环境",
+      "summary": "模拟一组有共享数据和状态的应用，通过终态检查任务要求是否满足、是否出现非预期副作用。",
+      "evidence_scope": "适合和 ACE、AgentEvolver 同读。比较同类结果时需核对具体任务拆分和设置。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2407.18901"
+      }
+    },
+    {
+      "id": "agent-as-judge-paper",
+      "title": "Agent-as-a-Judge: Evaluate Agents with Agents",
+      "category": "research",
+      "url": "https://proceedings.mlr.press/v267/zhuge25a.html",
+      "date": "2024-10-14",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2410.10934",
+      "publisher": "ICML 2025 主会 · Mingchen Zhuge et al.",
+      "language": "en",
+      "tags": [
+        "会议论文",
+        "会议主会",
+        "ICML 2025",
+        "Agent-as-a-Judge",
+        "过程评测",
+        "DevAI"
+      ],
+      "what_changes": "Agent 评测使用的过程证据",
+      "summary": "由评审 Agent 检查工作流、产物和任务要求，给出带过程证据的判断。",
+      "evidence_scope": "在 DevAI 编程任务中与人类评审及模型评审比较。可用于检查把评审结果当成改进反馈时的误差。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2410.10934"
+      }
+    },
+    {
+      "id": "ai-research-agents-mle-paper",
+      "title": "AI Research Agents for Machine Learning: Search, Exploration, and Generalization in MLE-bench",
+      "category": "research",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/328b81881da145412f2bc56c998dfb6a-Abstract-Conference.html",
+      "date": "2025-07-03",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2507.02554",
+      "publisher": "NeurIPS 2025 主会 · Edan Toledo et al.",
+      "language": "en",
+      "tags": [
+        "会议论文",
+        "会议主会",
+        "NeurIPS 2025",
+        "MLE-bench",
+        "搜索策略",
+        "自动实验"
+      ],
+      "what_changes": "机器学习实验候选的搜索和修改策略",
+      "summary": "在 MLE-bench 与 MLE-bench Lite 比较贪心搜索、蒙特卡洛树搜索和演化搜索，以及候选修改方式。",
+      "evidence_scope": "可核对搜索算法与候选修改方式的共同影响，并与同预算的简单基线比较。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2507.02554"
+      }
+    },
+    {
+      "id": "swe-bench-paper",
+      "title": "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?",
+      "category": "research",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/edac78c3e300629acfe6cbe9ca88fb84-Abstract-Conference.html",
+      "date": "2023-10-10",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2310.06770",
+      "publisher": "ICLR 2024 主会 · Carlos E. Jimenez et al.",
+      "language": "en",
+      "tags": [
+        "会议论文",
+        "会议主会",
+        "ICLR 2024",
+        "SWE-bench",
+        "编码 Agent",
+        "自动测试",
+        "评测"
+      ],
+      "what_changes": "代码修复任务的输入、出题范围和测试评分",
+      "summary": "从真实 GitHub issue 和代码库构建编程任务，在环境中运行测试以验证候选补丁。",
+      "evidence_scope": "用于阅读 DGM 等 Agent 的编码实验。跨论文比较时需核对版本、任务子集和运行预算。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2310.06770"
+      }
+    },
+    {
+      "id": "mle-dojo-paper",
+      "title": "MLE-Dojo: Interactive Environments for Empowering LLM Agents in Machine Learning Engineering",
+      "category": "research",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/0603c69125ad4b964bc9c4832f7b9f8f-Abstract-Datasets_and_Benchmarks_Track.html",
+      "date": "2025-05-12",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2505.07782",
+      "publisher": "NeurIPS 2025 Datasets and Benchmarks · Rushi Qiang et al.",
+      "language": "en",
+      "tags": [
+        "会议论文",
+        "会议基准赛道",
+        "NeurIPS 2025",
+        "MLE-Dojo",
+        "机器学习工程",
+        "交互环境"
+      ],
+      "what_changes": "机器学习工程任务的交互环境和反馈接口",
+      "summary": "把竞赛任务转换为可交互环境，Agent 能执行代码、获取反馈并修改实验。",
+      "evidence_scope": "Datasets and Benchmarks 赛道论文。可对照评测设置中的反馈机会、任务难度与运行预算。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2505.07782"
+      }
+    },
+    {
+      "id": "innovatorbench-paper",
+      "title": "InnovatorBench: Evaluating Agents’ Ability to Conduct Innovative AI Research",
+      "category": "research",
+      "url": "https://iclr.cc/virtual/2026/poster/10006754",
+      "date": "2025-10-31",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2510.27598",
+      "publisher": "ICLR 2026 主会 · Yunze Wu et al.",
+      "language": "en",
+      "tags": [
+        "会议论文",
+        "会议主会",
+        "ICLR 2026",
+        "InnovatorBench",
+        "ResearchGym",
+        "长程科研",
+        "评测"
+      ],
+      "what_changes": "长程语言模型研究任务与评分",
+      "summary": "把数据构造、损失与奖励设计、scaffold 构造等研究问题做成 20 个可执行任务，用 ResearchGym 跟踪实验。",
+      "evidence_scope": "看产物正确性、结果质量、资源管理和实验预算如何影响成绩。可对照偏竞赛建模的 MLE-bench。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2510.27598"
+      }
+    },
+    {
+      "id": "intrinsic-self-correction-paper",
+      "title": "Large Language Models Cannot Self-Correct Reasoning Yet",
+      "category": "research",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/8b4add8b0aa8749d80a34ca5d941c355-Abstract-Conference.html",
+      "date": "2023-10-03",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2310.01798",
+      "publisher": "ICLR 2024 主会 · Jie Huang et al.",
+      "language": "en",
+      "tags": [
+        "会议论文",
+        "会议主会",
+        "ICLR 2024",
+        "自我纠错",
+        "负面对照",
+        "推理时改进"
+      ],
+      "what_changes": "有无外部反馈时的纠错效果",
+      "summary": "对比缺少外部反馈时的推理自纠与有额外反馈的条件，观察原来答对的题是否会被改错。",
+      "evidence_scope": "所测模型与任务中，单靠自身反馈有时降低准确率。可与带验证器或专门纠错训练的工作对照。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2310.01798"
+      }
+    },
+    {
+      "id": "faithful-self-evolvers-paper",
+      "title": "Large Language Model Agents Are Not Always Faithful Self-Evolvers",
+      "category": "research",
+      "url": "https://proceedings.mlr.press/v306/zhao26aw.html",
+      "date": "2026-01-30",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2601.22436",
+      "publisher": "ICML 2026 主会 · Weixiang Zhao et al.",
+      "language": "en",
+      "tags": [
+        "会议论文",
+        "会议主会",
+        "ICML 2026",
+        "Agent 记忆",
+        "因果干预",
+        "负面对照",
+        "经验复用"
+      ],
+      "what_changes": "过去经验对当前任务决策的影响",
+      "summary": "干预 Agent 能读到的经验，检查结果变化及是否实际用到了相关信息。",
+      "evidence_scope": "实验覆盖多个框架、模型和环境。可对照原始经验与压缩经验更容易在哪些条件下失效。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2601.22436"
+      }
+    },
+    {
+      "id": "harness-updating-benefit-paper",
+      "title": "Harness Updating Is Not Harness Benefit: Disentangling Evolution Capabilities in Self-Evolving LLM Agents",
+      "category": "research",
+      "url": "https://aclanthology.org/2026.emnlp-main.2326/",
+      "date": "2026-05-28",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2605.30621",
+      "publisher": "EMNLP 2026 主会 · Minhua Lin et al.",
+      "language": "en",
+      "tags": [
+        "会议论文",
+        "会议主会",
+        "EMNLP 2026",
+        "harness",
+        "跨模型迁移",
+        "负面对照",
+        "自改写"
+      ],
+      "what_changes": "生成 harness 更新与使用更新的能力",
+      "summary": "交叉替换负责提议 harness 修改的模型与负责运行改后系统的模型，分别测量改动的质量和实际收益。",
+      "evidence_scope": "不同模型的更新能力和受益程度可能分离。可作为跨模型迁移与公平归因的对照。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2605.30621"
+      }
+    },
+    {
+      "id": "posttrainbench-paper",
+      "title": "PostTrainBench: Can LLM Agents Automate LLM Post-Training?",
+      "category": "research",
+      "url": "https://arxiv.org/abs/2603.08640",
+      "date": "2026-03-09",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2603.08640",
+      "publisher": "ICLR 2026 RSI 工作坊 · 口头报告 · Ben Rank et al.",
+      "language": "en",
+      "tags": [
+        "会议论文",
+        "会议工作坊",
+        "ICLR 2026 RSI",
+        "PostTrainBench",
+        "后训练",
+        "机器学习工程",
+        "评测"
+      ],
+      "what_changes": "Agent 独立执行后训练实验的任务和算力约束",
+      "summary": "给 Agent 固定的后训练目标与算力预算，评价它生成和执行的后训练方案。",
+      "evidence_scope": "ICLR 递归自我改进工作坊口头报告。可用于对照后训练实验结果与实际用量。",
+      "sources": {
+        "companion": "https://recursive-workshop.github.io/papers"
+      }
+    },
+    {
+      "id": "shor-harness-eval-paper",
+      "title": "Towards Direct Evaluation of Harness Optimizers via Priority Ranking",
+      "category": "research",
+      "url": "https://neurips.cc/virtual/2026/loc/sydney/poster/151969",
+      "date": "2026-05-21",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2605.22505",
+      "publisher": "NeurIPS 2026 主会录用 · Kai Tzu-iunn Ong et al.",
+      "language": "en",
+      "tags": [
+        "会议论文",
+        "会议主会",
+        "NeurIPS 2026",
+        "SHOR",
+        "harness",
+        "过程评测",
+        "人工复核"
+      ],
+      "what_changes": "harness 优化器挑选组件时的中间决策",
+      "summary": "SHOR 用人工复核的情景，测量优化器能否优先选择合适的 harness 组件。",
+      "evidence_scope": "NeurIPS 主会录用。可与整套 Agent 的任务终分配合，对照具体修改决策是否合理。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2605.22505"
+      }
     }
   ],
   "refresh_history": [
@@ -1087,6 +2188,61 @@
         "ace-paper",
         "godel-agent-paper",
         "stop-optimizer-paper"
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "kind": "conference-literature",
+      "added": [
+        "star-paper",
+        "self-rewarding-lm-paper",
+        "score-self-correct-paper",
+        "meta-rewarding-lm-paper",
+        "self-refine-paper",
+        "quiet-star-paper",
+        "spin-self-play-paper",
+        "rise-introspection-paper",
+        "s2r-paper",
+        "temporal-self-reward-paper",
+        "multi-agent-evolve-paper",
+        "siri-paper",
+        "agent0-paper",
+        "automated-agent-design-paper",
+        "aflow-paper",
+        "gptswarm-paper",
+        "a-mem-paper",
+        "expel-paper",
+        "mipro-paper",
+        "memevolve-paper",
+        "seagent-paper",
+        "agent-workflow-memory-paper",
+        "umem-paper",
+        "reflexion-paper",
+        "retrospective-harness-paper",
+        "ael-harness-paper",
+        "mem2evolve-paper",
+        "parthenon-law-paper",
+        "alma-agentic-memory-paper",
+        "autosaddler-paper",
+        "mle-bench-paper",
+        "appworld-paper",
+        "agent-as-judge-paper",
+        "ai-research-agents-mle-paper",
+        "swe-bench-paper",
+        "mle-dojo-paper",
+        "innovatorbench-paper",
+        "intrinsic-self-correction-paper",
+        "faithful-self-evolvers-paper",
+        "harness-updating-benefit-paper",
+        "posttrainbench-paper",
+        "shor-harness-eval-paper"
+      ],
+      "updated": [
+        "huxley-godel-machine-paper",
+        "ace-paper",
+        "godel-agent-paper",
+        "stop-optimizer-paper",
+        "multiloop-paper"
       ]
     }
   ]

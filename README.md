@@ -6,7 +6,7 @@
 
 A source-checked guide to recursive self-improvement, automated research, and agent evaluation. Chinese notes with original-language sources.
 
-**39 条资料** · **19 个公开代码入口** · 核对截至 **2026-11-30（Asia/Shanghai）**
+**81 条资料** · **19 个公开代码入口** · 核对截至 **2026-11-30（Asia/Shanghai）**
 
 | 你的目标 | 从这里开始 |
 | --- | --- |
@@ -15,6 +15,7 @@ A source-checked guide to recursive self-improvement, automated research, and ag
 | 找可借鉴的实验工具 | [工程工具与自动实验](#工程工具与自动实验) |
 | 找能按示例试用的实现 | [落地项目](#落地项目) → [项目试用路线](PROJECT_GUIDE.md#从示例开始) |
 | 看公开实录和工程方案 | [公开分享与技术方案](TALKS.md) |
+| 查学术论文与会议去向 | [研究论文索引](PAPERS.md) |
 | 评估改进是否能迁移 | [评测与环境](#评测与环境) → [项目试读路线](PROJECT_GUIDE.md#评估改进能不能迁移) |
 | 给 DataAgent 做一个小实验 | [DataAgent 试用路线](PROJECT_GUIDE.md#给-dataagent-做一个小实验) |
 
@@ -96,23 +97,15 @@ A source-checked guide to recursive self-improvement, automated research, and ag
 
 ## 研究论文
 
-[在网页筛选研究论文](https://pyramiding.github.io/awesome-rsi/?category=research#library)
+[按主题浏览 53 篇论文](PAPERS.md) · [网页检索全部论文](https://pyramiding.github.io/awesome-rsi/?category=research#library) · [筛选 41 篇会议主会论文](https://pyramiding.github.io/awesome-rsi/?category=research&q=%E4%BC%9A%E8%AE%AE%E4%B8%BB%E4%BC%9A#library)
 
-新增 9 篇论文。先看改进对象和比较基线，再确认哪一版系统参与了后续轮次。日期取 arXiv 首次提交日。
+本次新增 **42 篇**，其中 **37 篇**发表于或已获会议主会录用，覆盖 ICLR、ICML、NeurIPS、ACL、EMNLP、AAAI 和 COLM。另收录 Findings、基准赛道、行业赛道和递归自我改进工作坊论文。
 
-| 论文 | 首次提交 | 阅读重点 |
-| --- | --- | --- |
-| [MULTILOOP](https://arxiv.org/abs/2611.15754) | 2026-11-11 | 自动改写多 Agent 编排后，任务成绩上升，哪些协作失败仍存在？ |
-| [Agent Self-Improvement with Frozen Weights](https://arxiv.org/abs/2611.11342) | 2026-11-08 | 在同样的搜索流程下，看到失败轨迹能额外带来多少收益？ |
-| [Infinity Machine](https://arxiv.org/abs/2610.35579) | 2026-10-26 | 留出评测和成本门槛怎样筛掉候选？论文逐项报告了未通过的尝试。 |
-| [MASS](https://arxiv.org/abs/2610.12176) | 2026-10-08 | 工作流搜索生成的轨迹怎样训练下一轮模型？看两轮实验的每 token 表现。 |
-| [RSI-Forge](https://arxiv.org/abs/2610.09426) | 2026-10-07 | 怎样把论文变成可运行、可打分的科研任务？重点看复现基线与专家对评分器的复核。 |
-| [Huxley-Gödel Machine](https://arxiv.org/abs/2510.21614) | 2025-10-24 | 当下做题表现与未来改进潜力怎样分开衡量？可对照 DGM 的候选档案。 |
-| [Agentic Context Engineering](https://arxiv.org/abs/2510.04618) | 2025-10-06 | 如何用执行反馈增量更新策略手册，并保留可复用的细节？ |
-| [Gödel Agent](https://arxiv.org/abs/2410.04444) | 2024-10-06 | Agent 可以修改哪些运行逻辑？ [ACL 2025 正式版](https://aclanthology.org/2025.acl-long.1354/) |
-| [Self-Taught Optimizer (STOP)](https://arxiv.org/abs/2310.02304) | 2023-10-03 | 把改进器本身作为搜索输入，比较原版与改写后的版本在下游任务上的表现。 |
-
-- **AIDE²** 让被接受的研究 Agent 改写接手下一轮研究，在保留任务上检查搜索策略和记忆改进是否迁移。 [论文](https://arxiv.org/abs/2609.26457)
-- **Recursive Harness Self-Improvement (RHI)** 将 Agent 运行循环写成提示词描述，用历史修订和执行轨迹的成对反馈进行迭代。 [论文](https://arxiv.org/abs/2607.15524)
+| 想了解什么 | 从这里开始 |
+| --- | --- |
+| 自训练与纠错用什么反馈 | [STaR、Self-Rewarding 与 SCoRe](PAPERS.md#模型自训练与推理纠错) |
+| Agent 如何更新工作流、记忆与运行框架 | [从 STOP、Gödel Agent 到 MemEvolve 与 AutoSaddler](PAPERS.md#agent-工作流记忆与-harness) |
+| 怎样检验改进效果和迁移 | [SWE-bench、MLE-bench、InnovatorBench 与 SHOR](PAPERS.md#自动科研评测与负面对照) |
+| 最近在研究什么 | [AIDE²、RHI、MASS 与 RSI-Forge](PAPERS.md#近期预印本) |
 
 本合集沿用 [Awesome Data Agents](https://github.com/Pyramiding/awesome-data-agents) 的一手资料索引和工程导读形式。本仓库的原创注释与索引采用 [CC BY 4.0](LICENSE)。链接所指论文、代码、权重与数据各自遵循原作者的条款。
