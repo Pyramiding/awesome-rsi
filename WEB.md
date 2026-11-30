@@ -7,23 +7,19 @@
 选择「研究论文」后，可组合主题、会议、会议年份、赛道和关键词。URL 用 `topic` 保存主题，`conference`、`year`、`track` 对应论文会议字段中的 `name`、`year`、`track`。会议年份按发表或录用的会议届次填写。尚无会议去向的预印本可以按主题筛选。 [查看 EMNLP 2026 Findings 的 Agent 工作流与记忆论文](https://pyramiding.github.io/awesome-rsi/?category=research&topic=agents&conference=EMNLP&year=2026&track=findings#library)
 
 - `index.html` 提供封面、推荐阅读、分类筛选和资料详情模板。
-- `assets/catalog.js` 读取同一份索引并生成推荐条目，处理搜索、筛选与资料详情。
-- `assets/styles.css` 提供版式、手机封面取景和键盘焦点。
-- `assets/cover.jpg` 与 `assets/cover-small.jpg` 是同一封面图的两种尺寸。
+- `assets/catalog.js` 读取索引并生成推荐条目，处理搜索、筛选、资料详情和首屏动效开关。
+- `assets/styles.css` 提供深色版式、响应式取景、键盘焦点和首屏背景动画。
+- `assets/cover-night.webp` 与 `assets/cover-night-small.webp` 是同一封面图的两种尺寸。
 - `.nojekyll` 让 GitHub Pages 直接发布静态内容。
 
 首页展示三条推荐阅读。资料索引以卡片呈现分类、日期、摘要和来源，可按关键词和分类浏览。点击标题可打开原生阅读窗口，查看阅读重点、证据边界和原始链接。
 
 ## 封面素材
 
-用内置 ImageGen 生成原创封面，转码为 1600 × 900 与 800 × 450 的 JPEG。
+用内置 ImageGen 生成封面，并导出为 1600 × 900 和 800 × 450 的 WebP。网格和光晕由 CSS 动画驱动。首屏开关可以暂停或继续背景动画，系统选择减弱动态效果时显示静态背景。
 
 ```text
-Use case: photorealistic-natural
-Asset type: wide website cover for a contemporary research journal.
-Photograph a single sculptural loop made from a broad ribbon of brushed, dark oxblood metal curling back through itself in two nested turns. Its rolled edges catch muted copper highlights. It rests on a seamless warm ivory plaster studio surface, with sparse shadows and subtle real material grain.
-Wide 16:9 composition. Keep the left 48 percent calm and pale for live website typography. Put the complete sculpture in the right half, centered vertically, with breathing room above and below for a panoramic crop. Use soft side daylight and the feel of an architectural gallery photograph.
-Restrained palette of ivory, stone, and burgundy. No text, graphics, logos, people, or watermark.
+Wide cinematic website masthead for a research index about recursive self-improvement. Photorealistic product photograph of a sculptural open torus formed from three nested loops of brushed titanium and smoked glass, thin icy-cyan fiber-optic rails and a few pale mint point lights tracing each loop, subtle perspective depth, fine machined detail. Deep midnight navy-black laboratory-studio background (#080F1A), restrained glows, quiet precision, refined editorial research aesthetic. Place the whole main sculpture in the right half, centered around 69% across and 49% down, with generous headroom and footroom for a wide crop. Left 44% stays nearly black, quiet unobstructed negative space where live site typography will sit. Slightly lighter blue-black floor reflection, tiny sparse circuit-like dust only near the object. Wide landscape 16:9. No text, letters, numbers, logos, interface elements, or watermark.
 ```
 
 从仓库根目录校验并预览：
@@ -33,6 +29,6 @@ python3 scripts/check_catalog.py
 python3 -m http.server 4173 --bind 127.0.0.1
 ```
 
-打开 [本地预览](http://127.0.0.1:4173/)。检查封面取景、推荐阅读、中英文检索、分类叠加、清除筛选与详情开关。
+打开 [本地预览](http://127.0.0.1:4173/)。检查桌面与手机的封面取景、动效开关、系统减弱动态效果、组合筛选和资料详情。
 
 GitHub Pages 的发布来源为 **Deploy from a branch → main → /(root)**。推送 `main` 后由 GitHub 发布。

@@ -3,42 +3,58 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#faf8f4">
+  <meta name="theme-color" content="#080f18">
   <meta name="description" content="递归式自我改进资料库。查阅项目、论文、评测和工程实践，追到原始证据。">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <link rel="canonical" href="https://pyramiding.github.io/awesome-rsi/">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="./assets/styles.css?v=8">
-  <script type="module" src="./assets/catalog.js?v=7"></script>
+  <link rel="stylesheet" href="./assets/styles.css?v=9">
+  <script type="module" src="./assets/catalog.js?v=8"></script>
   <title>Awesome RSI · 递归式自我改进资料库</title>
 </head>
 <body>
   <a class="skip-link" href="#library">跳到资料索引</a>
   <header class="site-header">
     <div class="shell masthead">
-      <a class="brand" href="./" aria-label="Awesome RSI 首页"><span lang="en">RSI<span class="brand-stop" aria-hidden="true">.</span></span></a>
+      <a class="brand" href="./" aria-label="Awesome RSI 首页"><span class="brand-mark" aria-hidden="true"></span><span lang="en">RSI</span></a>
       <nav class="site-nav" aria-label="主导航">
         <a href="#library">资料库</a>
+        <a href="./?category=research#library">论文</a>
         <a href="https://github.com/Pyramiding/awesome-rsi/blob/main/PROJECT_GUIDE.md">试用路线</a>
-        <a href="https://github.com/Pyramiding/awesome-rsi">GitHub <span aria-hidden="true">↗</span></a>
+        <a class="nav-github" href="https://github.com/Pyramiding/awesome-rsi">GitHub <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </header>
 
   <main>
-    <div class="shell">
-      <section class="cover" aria-labelledby="cover-title">
+    <section class="cover" aria-labelledby="cover-title">
+      <div class="cover-visual" aria-hidden="true">
+        <img class="cover-art" src="./assets/cover-night.webp" srcset="./assets/cover-night-small.webp 800w, ./assets/cover-night.webp 1600w" sizes="(max-width: 46.99rem) 100vw, (min-width: 104rem) 104rem, 100vw" width="1600" height="900" alt="" fetchpriority="high">
+        <div class="cover-grid"></div>
+        <div class="cover-glow"></div>
+      </div>
+      <div class="shell cover-layout">
         <div class="cover-copy">
           <p class="cover-overline" lang="en">Recursive Self-Improvement</p>
           <h1 id="cover-title">递归式<span>自我改进</span></h1>
           <p class="cover-description">从项目、论文和工程案例，了解 AI 怎样改进自身，以及结果如何验证。</p>
-          <a class="primary-link" href="#library">浏览资料 <span aria-hidden="true">↓</span></a>
+          <div class="cover-actions">
+            <a class="primary-link" href="#library">浏览资料 <span aria-hidden="true">↓</span></a>
+            <a class="cover-secondary" href="./?category=research#library">查看论文 <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
-        <div class="cover-visual">
-          <img src="./assets/cover.jpg" srcset="./assets/cover-small.jpg 800w, ./assets/cover.jpg 1600w" sizes="(min-width: 86rem) 80rem, 100vw" width="1600" height="900" alt="" fetchpriority="high">
-        </div>
-      </section>
+        <button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false" hidden>
+          <span class="motion-icon" aria-hidden="true"></span>背景动效
+        </button>
+      </div>
+    </section>
 
+    <div class="shell">
+      <dl id="snapshot" class="snapshot" hidden>
+        <div><dt>收录资料</dt><dd id="total-resources"></dd></div>
+        <div><dt>代码入口</dt><dd id="total-code"></dd></div>
+        <div><dt>核对截至</dt><dd><time id="as-of"></time></dd></div>
+      </dl>
       <section id="recommended" class="recommended" aria-labelledby="recommended-title" hidden>
         <h2 id="recommended-title">推荐阅读</h2>
         <ul id="picks" class="pick-list" role="list"></ul>
@@ -49,7 +65,6 @@
       <div class="shell library">
         <div class="section-head">
           <h2 id="library" tabindex="-1">资料索引</h2>
-          <p id="snapshot" class="snapshot" hidden><strong id="total-resources"></strong> 条资料 <span aria-hidden="true">·</span> <strong id="total-code"></strong> 个代码入口 <span aria-hidden="true">·</span> 核对截至 <time id="as-of"></time></p>
         </div>
         <search>
           <form id="filters" class="filters" aria-labelledby="library" action="./#library" method="get" hidden>

@@ -43,6 +43,9 @@ const recommendations = [
   { id: "agent-lightning", title: "Agent Lightning" },
 ];
 
+const cover = document.querySelector(".cover");
+const motionToggle = document.querySelector("#motion-toggle");
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const form = document.querySelector("#filters");
 const libraryHeading = document.querySelector("#library");
 const query = document.querySelector("#query");
@@ -66,6 +69,14 @@ const loadError = document.querySelector("#load-error");
 const retry = document.querySelector("#retry");
 let prepared = [];
 let inputTimer;
+let motionEnabled = true;
+
+function updateCoverMotion() {
+  const active = motionEnabled && !reducedMotion.matches;
+  cover.dataset.motion = active ? "on" : "off";
+  motionToggle.setAttribute("aria-pressed", String(active));
+  motionToggle.hidden = reducedMotion.matches;
+}
 
 function normalize(value) {
   return value.normalize("NFKC").toLowerCase().trim().replace(/[\s\p{Pd}_]+/gu, " ");
@@ -331,6 +342,13 @@ async function loadCatalog(restoreFocus = false) {
     loading.hidden = true;
   }
 }
+
+motionToggle.addEventListener("click", () => {
+  motionEnabled = !motionEnabled;
+  updateCoverMotion();
+});
+reducedMotion.addEventListener("change", updateCoverMotion);
+updateCoverMotion();
 
 query.addEventListener("input", (event) => {
   if (!event.isComposing) queueFilters();

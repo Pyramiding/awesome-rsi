@@ -1,5 +1,9 @@
 # 更新记录
 
+## 2026-11-30 · 网页视觉更新
+
+- [网页版](https://pyramiding.github.io/awesome-rsi/) 使用深色版式，首屏新增渐变光晕和动态网格。背景动效可暂停，系统选择减弱动态效果时显示静态封面。
+
 ## 2026-11-30 · 网页论文筛选
 
 - [网页版论文区](https://pyramiding.github.io/awesome-rsi/?category=research#library) 新增会议、会议年份与赛道下拉筛选，可与关键词叠加。链接会保留筛选条件。
