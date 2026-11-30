@@ -432,6 +432,9 @@ search { display: block; }
   .masthead { min-block-size: 3.75rem; }
   .cover-copy { padding-inline: 1rem; }
   .reader-notes > div { grid-template-columns: 1fr; gap: .1rem; }
+}
+
+@media (max-width: 28rem) {
   .paper-filter-field:first-child,
   .paper-filter-field:last-child { grid-column: 1 / -1; }
 }
