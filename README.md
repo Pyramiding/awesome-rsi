@@ -13,6 +13,7 @@ A source-checked guide to recursive self-improvement, automated research, and ag
 | 看最近有什么值得跟 | [近期发布与社区关注](#近期发布与社区关注) |
 | 理解 Agent 怎样改进自身 | [Agent 自改写](#agent-自改写) → [模型与 harness 联动](#模型与-harness-联动) |
 | 找可借鉴的实验工具 | [工程工具与自动实验](#工程工具与自动实验) |
+| 从 AutoResearch 项目读到导读和复跑 | [打开项目卡片，查看详情中的专题](https://pyramiding.github.io/awesome-rsi/?category=engineering&q=karpathy%2Fautoresearch#library) |
 | 找能按示例试用的实现 | [落地项目](#落地项目) → [项目试用路线](PROJECT_GUIDE.md#从示例开始) |
 | 看公开实录和工程方案 | [公开分享与技术方案](TALKS.md) |
 | 看社区实测、教程和讨论 | [国内外社区资料](COMMUNITY.md) → [网页筛选](https://pyramiding.github.io/awesome-rsi/?category=community#library) |

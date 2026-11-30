@@ -1,3 +1,5 @@
+import { createRelatedReading } from "./related-reading.js";
+
 const categories = {
   all: "全部分类",
   implementation: "落地项目",
@@ -88,6 +90,12 @@ const filterGroups = [
   { category: "community", fieldset: document.querySelector("#community-filters"), inputs: communityFilters },
 ];
 const facetInputs = filterGroups.flatMap(({ inputs }) => inputs);
+const advancedFilters = document.querySelector("#advanced-filters");
+const filterSummary = document.querySelector("#filter-summary");
+const filterSummaryCount = document.querySelector("#filter-summary-count");
+const compactFilters = matchMedia("(max-width: 46.99rem)");
+const activeFilters = document.querySelector("#active-filters");
+const filterSuggestions = document.querySelector("#filter-suggestions");
 const results = document.querySelector("#results");
 const pagination = document.querySelector("#pagination");
 const pageLinks = document.querySelector("#page-links");
@@ -102,6 +110,8 @@ const empty = document.querySelector("#empty");
 const loadError = document.querySelector("#load-error");
 const retry = document.querySelector("#retry");
 let prepared = [];
+let entriesById = new Map();
+let relatedTopics = [];
 let catalogTimezone;
 let inputTimer;
 let motionEnabled = true;
@@ -193,6 +203,7 @@ function detail(entry) {
     const license = repo.license === "pending" ? "许可待补充" : repo.license;
     addLink(evidenceLinks, license, repo.license_evidence, entry.title);
   }
+  node.append(...createRelatedReading(entry, entriesById, relatedTopics, sourceUrl));
   return node;
 }
 
@@ -212,7 +223,7 @@ function renderPicks() {
   const list = document.querySelector("#picks");
   const nodes = [];
   for (const pick of recommendations) {
-    const entry = prepared.find(item => item.entry.id === pick.id)?.entry;
+    const entry = entriesById.get(pick.id);
     if (!entry) continue;
     const node = pickTemplate.content.firstElementChild.cloneNode(true);
     node.dataset.category = entry.category;
@@ -378,39 +389,112 @@ function renderPagination(baseUrl, page, totalPages) {
   pageLinks.replaceChildren(...items);
 }
 
+function readFilterConditions(term, selection, words) {
+  const months = Number.parseInt(communityPeriod.value, 10);
+  const dateRange = months ? publicationDateRange(months, catalogTimezone) : null;
+  return [
+    [query, term, ({ searchText }) => words.every(word => searchText.includes(word))],
+    [category, selection === "all" ? "" : selection, ({ entry }, value) => entry.category === value],
+    [paperTopic, paperTopic.value, ({ entry }, value) => entry.topic === value],
+    [conference, conference.value, ({ entry }, value) => entry.conference?.name === value],
+    [conferenceYear, conferenceYear.value, ({ entry }, value) => entry.conference?.year === Number(value)],
+    [conferenceTrack, conferenceTrack.value, ({ entry }, value) => entry.conference?.track === value],
+    [communityRegion, communityRegion.value, ({ entry }, value) => entry.community?.region === value],
+    [communityPlatform, communityPlatform.value, ({ entry }, value) => entry.community?.platform === value],
+    [communityType, communityType.value, ({ entry }, value) => entry.community?.type === value],
+    [communityPeriod, dateRange ? communityPeriod.value : "", ({ entry }) =>
+      entry.date >= dateRange.start && entry.date <= dateRange.end],
+  ].filter(([, value]) => value);
+}
+
+function matchesFilters(item, conditions) {
+  return conditions.every(([, value, test]) => test(item, value));
+}
+
+function filterLabel(input, value) {
+  if (input === query) return "关键词「" + value + "」";
+  if (input === category) return categories[value];
+  const label = input.selectedOptions[0]?.textContent ?? value;
+  return input === communitySort ? "排序 · " + label : label;
+}
+
+function filterButton(input, text, className) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = className;
+  button.dataset.filter = input.name;
+  button.textContent = text;
+  return button;
+}
+
+function renderActiveFilters(conditions) {
+  const chips = [...conditions];
+  if (communitySort.value) chips.push([communitySort, communitySort.value]);
+  const items = chips.map(([input, value]) => {
+    const label = filterLabel(input, value);
+    const button = filterButton(input, label, "filter-chip");
+    button.setAttribute("aria-label", "移除 " + label);
+    const symbol = document.createElement("span");
+    symbol.setAttribute("aria-hidden", "true");
+    symbol.textContent = "×";
+    button.append(symbol);
+    const item = document.createElement("li");
+    item.append(button);
+    return item;
+  });
+  activeFilters.replaceChildren(...items);
+  activeFilters.hidden = items.length === 0;
+  const count = facetInputs.filter(input => input.value).length;
+  filterSummaryCount.textContent = "已选 " + count + " 项";
+  filterSummaryCount.hidden = count === 0;
+}
+
+function renderFilterSuggestions(conditions, hasMatches) {
+  const items = [];
+  if (!hasMatches) {
+    const hasFacets = conditions.some(([input]) => facetInputs.includes(input));
+    for (const [input, value] of conditions) {
+      if (input === category && hasFacets) continue;
+      const remaining = conditions.filter(([control]) => control !== input);
+      const count = prepared.filter(item => matchesFilters(item, remaining)).length;
+      if (!count) continue;
+      const text = "移除 " + filterLabel(input, value) + " · " + count + " 条";
+      const item = document.createElement("li");
+      item.append(filterButton(input, text, "filter-suggestion"));
+      items.push(item);
+    }
+  }
+  filterSuggestions.replaceChildren(...items);
+  filterSuggestions.hidden = items.length === 0;
+}
+
+function syncFilterDisclosure() {
+  const compact = compactFilters.matches;
+  const focused = document.activeElement;
+  advancedFilters.open = !compact || advancedFilters.contains(focused);
+  if (!compact && focused === filterSummary) {
+    const group = filterGroups.find(item => item.category === category.value);
+    (group?.inputs[0] ?? category).focus({ preventScroll: true });
+  }
+  filterSummary.hidden = !compact;
+}
+
 function render({ requestedPage = 1, historyAction } = {}) {
   const term = query.value.trim();
   const selection = category.value || "all";
+  const activeGroup = filterGroups.find(group => group.category === selection);
+  advancedFilters.hidden = !activeGroup;
   for (const group of filterGroups) {
-    const active = selection === group.category;
+    const active = group === activeGroup;
     group.fieldset.hidden = !active;
     group.fieldset.disabled = !active;
     if (!active) {
       for (const filter of group.inputs) filter.value = "";
     }
   }
-  const topic = paperTopic.value;
-  const name = conference.value;
-  const year = conferenceYear.value;
-  const track = conferenceTrack.value;
-  const region = communityRegion.value;
-  const platform = communityPlatform.value;
-  const type = communityType.value;
-  const months = Number.parseInt(communityPeriod.value, 10);
-  const dateRange = months ? publicationDateRange(months, catalogTimezone) : null;
   const words = normalize(term).split(" ").filter(Boolean);
-  const matches = prepared.filter(({ entry, searchText }) =>
-    (selection === "all" || entry.category === selection) &&
-    (!topic || entry.topic === topic) &&
-    (!name || entry.conference?.name === name) &&
-    (!year || entry.conference?.year === Number(year)) &&
-    (!track || entry.conference?.track === track) &&
-    (!region || entry.community?.region === region) &&
-    (!platform || entry.community?.platform === platform) &&
-    (!type || entry.community?.type === type) &&
-    (!dateRange || (entry.date >= dateRange.start && entry.date <= dateRange.end)) &&
-    words.every((word) => searchText.includes(word))
-  );
+  const conditions = readFilterConditions(term, selection, words);
+  const matches = prepared.filter(item => matchesFilters(item, conditions));
   if (communitySort.value === "oldest") {
     matches.sort((a, b) => a.entry.date.localeCompare(b.entry.date));
   } else if (selection !== "community" && words.length) {
@@ -425,6 +509,8 @@ function render({ requestedPage = 1, historyAction } = {}) {
   const scope = selection === "all" ? "" : categories[selection] + " · ";
   const progress = totalPages > 1 ? " · 第 " + page + " / " + totalPages + " 页" : "";
   status.textContent = scope + "找到 " + matches.length + " 条资料" + progress;
+  renderActiveFilters(conditions);
+  renderFilterSuggestions(conditions, matches.length > 0);
 
   const baseUrl = catalogUrl(term, selection);
   renderPagination(baseUrl, page, totalPages);
@@ -471,6 +557,8 @@ async function loadCatalog(restoreFocus = false) {
     if (!response.ok) throw new Error("Catalog request failed: " + response.status);
     const catalog = await response.json();
     catalogTimezone = catalog.timezone ?? "Asia/Shanghai";
+    entriesById = new Map(catalog.resources.map(entry => [entry.id, entry]));
+    relatedTopics = catalog.related_topics ?? [];
     prepared = catalog.resources.map(prepare).sort((a, b) => b.entry.date.localeCompare(a.entry.date));
     document.querySelector("#total-resources").textContent = prepared.length;
     document.querySelector("#total-code").textContent = prepared.filter(({ entry }) => entry.github).length;
@@ -496,6 +584,7 @@ async function loadCatalog(restoreFocus = false) {
     console.error(error);
     form.hidden = true;
     results.replaceChildren();
+    activeFilters.hidden = true;
     pagination.hidden = true;
     empty.hidden = true;
     status.textContent = "资料暂时加载失败。";
@@ -513,6 +602,9 @@ motionToggle.addEventListener("click", () => {
 reducedMotion.addEventListener("change", updateCoverMotion);
 updateCoverMotion();
 
+compactFilters.addEventListener("change", syncFilterDisclosure);
+syncFilterDisclosure();
+
 query.addEventListener("input", (event) => {
   if (!event.isComposing) queueFilters();
 });
@@ -528,6 +620,19 @@ communityRegion.addEventListener("change", () => {
 });
 for (const filter of facetInputs) {
   if (filter !== communityRegion) filter.addEventListener("change", applyFilters);
+}
+for (const container of [activeFilters, filterSuggestions]) {
+  container.addEventListener("click", (event) => {
+    const button = event.target.closest("button[data-filter]");
+    if (!button) return;
+    const input = form.elements.namedItem(button.dataset.filter);
+    const index = Array.from(activeFilters.querySelectorAll("button")).indexOf(button);
+    input.value = input === category ? "all" : "";
+    if (input === communityRegion) renderCommunityPlatformOptions();
+    applyFilters();
+    const remaining = [...activeFilters.querySelectorAll("button")];
+    (remaining[Math.max(index, 0)] ?? remaining.at(-1) ?? query).focus({ preventScroll: true });
+  });
 }
 pagination.addEventListener("click", (event) => {
   if (event.defaultPrevented || event.button !== 0 ||

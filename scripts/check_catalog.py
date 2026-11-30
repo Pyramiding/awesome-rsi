@@ -53,6 +53,38 @@ def check_community(entry):
     )
 
 
+def check_related_topics(topics, resource_ids):
+    require(isinstance(topics, list), "Invalid related topics")
+    topic_ids = set()
+    for topic in topics:
+        require(isinstance(topic, dict), "Invalid related topic")
+        topic_id = topic.get("id")
+        require(
+            isinstance(topic_id, str) and re.fullmatch(r"[a-z0-9-]+", topic_id),
+            f"Invalid related topic ID: {topic_id}",
+        )
+        require(topic_id not in topic_ids, f"Duplicate related topic ID: {topic_id}")
+        topic_ids.add(topic_id)
+        title = topic.get("title")
+        require(isinstance(title, str) and title.strip(), f"{topic_id}: missing topic title")
+        entries = topic.get("entries")
+        require(isinstance(entries, list) and len(entries) >= 2, f"{topic_id}: expected at least two entries")
+
+        member_ids = set()
+        for member in entries:
+            require(isinstance(member, dict), f"{topic_id}: invalid entry")
+            member_id = member.get("id")
+            require(
+                isinstance(member_id, str) and member_id in resource_ids,
+                f"{topic_id}: unknown resource ID: {member_id}",
+            )
+            require(member_id not in member_ids, f"{topic_id}: duplicate resource ID: {member_id}")
+            member_ids.add(member_id)
+            for field in ("label", "evidence"):
+                value = member.get(field)
+                require(isinstance(value, str) and value.strip(), f"{topic_id}/{member_id}: missing {field}")
+
+
 def main():
     catalog = json.loads((ROOT / "resources.json").read_text(encoding="utf-8"))
     cutoff = date.fromisoformat(catalog["as_of"])
@@ -101,6 +133,8 @@ def main():
                 source_urls.append(repo["latest_release"]["url"])
             repositories[url] = repo["stars"]
         require(all(https_url(source) for source in source_urls), f"{item_id}: invalid evidence URL")
+
+    check_related_topics(catalog.get("related_topics", []), ids)
 
     for refresh in catalog["refresh_history"]:
         require(date.fromisoformat(refresh["date"]) <= cutoff, "Refresh date after cutoff")

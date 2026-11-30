@@ -2,6 +2,34 @@
   "schema_version": "1.0",
   "as_of": "2026-11-30",
   "timezone": "Asia/Shanghai",
+  "related_topics": [
+    {
+      "id": "autoresearch",
+      "title": "AutoResearch 专题",
+      "entries": [
+        {
+          "id": "autoresearch",
+          "label": "项目",
+          "evidence": "公开项目代码，展示固定实验时限与基于验证指标保留或回退修改的规则。"
+        },
+        {
+          "id": "csdn-atomgit-autoresearch",
+          "label": "中文导读",
+          "evidence": "梳理训练脚本、实验预算与冻结的评估逻辑。实验结果可回查原仓库和日志。"
+        },
+        {
+          "id": "reddit-autoresearch-cifar10",
+          "label": "CIFAR-10 复跑",
+          "evidence": "附搜索日志和移植代码，讨论后补做多随机种子复跑。首轮曾反复用测试集选优。"
+        },
+        {
+          "id": "hn-autoresearch-at-home",
+          "label": "Hacker News 协作实验",
+          "evidence": "附开源代码，说明如何共享候选、基线和实验记录。证据范围是作者公布的协作设计和实现。"
+        }
+      ]
+    }
+  ],
   "scope": "递归式自我改进、自动实验、Agent 评测、落地项目、公开分享、技术方案和社区资料。中文注释，附原文与证据范围。",
   "resources": [
     {

@@ -1,5 +1,10 @@
 # 更新记录
 
+## 2026-11-30 · 筛选体验与专题关联
+
+- 结果数下方显示可单独移除的筛选标签。手机端可以按需展开细筛选，零结果时可查看单项移除建议。
+- AutoResearch 专题串联项目、CSDN 中文导读、CIFAR-10 复跑和 Hacker News 协作实验。在各条资料的详情中可以查看其他原文及证据说明。 [打开项目卡片](https://pyramiding.github.io/awesome-rsi/?category=engineering&q=karpathy%2Fautoresearch#library)
+
 ## 2026-11-30 · 社区资料与分页
 
 - 新增 **30 条**[国内外社区资料](COMMUNITY.md)，全站共 **111 条资料**。覆盖知乎、CSDN、掘金、思否、V2EX、Hacker News、Reddit 和 Hugging Face 等。

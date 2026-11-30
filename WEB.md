@@ -6,6 +6,8 @@
 
 结果按筛选后的排序每页展示 12 条。页码写入 URL 的 `page`，可与关键词和筛选条件一起分享。调整筛选后从第一页浏览。 [试试国内社区第 2 页](https://pyramiding.github.io/awesome-rsi/?category=community&region=domestic&page=2#library)
 
+结果数下方显示可单独移除的筛选条件。零结果时，如果移除某一项就有匹配，会显示可恢复的结果数。窄屏上的论文和社区筛选默认收起，可从「筛选选项」展开。
+
 选择「研究论文」后，可组合主题、会议、会议年份、赛道和关键词。URL 用 `topic` 保存主题，`conference`、`year`、`track` 对应论文会议字段中的 `name`、`year`、`track`。会议年份按发表或录用的会议届次填写。尚无会议去向的预印本可以按主题筛选。 [查看 EMNLP 2026 Findings 的 Agent 工作流与记忆论文](https://pyramiding.github.io/awesome-rsi/?category=research&topic=agents&conference=EMNLP&year=2026&track=findings#library)
 
 选择「社区资料」后，可组合地区、平台、内容类型与关键词。选择地区时，平台选项随之调整。链接用 `region`、`platform` 和 `type` 保存筛选条件。 [查看国内 CSDN 教程](https://pyramiding.github.io/awesome-rsi/?category=community&region=domestic&platform=csdn&type=tutorial#library)
@@ -19,6 +21,8 @@
 - `.nojekyll` 让 GitHub Pages 直接发布静态内容。
 
 首页展示三条推荐阅读。资料索引以卡片呈现分类、日期、摘要和来源，可按关键词和分类浏览。点击标题可打开原生阅读窗口，查看阅读重点、证据边界和原始链接。
+
+`resources.json` 的 `related_topics` 使用现有资料 ID 维护专题及证据说明。同专题成员的详情会链接到其他成员的原文。 [打开 AutoResearch 项目卡片](https://pyramiding.github.io/awesome-rsi/?category=engineering&q=karpathy%2Fautoresearch#library)
 
 ## 封面素材
 
