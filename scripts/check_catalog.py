@@ -14,6 +14,7 @@ CATEGORIES = {
 DATE_BASES = {"paper_v1", "released", "repo_created", "published", "event"}
 CONFERENCE_TRACKS = ("main", "findings", "workshop", "benchmarks", "industry")
 PAPER_TOPICS = ("training", "agents", "evaluation")
+COMMUNITY_REGIONS = ("domestic", "overseas")
 
 
 def require(condition, message):
@@ -36,6 +37,18 @@ def check_conference(entry):
     require(isinstance(name, str) and name.strip(), f"{item_id}: invalid conference name")
     require(type(year) is int and 1000 <= year <= 9999, f"{item_id}: invalid conference year")
     require(conference.get("track") in CONFERENCE_TRACKS, f"{item_id}: invalid conference track")
+
+
+def check_community(entry):
+    item_id = entry["id"]
+    community = entry.get("community")
+    require(isinstance(community, dict), f"{item_id}: missing or invalid community metadata")
+    require(community.get("region") in COMMUNITY_REGIONS, f"{item_id}: invalid community region")
+    platform = community.get("platform")
+    require(
+        isinstance(platform, str) and re.fullmatch(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*", platform),
+        f"{item_id}: invalid community platform",
+    )
 
 
 def main():
@@ -64,6 +77,10 @@ def main():
             require("topic" not in entry, f"{item_id}: paper topic outside research")
         if "conference" in entry:
             check_conference(entry)
+        if entry["category"] == "community":
+            check_community(entry)
+        else:
+            require("community" not in entry, f"{item_id}: community metadata outside community")
         source_urls = [entry["date_evidence"], *entry.get("sources", {}).values()]
         if entry["category"] == "implementation":
             require("github" in entry, f"{item_id}: implementation without a code repository")

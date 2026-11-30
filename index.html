@@ -8,8 +8,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <link rel="canonical" href="https://pyramiding.github.io/awesome-rsi/">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="./assets/styles.css?v=12">
-  <script type="module" src="./assets/catalog.js?v=9"></script>
+  <link rel="stylesheet" href="./assets/styles.css?v=13">
+  <script type="module" src="./assets/catalog.js?v=10"></script>
   <title>Awesome RSI · 递归式自我改进资料库</title>
 </head>
 <body>
@@ -77,9 +77,9 @@
               <select id="category" name="category"></select>
             </div>
             <button class="reset" type="reset">清除筛选</button>
-            <fieldset id="paper-filters" class="paper-filters" hidden disabled>
+            <fieldset id="paper-filters" class="facet-filters" hidden disabled>
               <legend>论文筛选</legend>
-              <div class="paper-filter-fields">
+              <div class="facet-fields paper-filter-fields">
                 <div class="paper-filter-field">
                   <label for="paper-topic">主题</label>
                   <select id="paper-topic" name="topic"></select>
@@ -95,6 +95,23 @@
                 <div class="paper-filter-field">
                   <label for="conference-track">赛道</label>
                   <select id="conference-track" name="track"></select>
+                </div>
+              </div>
+            </fieldset>
+            <fieldset id="community-filters" class="facet-filters" hidden disabled>
+              <legend>社区来源</legend>
+              <div class="facet-fields community-filter-fields">
+                <div>
+                  <label for="community-region">地区</label>
+                  <select id="community-region" name="region">
+                    <option value="">全部地区</option>
+                    <option value="domestic">国内</option>
+                    <option value="overseas">海外</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="community-platform">平台</label>
+                  <select id="community-platform" name="platform"></select>
                 </div>
               </div>
             </fieldset>

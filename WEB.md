@@ -4,9 +4,11 @@
 
 站点直接读取 `resources.json`。新增或编辑资料时同步更新索引、README 和更新记录，搜索与分类数量随索引变化。关键词匹配项目名、机构、分类、标签和导读。URL 中的 `q` 与 `category` 保存浏览条件，可直接分享。
 
-结果按筛选后的排序每页展示 12 条。页码写入 URL 的 `page`，可与关键词和分类、论文筛选一起分享。调整筛选后从第一页浏览。 [试试社区资料第 2 页](https://pyramiding.github.io/awesome-rsi/?category=community&page=2#library)
+结果按筛选后的排序每页展示 12 条。页码写入 URL 的 `page`，可与关键词和筛选条件一起分享。调整筛选后从第一页浏览。 [试试国内社区第 2 页](https://pyramiding.github.io/awesome-rsi/?category=community&region=domestic&page=2#library)
 
 选择「研究论文」后，可组合主题、会议、会议年份、赛道和关键词。URL 用 `topic` 保存主题，`conference`、`year`、`track` 对应论文会议字段中的 `name`、`year`、`track`。会议年份按发表或录用的会议届次填写。尚无会议去向的预印本可以按主题筛选。 [查看 EMNLP 2026 Findings 的 Agent 工作流与记忆论文](https://pyramiding.github.io/awesome-rsi/?category=research&topic=agents&conference=EMNLP&year=2026&track=findings#library)
+
+选择「社区资料」后，可按地区或平台筛选并叠加关键词。选择地区时，平台选项随之调整。链接用 `region` 和 `platform` 保存来源筛选。 [查看 CSDN 与其子社区](https://pyramiding.github.io/awesome-rsi/?category=community&platform=csdn#library)
 
 - `index.html` 提供封面、推荐阅读、分类筛选和资料详情模板。
 - `assets/catalog.js` 读取索引并生成推荐条目，处理搜索、筛选、分页、资料详情和首屏动效开关。

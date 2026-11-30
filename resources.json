@@ -2428,6 +2428,10 @@
       "date_basis": "published",
       "date_evidence": "https://juejin.cn/post/7703594131280789544",
       "publisher": "掘金 · 高调的涵涵",
+      "community": {
+        "region": "domestic",
+        "platform": "juejin"
+      },
       "language": "zh-CN",
       "tags": [
         "掘金",
@@ -2448,6 +2452,10 @@
       "date_basis": "published",
       "date_evidence": "https://www.langchain.cn/t/topic/1065",
       "publisher": "LangChain 中文社区 · admin",
+      "community": {
+        "region": "domestic",
+        "platform": "langchain-cn"
+      },
       "language": "zh-CN",
       "tags": [
         "LangChain 中文社区",
@@ -2468,6 +2476,10 @@
       "date_basis": "published",
       "date_evidence": "https://www.reddit.com/r/hermesagent/comments/1xer2wi/my_mnemosyne_benchmark_results_and_why_im_looking/",
       "publisher": "Reddit · u/Ch0sen84",
+      "community": {
+        "region": "overseas",
+        "platform": "reddit"
+      },
       "language": "en",
       "tags": [
         "Reddit",
@@ -2488,6 +2500,10 @@
       "date_basis": "published",
       "date_evidence": "https://huggingface.co/blog/lucas1026/beyond-model-weights-what-can-we-actually-improve",
       "publisher": "Hugging Face · Xin lucas-Yu",
+      "community": {
+        "region": "overseas",
+        "platform": "hugging-face"
+      },
       "language": "en",
       "tags": [
         "Hugging Face",
@@ -2511,6 +2527,10 @@
       "date_basis": "published",
       "date_evidence": "https://segmentfault.com/a/1190000048367287",
       "publisher": "SegmentFault 思否 · 美团技术团队",
+      "community": {
+        "region": "domestic",
+        "platform": "segmentfault"
+      },
       "language": "zh-CN",
       "tags": [
         "SegmentFault 思否",
@@ -2534,6 +2554,10 @@
       "date_basis": "published",
       "date_evidence": "https://blog.csdn.net/zhonglinzhang/article/details/165239935",
       "publisher": "CSDN · 张忠琳",
+      "community": {
+        "region": "domestic",
+        "platform": "csdn"
+      },
       "language": "zh-CN",
       "tags": [
         "CSDN",
@@ -2554,6 +2578,10 @@
       "date_basis": "published",
       "date_evidence": "https://blog.csdn.net/weixin_36893273/article/details/165743017",
       "publisher": "CSDN · 添财小哥",
+      "community": {
+        "region": "domestic",
+        "platform": "csdn"
+      },
       "language": "zh-CN",
       "tags": [
         "CSDN",
@@ -2578,6 +2606,10 @@
       "date_basis": "published",
       "date_evidence": "https://zhuanlan.zhihu.com/p/2077096802185131646",
       "publisher": "知乎 · AMD中国 · 张宁、高钰洋、郑耀威",
+      "community": {
+        "region": "domestic",
+        "platform": "zhihu"
+      },
       "language": "zh-CN",
       "tags": [
         "知乎",
@@ -2599,6 +2631,10 @@
       "date_basis": "published",
       "date_evidence": "https://zhuanlan.zhihu.com/p/2073839461658636357",
       "publisher": "知乎 · 海外独角兽",
+      "community": {
+        "region": "domestic",
+        "platform": "zhihu"
+      },
       "language": "zh-CN",
       "tags": [
         "知乎",
@@ -2619,6 +2655,10 @@
       "date_basis": "published",
       "date_evidence": "https://www.reddit.com/r/OpenSourceAI/comments/1vrmz07/benchmarked_my_agents_memory_against_its_own_live/",
       "publisher": "Reddit · u/Alexender_Grebeshok",
+      "community": {
+        "region": "overseas",
+        "platform": "reddit"
+      },
       "language": "en",
       "tags": [
         "Reddit",
@@ -2642,6 +2682,10 @@
       "date_basis": "published",
       "date_evidence": "https://deepseek.csdn.net/6a7db52510ee7a33f29aa2b6.html",
       "publisher": "CSDN · 大模型启示录",
+      "community": {
+        "region": "domestic",
+        "platform": "csdn"
+      },
       "language": "zh-CN",
       "tags": [
         "CSDN",
@@ -2662,6 +2706,10 @@
       "date_basis": "published",
       "date_evidence": "https://zhuanlan.zhihu.com/p/2062894829776924859",
       "publisher": "知乎 · 阿里云开发者 · 1688 数据中心",
+      "community": {
+        "region": "domestic",
+        "platform": "zhihu"
+      },
       "language": "zh-CN",
       "tags": [
         "知乎",
@@ -2683,6 +2731,10 @@
       "date_basis": "published",
       "date_evidence": "https://blog.csdn.net/ZDO0S9l3S/article/details/163166826",
       "publisher": "CSDN · 黄河123长江",
+      "community": {
+        "region": "domestic",
+        "platform": "csdn"
+      },
       "language": "zh-CN",
       "tags": [
         "CSDN",
@@ -2703,6 +2755,10 @@
       "date_basis": "published",
       "date_evidence": "https://juejin.cn/post/7662632306675138594",
       "publisher": "掘金 · YuhaoLin2005",
+      "community": {
+        "region": "domestic",
+        "platform": "juejin"
+      },
       "language": "zh-CN",
       "tags": [
         "掘金",
@@ -2723,6 +2779,10 @@
       "date_basis": "published",
       "date_evidence": "https://zhuanlan.zhihu.com/p/2057861765526991750",
       "publisher": "知乎 · 腾讯技术工程 · fitchzheng、leoshli",
+      "community": {
+        "region": "domestic",
+        "platform": "zhihu"
+      },
       "language": "zh-CN",
       "tags": [
         "知乎",
@@ -2744,6 +2804,10 @@
       "date_basis": "published",
       "date_evidence": "https://www.cnblogs.com/zhang-yd/p/20525035",
       "publisher": "博客园 · zhang-yd",
+      "community": {
+        "region": "domestic",
+        "platform": "cnblogs"
+      },
       "language": "zh-CN",
       "tags": [
         "博客园",
@@ -2767,6 +2831,10 @@
       "date_basis": "published",
       "date_evidence": "https://developer.aliyun.com/article/1740824",
       "publisher": "阿里云开发者社区 · 飞樰",
+      "community": {
+        "region": "domestic",
+        "platform": "aliyun"
+      },
       "language": "zh-CN",
       "tags": [
         "阿里云开发者社区",
@@ -2788,6 +2856,10 @@
       "date_basis": "published",
       "date_evidence": "https://huggingface.co/blog/dlouapre/physics-intern",
       "publisher": "Hugging Face · David Louapre",
+      "community": {
+        "region": "overseas",
+        "platform": "hugging-face"
+      },
       "language": "en",
       "tags": [
         "Hugging Face",
@@ -2811,6 +2883,10 @@
       "date_basis": "published",
       "date_evidence": "https://huggingface.co/blog/ProlificAI/autoresearch-hitl-experiment",
       "publisher": "Hugging Face · Nora Petrova、Viviana Márquez",
+      "community": {
+        "region": "overseas",
+        "platform": "hugging-face"
+      },
       "language": "en",
       "tags": [
         "Hugging Face",
@@ -2831,6 +2907,10 @@
       "date_basis": "published",
       "date_evidence": "https://zhuanlan.zhihu.com/p/2035359235941384999",
       "publisher": "知乎 · 千问云",
+      "community": {
+        "region": "domestic",
+        "platform": "zhihu"
+      },
       "language": "zh-CN",
       "tags": [
         "知乎",
@@ -2851,6 +2931,10 @@
       "date_basis": "published",
       "date_evidence": "https://segmentfault.com/a/1190000047721666",
       "publisher": "SegmentFault 思否 · 百度Geek说",
+      "community": {
+        "region": "domestic",
+        "platform": "segmentfault"
+      },
       "language": "zh-CN",
       "tags": [
         "SegmentFault 思否",
@@ -2874,6 +2958,10 @@
       "date_basis": "published",
       "date_evidence": "https://juejin.cn/post/7628906010455441443",
       "publisher": "掘金 · 测试人",
+      "community": {
+        "region": "domestic",
+        "platform": "juejin"
+      },
       "language": "zh-CN",
       "tags": [
         "掘金",
@@ -2894,6 +2982,10 @@
       "date_basis": "published",
       "date_evidence": "https://www.v2ex.com/t/1205463",
       "publisher": "V2EX · Kaeser",
+      "community": {
+        "region": "domestic",
+        "platform": "v2ex"
+      },
       "language": "zh-CN",
       "tags": [
         "V2EX",
@@ -2914,6 +3006,10 @@
       "date_basis": "published",
       "date_evidence": "https://mcp.csdn.net/6a2e2d70662f9a54cb7eb340.html",
       "publisher": "CSDN · 大靠山",
+      "community": {
+        "region": "domestic",
+        "platform": "csdn"
+      },
       "language": "zh-CN",
       "tags": [
         "CSDN",
@@ -2934,6 +3030,10 @@
       "date_basis": "published",
       "date_evidence": "https://gitcode.csdn.net/69d223a60a2f6a37c59d22e5.html",
       "publisher": "CSDN · AtomGit 社区 · qq_41862844",
+      "community": {
+        "region": "domestic",
+        "platform": "csdn"
+      },
       "language": "zh-CN",
       "tags": [
         "CSDN · AtomGit 社区",
@@ -2957,6 +3057,10 @@
       "date_basis": "published",
       "date_evidence": "https://news.ycombinator.com/item?id=47650173",
       "publisher": "Hacker News · 4di",
+      "community": {
+        "region": "overseas",
+        "platform": "hacker-news"
+      },
       "language": "en",
       "tags": [
         "Hacker News",
@@ -2980,6 +3084,10 @@
       "date_basis": "published",
       "date_evidence": "https://www.reddit.com/r/LocalLLaMA/comments/1s0ag7d/i_raced_two_dgx_sparks_against_each_other_using/",
       "publisher": "Reddit · u/Cinergy2050",
+      "community": {
+        "region": "overseas",
+        "platform": "reddit"
+      },
       "language": "en",
       "tags": [
         "Reddit",
@@ -3000,6 +3108,10 @@
       "date_basis": "published",
       "date_evidence": "https://www.reddit.com/r/computervision/comments/1rwjpk7/autoresearch_on_cifar10/",
       "publisher": "Reddit · u/ABIWIN",
+      "community": {
+        "region": "overseas",
+        "platform": "reddit"
+      },
       "language": "en",
       "tags": [
         "Reddit",
@@ -3023,6 +3135,10 @@
       "date_basis": "published",
       "date_evidence": "https://news.ycombinator.com/item?id=47343935",
       "publisher": "Hacker News · austinbaggio",
+      "community": {
+        "region": "overseas",
+        "platform": "hacker-news"
+      },
       "language": "en",
       "tags": [
         "Hacker News",
@@ -3046,6 +3162,10 @@
       "date_basis": "published",
       "date_evidence": "https://news.ycombinator.com/item?id=44885139",
       "publisher": "Hacker News · tlarkworthy",
+      "community": {
+        "region": "overseas",
+        "platform": "hacker-news"
+      },
       "language": "en",
       "tags": [
         "Hacker News",

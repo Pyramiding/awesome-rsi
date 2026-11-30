@@ -23,6 +23,19 @@ const trackLabels = {
   benchmarks: "基准赛道",
   industry: "行业赛道",
 };
+const communityPlatformLabels = {
+  zhihu: "知乎",
+  csdn: "CSDN",
+  juejin: "掘金",
+  segmentfault: "SegmentFault 思否",
+  v2ex: "V2EX",
+  "langchain-cn": "LangChain 中文社区",
+  aliyun: "阿里云开发者社区",
+  cnblogs: "博客园",
+  "hacker-news": "Hacker News",
+  reddit: "Reddit",
+  "hugging-face": "Hugging Face",
+};
 const dateLabels = {
   paper_v1: "预印本",
   released: "版本",
@@ -52,12 +65,18 @@ const form = document.querySelector("#filters");
 const libraryHeading = document.querySelector("#library");
 const query = document.querySelector("#query");
 const category = document.querySelector("#category");
-const paperFilterGroup = document.querySelector("#paper-filters");
 const paperTopic = document.querySelector("#paper-topic");
 const conference = document.querySelector("#conference");
 const conferenceYear = document.querySelector("#conference-year");
 const conferenceTrack = document.querySelector("#conference-track");
 const paperFilters = [paperTopic, conference, conferenceYear, conferenceTrack];
+const communityRegion = document.querySelector("#community-region");
+const communityPlatform = document.querySelector("#community-platform");
+const filterGroups = [
+  { category: "research", fieldset: document.querySelector("#paper-filters"), inputs: paperFilters },
+  { category: "community", fieldset: document.querySelector("#community-filters"), inputs: [communityRegion, communityPlatform] },
+];
+const facetInputs = filterGroups.flatMap(({ inputs }) => inputs);
 const results = document.querySelector("#results");
 const pagination = document.querySelector("#pagination");
 const pageLinks = document.querySelector("#page-links");
@@ -241,10 +260,28 @@ function renderPaperFilterOptions() {
   );
 }
 
+function renderCommunityPlatformOptions(selected = communityPlatform.value) {
+  const region = communityRegion.value;
+  const available = new Set();
+  for (const { entry } of prepared) {
+    const source = entry.community;
+    if (source && (!region || source.region === region)) available.add(source.platform);
+  }
+  const options = [...available].map(platform => [
+    platform,
+    Object.hasOwn(communityPlatformLabels, platform) ? communityPlatformLabels[platform] : platform,
+  ]).sort(([, a], [, b]) => a.localeCompare(b, "zh-CN"));
+  communityPlatform.replaceChildren(
+    new Option("全部平台", ""),
+    ...options.map(([platform, label]) => new Option(label, platform))
+  );
+  communityPlatform.value = available.has(selected) ? selected : "";
+}
+
 function catalogUrl(term, selection) {
   const url = new URL(location.href);
   const params = { q: term, category: selection === "all" ? "" : selection };
-  for (const filter of paperFilters) params[filter.name] = filter.value;
+  for (const filter of facetInputs) params[filter.name] = filter.value;
   for (const [key, value] of Object.entries(params)) {
     if (value) url.searchParams.set(key, value);
     else url.searchParams.delete(key);
@@ -308,16 +345,20 @@ function renderPagination(baseUrl, page, totalPages) {
 function render({ requestedPage = 1, historyAction } = {}) {
   const term = query.value.trim();
   const selection = category.value || "all";
-  const showPaperFilters = selection === "research";
-  paperFilterGroup.hidden = !showPaperFilters;
-  paperFilterGroup.disabled = !showPaperFilters;
-  if (!showPaperFilters) {
-    for (const filter of paperFilters) filter.value = "";
+  for (const group of filterGroups) {
+    const active = selection === group.category;
+    group.fieldset.hidden = !active;
+    group.fieldset.disabled = !active;
+    if (!active) {
+      for (const filter of group.inputs) filter.value = "";
+    }
   }
   const topic = paperTopic.value;
   const name = conference.value;
   const year = conferenceYear.value;
   const track = conferenceTrack.value;
+  const region = communityRegion.value;
+  const platform = communityPlatform.value;
   const words = normalize(term).split(" ").filter(Boolean);
   const matches = prepared.filter(({ entry, searchText }) =>
     (selection === "all" || entry.category === selection) &&
@@ -325,6 +366,8 @@ function render({ requestedPage = 1, historyAction } = {}) {
     (!name || entry.conference?.name === name) &&
     (!year || entry.conference?.year === Number(year)) &&
     (!track || entry.conference?.track === track) &&
+    (!region || entry.community?.region === region) &&
+    (!platform || entry.community?.platform === platform) &&
     words.every((word) => searchText.includes(word))
   );
   if (words.length) {
@@ -356,10 +399,11 @@ function restoreFilters() {
   query.value = params.get("q") ?? "";
   const selection = params.get("category");
   category.value = Object.hasOwn(categories, selection) ? selection : "all";
-  for (const filter of paperFilters) {
+  for (const filter of [...paperFilters, communityRegion]) {
     filter.value = params.get(filter.name) ?? "";
     if (filter.selectedIndex === -1) filter.value = "";
   }
+  renderCommunityPlatformOptions(params.get("platform") ?? "");
   const page = Number(params.get("page"));
   render({ requestedPage: Number.isSafeInteger(page) && page > 0 ? page : 1 });
 }
@@ -425,8 +469,15 @@ query.addEventListener("input", (event) => {
 });
 query.addEventListener("compositionstart", () => clearTimeout(inputTimer));
 query.addEventListener("compositionend", queueFilters);
-category.addEventListener("change", applyFilters);
-for (const filter of paperFilters) filter.addEventListener("change", applyFilters);
+category.addEventListener("change", () => {
+  if (category.value === "community") renderCommunityPlatformOptions();
+  applyFilters();
+});
+communityRegion.addEventListener("change", () => {
+  renderCommunityPlatformOptions();
+  applyFilters();
+});
+for (const filter of [...paperFilters, communityPlatform]) filter.addEventListener("change", applyFilters);
 pagination.addEventListener("click", (event) => {
   if (event.defaultPrevented || event.button !== 0 ||
     event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
