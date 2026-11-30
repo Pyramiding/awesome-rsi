@@ -6,6 +6,7 @@
 - [网页版](https://pyramiding.github.io/awesome-rsi/#library)每页展示 12 条。页码可与关键词和筛选条件一起分享。
 - [网页版社区资料](https://pyramiding.github.io/awesome-rsi/?category=community#library)新增地区和平台筛选，可与关键词及分页一起使用。
 - 社区卡片标明内容类型，可在地区、平台和关键词筛选中叠加实测、教程、源码导读、团队复盘或讨论。
+- 社区资料可按最近一个月、三个月或半年筛选，并按发布时间从最新或最早浏览。筛选、排序和页码可一并分享。
 
 ## 2026-11-30 · 网页视觉更新
 

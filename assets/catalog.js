@@ -80,9 +80,12 @@ const paperFilters = [paperTopic, conference, conferenceYear, conferenceTrack];
 const communityRegion = document.querySelector("#community-region");
 const communityPlatform = document.querySelector("#community-platform");
 const communityType = document.querySelector("#community-type");
+const communityPeriod = document.querySelector("#community-period");
+const communitySort = document.querySelector("#community-sort");
+const communityFilters = [communityRegion, communityPlatform, communityType, communityPeriod, communitySort];
 const filterGroups = [
   { category: "research", fieldset: document.querySelector("#paper-filters"), inputs: paperFilters },
-  { category: "community", fieldset: document.querySelector("#community-filters"), inputs: [communityRegion, communityPlatform, communityType] },
+  { category: "community", fieldset: document.querySelector("#community-filters"), inputs: communityFilters },
 ];
 const facetInputs = filterGroups.flatMap(({ inputs }) => inputs);
 const results = document.querySelector("#results");
@@ -99,6 +102,7 @@ const empty = document.querySelector("#empty");
 const loadError = document.querySelector("#load-error");
 const retry = document.querySelector("#retry");
 let prepared = [];
+let catalogTimezone;
 let inputTimer;
 let motionEnabled = true;
 
@@ -292,6 +296,24 @@ function renderCommunityPlatformOptions(selected = communityPlatform.value) {
   communityPlatform.value = available.has(selected) ? selected : "";
 }
 
+function publicationDateRange(months, timeZone) {
+  const now = Date.now();
+  if (globalThis.Temporal) {
+    const end = Temporal.Instant.fromEpochMilliseconds(now).toZonedDateTimeISO(timeZone).toPlainDate();
+    const start = end.subtract({ months }, { overflow: "constrain" });
+    return { start: start.toString(), end: end.toString() };
+  }
+
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone, year: "numeric", month: "2-digit", day: "2-digit",
+  }).formatToParts(now);
+  const { year, month, day } = Object.fromEntries(parts.map(({ type, value }) => [type, value]));
+  // Day zero is the last day of the preceding month. Use UTC for calendar arithmetic.
+  const start = new Date(Date.UTC(Number(year), Number(month) - months, 0));
+  start.setUTCDate(Math.min(Number(day), start.getUTCDate()));
+  return { start: start.toISOString().slice(0, 10), end: year + "-" + month + "-" + day };
+}
+
 function catalogUrl(term, selection) {
   const url = new URL(location.href);
   const params = { q: term, category: selection === "all" ? "" : selection };
@@ -374,6 +396,8 @@ function render({ requestedPage = 1, historyAction } = {}) {
   const region = communityRegion.value;
   const platform = communityPlatform.value;
   const type = communityType.value;
+  const months = Number.parseInt(communityPeriod.value, 10);
+  const dateRange = months ? publicationDateRange(months, catalogTimezone) : null;
   const words = normalize(term).split(" ").filter(Boolean);
   const matches = prepared.filter(({ entry, searchText }) =>
     (selection === "all" || entry.category === selection) &&
@@ -384,9 +408,12 @@ function render({ requestedPage = 1, historyAction } = {}) {
     (!region || entry.community?.region === region) &&
     (!platform || entry.community?.platform === platform) &&
     (!type || entry.community?.type === type) &&
+    (!dateRange || (entry.date >= dateRange.start && entry.date <= dateRange.end)) &&
     words.every((word) => searchText.includes(word))
   );
-  if (words.length) {
+  if (communitySort.value === "oldest") {
+    matches.sort((a, b) => a.entry.date.localeCompare(b.entry.date));
+  } else if (selection !== "community" && words.length) {
     const titleMatches = (item) => words.every((word) => item.title.includes(word));
     matches.sort((a, b) => Number(titleMatches(b)) - Number(titleMatches(a)));
   }
@@ -415,7 +442,8 @@ function restoreFilters() {
   query.value = params.get("q") ?? "";
   const selection = params.get("category");
   category.value = Object.hasOwn(categories, selection) ? selection : "all";
-  for (const filter of [...paperFilters, communityRegion, communityType]) {
+  for (const filter of facetInputs) {
+    if (filter === communityPlatform) continue;
     filter.value = params.get(filter.name) ?? "";
     if (filter.selectedIndex === -1) filter.value = "";
   }
@@ -442,6 +470,7 @@ async function loadCatalog(restoreFocus = false) {
     const response = await fetch(new URL("../resources.json", import.meta.url), { cache: "no-cache" });
     if (!response.ok) throw new Error("Catalog request failed: " + response.status);
     const catalog = await response.json();
+    catalogTimezone = catalog.timezone ?? "Asia/Shanghai";
     prepared = catalog.resources.map(prepare).sort((a, b) => b.entry.date.localeCompare(a.entry.date));
     document.querySelector("#total-resources").textContent = prepared.length;
     document.querySelector("#total-code").textContent = prepared.filter(({ entry }) => entry.github).length;
@@ -497,7 +526,9 @@ communityRegion.addEventListener("change", () => {
   renderCommunityPlatformOptions();
   applyFilters();
 });
-for (const filter of [...paperFilters, communityPlatform, communityType]) filter.addEventListener("change", applyFilters);
+for (const filter of facetInputs) {
+  if (filter !== communityRegion) filter.addEventListener("change", applyFilters);
+}
 pagination.addEventListener("click", (event) => {
   if (event.defaultPrevented || event.button !== 0 ||
     event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;

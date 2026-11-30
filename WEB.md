@@ -10,6 +10,8 @@
 
 选择「社区资料」后，可组合地区、平台、内容类型与关键词。选择地区时，平台选项随之调整。链接用 `region`、`platform` 和 `type` 保存筛选条件。 [查看国内 CSDN 教程](https://pyramiding.github.io/awesome-rsi/?category=community&region=domestic&platform=csdn&type=tutorial#library)
 
+社区发布时间以站点时区（Asia/Shanghai）的当天为基准，向前计算 1、3 或 6 个日历月。遇到较短的月份取月末，起止日期都计入。筛选后按发布日期排序，再分页。链接用 `period`（`1m`、`3m`、`6m`）保存相对范围，用 `sort=oldest` 保存从最早开始的排序。 [最近三个月，按最早排序](https://pyramiding.github.io/awesome-rsi/?category=community&period=3m&sort=oldest#library)
+
 - `index.html` 提供封面、推荐阅读、分类筛选和资料详情模板。
 - `assets/catalog.js` 读取索引并生成推荐条目，处理搜索、筛选、分页、资料详情和首屏动效开关。
 - `assets/styles.css` 提供深色版式、响应式取景、键盘焦点和首屏背景动画。

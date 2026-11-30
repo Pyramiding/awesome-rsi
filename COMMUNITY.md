@@ -6,6 +6,8 @@
 
 按内容类型浏览 [实测](https://pyramiding.github.io/awesome-rsi/?category=community&type=experiment#library) · [教程](https://pyramiding.github.io/awesome-rsi/?category=community&type=tutorial#library) · [源码导读](https://pyramiding.github.io/awesome-rsi/?category=community&type=source-guide#library) · [团队复盘](https://pyramiding.github.io/awesome-rsi/?category=community&type=retrospective#library) · [讨论](https://pyramiding.github.io/awesome-rsi/?category=community&type=discussion#library)
 
+按发布时间浏览 [最近一个月](https://pyramiding.github.io/awesome-rsi/?category=community&period=1m#library) · [最近三个月](https://pyramiding.github.io/awesome-rsi/?category=community&period=3m#library) · [最近半年](https://pyramiding.github.io/awesome-rsi/?category=community&period=6m#library) · [从最早发布看起](https://pyramiding.github.io/awesome-rsi/?category=community&sort=oldest#library)
+
 部分知乎文章会限制自动化访问，本索引从可见的知乎原文索引核对标题、署名、日期和内容。社区体验与案例的结果按文中环境理解。
 
 ## 中文社区

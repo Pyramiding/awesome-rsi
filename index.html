@@ -8,8 +8,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <link rel="canonical" href="https://pyramiding.github.io/awesome-rsi/">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="./assets/styles.css?v=14">
-  <script type="module" src="./assets/catalog.js?v=11"></script>
+  <link rel="stylesheet" href="./assets/styles.css?v=15">
+  <script type="module" src="./assets/catalog.js?v=12"></script>
   <title>Awesome RSI · 递归式自我改进资料库</title>
 </head>
 <body>
@@ -116,6 +116,22 @@
                 <div>
                   <label for="community-type">内容类型</label>
                   <select id="community-type" name="type"></select>
+                </div>
+                <div>
+                  <label for="community-period">发布时间</label>
+                  <select id="community-period" name="period">
+                    <option value="">全部时间</option>
+                    <option value="1m">最近一个月</option>
+                    <option value="3m">最近三个月</option>
+                    <option value="6m">最近半年</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="community-sort">排序</label>
+                  <select id="community-sort" name="sort">
+                    <option value="">最新</option>
+                    <option value="oldest">最早</option>
+                  </select>
                 </div>
               </div>
             </fieldset>
