@@ -20,7 +20,7 @@
 - `assets/cover-night.webp` 与 `assets/cover-night-small.webp` 是同一封面图的两种尺寸。
 - `.nojekyll` 让 GitHub Pages 直接发布静态内容。
 
-首页展示三条推荐阅读。资料索引以卡片呈现分类、日期、摘要和来源，可按关键词和分类浏览。点击标题可打开原生阅读窗口，查看阅读重点、证据边界和原始链接。
+首页概览提供全部资料、论文、评测和社区的数量与入口。推荐阅读以 AutoResearch 为主卡，配三条补充阅读。资料索引在宽屏显示分类侧栏，在窄屏使用分类下拉框。卡片呈现分类、日期、摘要和来源。点击标题可打开原生阅读窗口，查看阅读重点、证据边界和原始链接。
 
 `resources.json` 的 `related_topics` 使用现有资料 ID 维护专题及证据说明。同专题成员的详情会链接到其他成员的原文。 [打开 AutoResearch 项目卡片](https://pyramiding.github.io/awesome-rsi/?category=engineering&q=karpathy%2Fautoresearch#library)
 
@@ -32,6 +32,14 @@
 Wide cinematic website masthead for a research index about recursive self-improvement. Photorealistic product photograph of a sculptural open torus formed from three nested loops of brushed titanium and smoked glass, thin icy-cyan fiber-optic rails and a few pale mint point lights tracing each loop, subtle perspective depth, fine machined detail. Deep midnight navy-black laboratory-studio background (#080F1A), restrained glows, quiet precision, refined editorial research aesthetic. Place the whole main sculpture in the right half, centered around 69% across and 49% down, with generous headroom and footroom for a wide crop. Left 44% stays nearly black, quiet unobstructed negative space where live site typography will sit. Slightly lighter blue-black floor reflection, tiny sparse circuit-like dust only near the object. Wide landscape 16:9. No text, letters, numbers, logos, interface elements, or watermark.
 ```
 
+## 推荐阅读配图
+
+AutoResearch 主卡的配图由内置 ImageGen 生成，导出为 `assets/feature-autoresearch.webp`。
+
+```text
+Wide cinematic editorial photograph for an AutoResearch project card. Macro view of a single precision dark-silicon compute module on a slate laboratory bench, repeating fine copper traces and a few carefully routed fiber-optic threads, subtle amber reflections between brushed titanium fins, black graphite shadows and restrained honey-orange points of light. Clean realistic materials, product photography, strong dimensionality and an understated scientific aesthetic. Place the module center-right and keep the left side subdued for cropping. Wide 16:10 landscape, dark navy-black borders that blend into a deep graphite web card. No text, logos, numbers, UI graphics or watermark.
+```
+
 从仓库根目录校验并预览：
 
 ```sh
@@ -39,6 +47,6 @@ python3 scripts/check_catalog.py
 python3 -m http.server 4173 --bind 127.0.0.1
 ```
 
-打开 [本地预览](http://127.0.0.1:4173/)。检查桌面与手机的封面取景、动效开关、系统减弱动态效果、组合筛选和资料详情。
+打开 [本地预览](http://127.0.0.1:4173/)。检查桌面与手机的封面取景、分类入口、主卡配图、动效开关、组合筛选和资料详情。
 
 GitHub Pages 的发布来源为 **Deploy from a branch → main → /(root)**。推送 `main` 后由 GitHub 发布。

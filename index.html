@@ -8,8 +8,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <link rel="canonical" href="https://pyramiding.github.io/awesome-rsi/">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="./assets/styles.css?v=16">
-  <script type="module" src="./assets/catalog.js?v=13"></script>
+  <link rel="stylesheet" href="./assets/styles.css?v=17">
+  <script type="module" src="./assets/catalog.js?v=14"></script>
   <title>Awesome RSI · 递归式自我改进资料库</title>
 </head>
 <body>
@@ -50,13 +50,31 @@
     </section>
 
     <div class="shell">
-      <dl id="snapshot" class="snapshot" hidden>
-        <div><dt>收录资料</dt><dd id="total-resources"></dd></div>
-        <div><dt>代码入口</dt><dd id="total-code"></dd></div>
-        <div><dt>核对截至</dt><dd><time id="as-of"></time></dd></div>
-      </dl>
+      <section id="snapshot" class="snapshot" aria-labelledby="snapshot-title" hidden>
+        <header class="snapshot-head">
+          <h2 id="snapshot-title">目录概览</h2>
+          <p class="snapshot-notes"><span><strong id="total-code"></strong> 个公开代码入口</span><span>核对截至 <time id="as-of"></time></span></p>
+        </header>
+        <div class="snapshot-grid">
+          <a class="snapshot-link" href="./#library">
+            <span class="snapshot-label">全部资料</span><strong id="total-resources"></strong><span class="snapshot-arrow" aria-hidden="true">↘</span>
+          </a>
+          <a class="snapshot-link" data-scope="research" href="./?category=research#library">
+            <span class="snapshot-label">研究论文</span><strong id="total-papers"></strong><span class="snapshot-arrow" aria-hidden="true">↘</span>
+          </a>
+          <a class="snapshot-link" data-scope="evaluation" href="./?category=evaluation#library">
+            <span class="snapshot-label">评测与环境</span><strong id="total-evaluations"></strong><span class="snapshot-arrow" aria-hidden="true">↘</span>
+          </a>
+          <a class="snapshot-link" data-scope="community" href="./?category=community#library">
+            <span class="snapshot-label">社区资料</span><strong id="total-community"></strong><span class="snapshot-arrow" aria-hidden="true">↘</span>
+          </a>
+        </div>
+      </section>
       <section id="recommended" class="recommended" aria-labelledby="recommended-title" hidden>
-        <h2 id="recommended-title">推荐阅读</h2>
+        <header class="recommended-head">
+          <h2 id="recommended-title">推荐阅读</h2>
+          <a href="./#library">查看全部资料 <span aria-hidden="true">↘</span></a>
+        </header>
         <ul id="picks" class="pick-list" role="list"></ul>
       </section>
     </div>
@@ -66,97 +84,105 @@
         <div class="section-head">
           <h2 id="library" tabindex="-1">资料索引</h2>
         </div>
-        <search>
-          <form id="filters" class="filters" aria-labelledby="library" action="./#library" method="get" hidden>
-            <div class="query-field">
-              <label for="query">关键词</label>
-              <input id="query" name="q" type="search" placeholder="例如 GEPA、问数、迁移" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">
-            </div>
-            <div class="category-field">
-              <label for="category">分类</label>
-              <select id="category" name="category"></select>
-            </div>
-            <button class="reset" type="reset">清除筛选</button>
-            <details id="advanced-filters" class="advanced-filters" open hidden>
-              <summary id="filter-summary">筛选选项 <span id="filter-summary-count" hidden></span></summary>
-              <fieldset id="paper-filters" class="facet-filters" hidden disabled>
-                <legend>论文筛选</legend>
-                <div class="facet-fields paper-filter-fields">
-                  <div class="paper-filter-field">
-                    <label for="paper-topic">主题</label>
-                    <select id="paper-topic" name="topic"></select>
-                  </div>
-                  <div class="paper-filter-field">
-                    <label for="conference">会议</label>
-                    <select id="conference" name="conference"></select>
-                  </div>
-                  <div class="paper-filter-field">
-                    <label for="conference-year">会议年份</label>
-                    <select id="conference-year" name="year"></select>
-                  </div>
-                  <div class="paper-filter-field">
-                    <label for="conference-track">赛道</label>
-                    <select id="conference-track" name="track"></select>
-                  </div>
+        <div class="library-layout">
+          <nav id="category-navigation" class="category-navigation" aria-label="资料分类" hidden>
+            <p class="category-nav-title" aria-hidden="true">资料分类</p>
+            <ul id="category-links" class="category-links" role="list"></ul>
+          </nav>
+          <div class="library-main">
+            <search>
+              <form id="filters" class="filters" aria-labelledby="library" action="./#library" method="get" hidden>
+                <div class="query-field">
+                  <label for="query">关键词</label>
+                  <input id="query" name="q" type="search" placeholder="例如 GEPA、问数、迁移" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">
                 </div>
-              </fieldset>
-              <fieldset id="community-filters" class="facet-filters" hidden disabled>
-                <legend>社区筛选</legend>
-                <div class="facet-fields community-filter-fields">
-                  <div>
-                    <label for="community-region">地区</label>
-                    <select id="community-region" name="region">
-                      <option value="">全部地区</option>
-                      <option value="domestic">国内</option>
-                      <option value="overseas">海外</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label for="community-platform">平台</label>
-                    <select id="community-platform" name="platform"></select>
-                  </div>
-                  <div>
-                    <label for="community-type">内容类型</label>
-                    <select id="community-type" name="type"></select>
-                  </div>
-                  <div>
-                    <label for="community-period">发布时间</label>
-                    <select id="community-period" name="period">
-                      <option value="">全部时间</option>
-                      <option value="1m">最近一个月</option>
-                      <option value="3m">最近三个月</option>
-                      <option value="6m">最近半年</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label for="community-sort">排序</label>
-                    <select id="community-sort" name="sort">
-                      <option value="">最新</option>
-                      <option value="oldest">最早</option>
-                    </select>
-                  </div>
+                <div class="category-field">
+                  <label for="category">分类</label>
+                  <select id="category" name="category"></select>
                 </div>
-              </fieldset>
-            </details>
-          </form>
-        </search>
+                <button class="reset" type="reset">清除筛选</button>
+                <details id="advanced-filters" class="advanced-filters" open hidden>
+                  <summary id="filter-summary">筛选选项 <span id="filter-summary-count" hidden></span></summary>
+                  <fieldset id="paper-filters" class="facet-filters" hidden disabled>
+                    <legend>论文筛选</legend>
+                    <div class="facet-fields paper-filter-fields">
+                      <div class="paper-filter-field">
+                        <label for="paper-topic">主题</label>
+                        <select id="paper-topic" name="topic"></select>
+                      </div>
+                      <div class="paper-filter-field">
+                        <label for="conference">会议</label>
+                        <select id="conference" name="conference"></select>
+                      </div>
+                      <div class="paper-filter-field">
+                        <label for="conference-year">会议年份</label>
+                        <select id="conference-year" name="year"></select>
+                      </div>
+                      <div class="paper-filter-field">
+                        <label for="conference-track">赛道</label>
+                        <select id="conference-track" name="track"></select>
+                      </div>
+                    </div>
+                  </fieldset>
+                  <fieldset id="community-filters" class="facet-filters" hidden disabled>
+                    <legend>社区筛选</legend>
+                    <div class="facet-fields community-filter-fields">
+                      <div>
+                        <label for="community-region">地区</label>
+                        <select id="community-region" name="region">
+                          <option value="">全部地区</option>
+                          <option value="domestic">国内</option>
+                          <option value="overseas">海外</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label for="community-platform">平台</label>
+                        <select id="community-platform" name="platform"></select>
+                      </div>
+                      <div>
+                        <label for="community-type">内容类型</label>
+                        <select id="community-type" name="type"></select>
+                      </div>
+                      <div>
+                        <label for="community-period">发布时间</label>
+                        <select id="community-period" name="period">
+                          <option value="">全部时间</option>
+                          <option value="1m">最近一个月</option>
+                          <option value="3m">最近三个月</option>
+                          <option value="6m">最近半年</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label for="community-sort">排序</label>
+                        <select id="community-sort" name="sort">
+                          <option value="">最新</option>
+                          <option value="oldest">最早</option>
+                        </select>
+                      </div>
+                    </div>
+                  </fieldset>
+                </details>
+              </form>
+            </search>
 
-        <p id="loading" class="result-status" hidden>正在载入资料…</p>
-        <p id="result-status" class="result-status" role="status"></p>
-        <ul id="active-filters" class="active-filters" aria-label="已选筛选条件" role="list" hidden></ul>
-        <div id="empty" class="empty" hidden>
-          <p>试试调整关键词或筛选条件。</p>
-          <ul id="filter-suggestions" class="filter-suggestions" aria-label="可移除的筛选条件" role="list" hidden></ul>
+            <p id="loading" class="result-status" hidden>正在载入资料…</p>
+            <p id="result-status" class="result-status" role="status"></p>
+            <ul id="active-filters" class="active-filters" aria-label="已选筛选条件" role="list" hidden></ul>
+            <div id="empty" class="empty" hidden>
+              <p>试试调整关键词或筛选条件。</p>
+              <ul id="filter-suggestions" class="filter-suggestions" aria-label="可移除的筛选条件" role="list" hidden></ul>
+            </div>
+            <div id="load-error" class="empty" hidden>
+              <button id="retry" class="reset" type="button">重新加载</button>
+              <a href="https://github.com/Pyramiding/awesome-rsi#readme">查看 GitHub 清单 <span aria-hidden="true">↗</span></a>
+            </div>
+            <noscript><p class="empty">可在 <a href="https://github.com/Pyramiding/awesome-rsi#readme">GitHub 清单</a> 浏览全部资料。</p></noscript>
+            <ul id="results" class="catalog-list" role="list"></ul>
+            <nav id="pagination" class="pagination" aria-label="资料分页" hidden>
+              <ul id="page-links" class="page-links" role="list"></ul>
+            </nav>
+          </div>
         </div>
-        <div id="load-error" class="empty" hidden>
-          <button id="retry" class="reset" type="button">重新加载</button>
-          <a href="https://github.com/Pyramiding/awesome-rsi#readme">查看 GitHub 清单 <span aria-hidden="true">↗</span></a>
-        </div>
-        <noscript><p class="empty">可在 <a href="https://github.com/Pyramiding/awesome-rsi#readme">GitHub 清单</a> 浏览全部资料。</p></noscript>
-        <ul id="results" class="catalog-list" role="list"></ul>
-        <nav id="pagination" class="pagination" aria-label="资料分页" hidden>
-          <ul id="page-links" class="page-links" role="list"></ul>
-        </nav>
       </div>
     </section>
   </main>
@@ -176,6 +202,22 @@
     </div>
     <div id="reader-body"></div>
   </dialog>
+
+  <template id="feature-template">
+    <li class="pick pick-featured card-stack">
+      <article class="reading-card pick-face">
+        <div class="feature-media">
+          <img src="./assets/feature-autoresearch.webp" width="1200" height="750" alt="" loading="lazy" decoding="async">
+        </div>
+        <header>
+          <p class="pick-category"></p>
+          <h3><button class="pick-button" type="button" aria-haspopup="dialog" aria-controls="reader-dialog"><span></span><span class="pick-arrow" aria-hidden="true">↗</span></button></h3>
+        </header>
+        <p class="pick-summary"></p>
+        <p class="feature-meta"><span class="feature-source"></span><span class="feature-related-count" hidden></span></p>
+      </article>
+    </li>
+  </template>
 
   <template id="pick-template">
     <li class="pick card-stack">

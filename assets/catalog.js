@@ -62,6 +62,7 @@ const sourceLabels = {
   companion: "配套材料",
 };
 const recommendations = [
+  { id: "autoresearch", title: "Karpathy AutoResearch", featured: true },
   { id: "rrsi", title: "Google RRSI" },
   { id: "recurscibench", title: "RecurSciBench" },
   { id: "agent-lightning", title: "Agent Lightning" },
@@ -74,6 +75,8 @@ const form = document.querySelector("#filters");
 const libraryHeading = document.querySelector("#library");
 const query = document.querySelector("#query");
 const category = document.querySelector("#category");
+const categoryNavigation = document.querySelector("#category-navigation");
+const categoryLinks = document.querySelector("#category-links");
 const paperTopic = document.querySelector("#paper-topic");
 const conference = document.querySelector("#conference");
 const conferenceYear = document.querySelector("#conference-year");
@@ -101,6 +104,7 @@ const pagination = document.querySelector("#pagination");
 const pageLinks = document.querySelector("#page-links");
 const rowTemplate = document.querySelector("#result-template");
 const pickTemplate = document.querySelector("#pick-template");
+const featureTemplate = document.querySelector("#feature-template");
 const detailTemplate = document.querySelector("#detail-template");
 const readerDialog = document.querySelector("#reader-dialog");
 const readerBody = document.querySelector("#reader-body");
@@ -225,10 +229,22 @@ function renderPicks() {
   for (const pick of recommendations) {
     const entry = entriesById.get(pick.id);
     if (!entry) continue;
-    const node = pickTemplate.content.firstElementChild.cloneNode(true);
+    const template = pick.featured ? featureTemplate : pickTemplate;
+    const node = template.content.firstElementChild.cloneNode(true);
     node.dataset.category = entry.category;
     node.querySelector(".pick-category").textContent = entryCategoryLabel(entry);
-    node.querySelector(".pick-summary").textContent = entry.what_changes;
+    node.querySelector(".pick-summary").textContent = pick.featured ? entry.summary : entry.what_changes;
+    if (pick.featured) {
+      node.querySelector(".feature-source").textContent = entry.github
+        ? "GitHub · " + entry.github.full_name
+        : entry.publisher ?? "";
+      const relatedCount = node.querySelector(".feature-related-count");
+      const topic = relatedTopics.find(item => item.entries.some(member => member.id === entry.id));
+      if (topic?.entries.length > 1) {
+        relatedCount.textContent = topic.entries.length - 1 + " 条关联资料";
+        relatedCount.hidden = false;
+      }
+    }
     configureReaderButton(node.querySelector(".pick-button"), entry, pick.title);
     nodes.push(node);
   }
@@ -260,6 +276,47 @@ function renderCategories() {
     new Option(label + "（" + (counts.get(key) ?? 0) + "）", key)
   );
   category.replaceChildren(...options);
+
+  const groups = [
+    ["all"],
+    ["research", "evaluation"],
+    ["implementation", "engineering", "agent-rsi", "model-harness"],
+    ["community", "sharing", "technical-guide"],
+  ];
+  const starts = new Set(groups.slice(1).map(group => group[0]));
+  const orderedCategories = new Set([...groups.flat(), ...Object.keys(categories)]);
+  const links = [...orderedCategories].map(key => {
+    const item = document.createElement("li");
+    item.classList.toggle("category-group-start", starts.has(key));
+    const link = document.createElement("a");
+    link.className = "category-link";
+    link.dataset.category = key;
+    const label = document.createElement("span");
+    label.textContent = categories[key];
+    const count = document.createElement("span");
+    count.className = "category-count";
+    count.textContent = counts.get(key) ?? 0;
+    link.append(label, " ", count);
+    item.append(link);
+    return item;
+  });
+  categoryLinks.replaceChildren(...links);
+  categoryNavigation.hidden = false;
+  return counts;
+}
+
+function updateCategoryNavigation(term, selection) {
+  for (const link of categoryLinks.querySelectorAll("a")) {
+    const target = link.dataset.category;
+    const url = urlForPage(catalogUrl(term, target), 1);
+    for (const group of filterGroups) {
+      if (group.category === target) continue;
+      for (const filter of group.inputs) url.searchParams.delete(filter.name);
+    }
+    link.href = url.href;
+    if (target === selection) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  }
 }
 
 function renderPaperFilterOptions() {
@@ -511,6 +568,7 @@ function render({ requestedPage = 1, historyAction } = {}) {
   status.textContent = scope + "找到 " + matches.length + " 条资料" + progress;
   renderActiveFilters(conditions);
   renderFilterSuggestions(conditions, matches.length > 0);
+  updateCategoryNavigation(term, selection);
 
   const baseUrl = catalogUrl(term, selection);
   renderPagination(baseUrl, page, totalPages);
@@ -560,13 +618,16 @@ async function loadCatalog(restoreFocus = false) {
     entriesById = new Map(catalog.resources.map(entry => [entry.id, entry]));
     relatedTopics = catalog.related_topics ?? [];
     prepared = catalog.resources.map(prepare).sort((a, b) => b.entry.date.localeCompare(a.entry.date));
-    document.querySelector("#total-resources").textContent = prepared.length;
     document.querySelector("#total-code").textContent = prepared.filter(({ entry }) => entry.github).length;
     const date = document.querySelector("#as-of");
     date.dateTime = catalog.as_of;
     date.textContent = catalog.as_of;
     renderPicks();
-    renderCategories();
+    const counts = renderCategories();
+    document.querySelector("#total-resources").textContent = counts.get("all");
+    document.querySelector("#total-papers").textContent = counts.get("research") ?? 0;
+    document.querySelector("#total-evaluations").textContent = counts.get("evaluation") ?? 0;
+    document.querySelector("#total-community").textContent = counts.get("community") ?? 0;
     renderPaperFilterOptions();
     communityType.replaceChildren(
       new Option("全部类型", ""),
@@ -583,6 +644,7 @@ async function loadCatalog(restoreFocus = false) {
   } catch (error) {
     console.error(error);
     form.hidden = true;
+    categoryNavigation.hidden = true;
     results.replaceChildren();
     activeFilters.hidden = true;
     pagination.hidden = true;
@@ -613,6 +675,19 @@ query.addEventListener("compositionend", queueFilters);
 category.addEventListener("change", () => {
   if (category.value === "community") renderCommunityPlatformOptions();
   applyFilters();
+});
+categoryNavigation.addEventListener("click", (event) => {
+  if (event.defaultPrevented || event.button !== 0 ||
+    event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  const link = event.target.closest("a[data-category]");
+  if (!link) return;
+  event.preventDefault();
+  category.value = link.dataset.category;
+  if (category.value === "community") renderCommunityPlatformOptions();
+  clearTimeout(inputTimer);
+  render({ historyAction: "push" });
+  link.focus({ preventScroll: true });
+  libraryHeading.scrollIntoView();
 });
 communityRegion.addEventListener("change", () => {
   renderCommunityPlatformOptions();
