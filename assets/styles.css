@@ -505,7 +505,24 @@ button { cursor: pointer; }
 }
 .library { padding-block: clamp(1.65rem, 3.3vw, 2.9rem) 3rem; min-block-size: 25rem; }
 .library-main { min-inline-size: 0; }
-.section-head { margin-block-end: 1.05rem; }
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .35rem 1rem;
+  margin-block-end: 1.05rem;
+}
+.section-shortcuts { display: flex; flex-wrap: wrap; gap: .2rem 1rem; }
+.section-shortcuts a {
+  display: inline-flex;
+  align-items: center;
+  gap: .32rem;
+  min-block-size: 2.75rem;
+  color: var(--accent);
+  font-size: .85rem;
+}
+.section-shortcuts a:hover { text-decoration: underline; text-underline-offset: .2em; }
 #library { inline-size: fit-content; scroll-margin-block-start: .85rem; }
 
 .category-navigation {

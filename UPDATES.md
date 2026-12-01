@@ -1,5 +1,10 @@
 # 更新记录
 
+## 2026-12-01 · RSI 评测专题
+
+- 收录 SEAGym 和 Singularity-Bench，与已收录的 PostTrainBench、Flex-RSI 整合为 [网页版 RSI 评测专题](https://pyramiding.github.io/awesome-rsi/?q=RSI%20%E8%AF%84%E6%B5%8B%E4%B8%93%E9%A2%98#library)。全站共 **124 条资料**。
+- 四项详情均链接到原始论文和 [评测对照表](PROJECT_GUIDE.md#四个-rsi-评测对照)。
+
 ## 2026-12-01 · 2026 RSI 精选论文
 
 - 补录 @omarsar0 年度推荐中的 10 篇论文和 1 篇综述。论文分类增至 **64 篇**，全站共 **122 条资料**。[论文索引](PAPERS.md#2026-rsi-精选) · [网页版筛选](https://pyramiding.github.io/awesome-rsi/?category=research&q=2026%20RSI%20%E7%B2%BE%E9%80%89#library)

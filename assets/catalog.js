@@ -58,6 +58,7 @@ const sourceLabels = {
   project: "项目页",
   docs: "使用文档",
   example: "示例",
+  comparison: "评测对照表",
   recording: "实录",
   transcript: "逐字稿",
   companion: "配套材料",

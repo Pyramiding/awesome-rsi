@@ -6,7 +6,7 @@
 
 A source-checked guide to recursive self-improvement, automated research, and agent evaluation. Chinese notes with original-language sources.
 
-**122 条资料** · **19 个公开代码入口** · 核对截至 **2026-12-01（Asia/Shanghai）**
+**124 条资料** · **19 个公开代码入口** · 核对截至 **2026-12-01（Asia/Shanghai）**
 
 | 你的目标 | 从这里开始 |
 | --- | --- |
@@ -89,10 +89,14 @@ A source-checked guide to recursive self-improvement, automated research, and ag
 
 ## 评测与环境
 
+[网页版 RSI 评测专题](https://pyramiding.github.io/awesome-rsi/?q=RSI%20%E8%AF%84%E6%B5%8B%E4%B8%93%E9%A2%98#library) · [四个评测对照](PROJECT_GUIDE.md#四个-rsi-评测对照)
+
 | 项目 | 测什么 | 复核入口 |
 | --- | --- | --- |
 | RecurSciBench | 科研经验能否迁移到独立任务，覆盖同类、跨类、跨领域与单题退化。 | [论文与评测协议](https://arxiv.org/abs/2611.32508) |
 | Flex-RSI | 固定预算下改进任务解和 Agent harness 的能力，覆盖视觉、推理和机器人等任务。 | [项目页](https://flex-rsi.github.io/) · [公开源码](https://github.com/flex-rsi/rsi-bench) |
+| SEAGym | 分开测运行框架更新后的近域迁移、跨域迁移、旧题遗忘和运行成本。 | [论文](https://arxiv.org/abs/2606.17546) · [官方仓库](https://github.com/antropy-research/SEAGym) |
+| Singularity-Bench | 六个端到端系统任务分别对照同硬件人类基线。 | [论文](https://arxiv.org/abs/2611.16591) · [项目页](https://infini-ai-lab.github.io/singularity-bench/) |
 | SelfImprove-Bench | 从同场景到更陌生任务的迁移，主要考察探索、规划和推理。 | [代码](https://github.com/theseus-labs-rsi/SelfImprove-Bench) · [论文](https://arxiv.org/abs/2611.02797) |
 | RSI-Env | 由独立控制器管理实验和版本。Self 设置让被接受的模型与 harness 接手下一轮。 | [论文与环境协议](https://arxiv.org/abs/2611.01736) |
 | RSI-Exam | 用可执行的长程机器学习研究任务比较基线、预算和 harness 演化方案。 | [代码](https://github.com/aiming-lab/RSI-Exam) · [评测说明](https://rsi-exam.ai/blog.html) |

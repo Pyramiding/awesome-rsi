@@ -28,6 +28,32 @@
           "evidence": "附开源代码，说明如何共享候选、基线和实验记录。证据范围是作者公布的协作设计和实现。"
         }
       ]
+    },
+    {
+      "id": "rsi-benchmarks",
+      "title": "RSI 评测专题",
+      "entries": [
+        {
+          "id": "seagym",
+          "label": "迁移与遗忘",
+          "evidence": "在分批更新的基础上，分别测同分布迁移、分布外迁移，以及旧任务重放时的遗忘。"
+        },
+        {
+          "id": "singularity-bench",
+          "label": "端到端系统",
+          "evidence": "用同硬件下的人工基线衡量 Agent 实现训练、推理、运行框架和集群系统的能力。"
+        },
+        {
+          "id": "posttrainbench-paper",
+          "label": "模型后训练",
+          "evidence": "给定模型、目标评测与单卡预算，检查提交的后训练模型表现。v1.2 单列多种子评分。"
+        },
+        {
+          "id": "flex-rsi",
+          "label": "解法与改进器",
+          "evidence": "开发集供实验，独立验证集决定是否接纳候选，隐藏测试集测最终解法。"
+        }
+      ]
     }
   ],
   "scope": "递归式自我改进、自动实验、Agent 评测、落地项目、公开分享、技术方案和社区资料。中文注释，附原文与证据范围。",
@@ -339,12 +365,16 @@
       "date": "2026-11-06",
       "date_basis": "paper_v1",
       "date_evidence": "https://arxiv.org/abs/2611.08946",
+      "tags": [
+        "RSI 评测专题"
+      ],
       "what_changes": "固定预算下的解题产物、执行器和改进器",
       "summary": "执行器提交改动，改进器在任务反馈后迭代 harness。评测覆盖视觉、推理和机器人等任务，可对照改进器是否随轮次变化。",
       "evidence_scope": "论文、项目页与公开源码可读。截至核对日仓库 README 的许可证区标明待补充。",
       "sources": {
         "paper": "https://arxiv.org/abs/2611.08946",
-        "project": "https://flex-rsi.github.io/"
+        "project": "https://flex-rsi.github.io/",
+        "comparison": "https://github.com/Pyramiding/awesome-rsi/blob/main/PROJECT_GUIDE.md#四个-rsi-评测对照"
       },
       "github": {
         "full_name": "flex-rsi/rsi-bench",
@@ -357,6 +387,54 @@
           "url": "https://github.com/flex-rsi/rsi-bench/commit/ebff61558d15dfd0ad64f636ca8318aec0386adb",
           "committed_at": "2026-11-04T23:44:02Z"
         }
+      }
+    },
+    {
+      "id": "seagym",
+      "title": "SEAGym: An Evaluation Environment for Self-Evolving LLM Agents",
+      "category": "evaluation",
+      "url": "https://arxiv.org/abs/2606.17546",
+      "date": "2026-06-16",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2606.17546v1",
+      "publisher": "Congjie Zheng et al.",
+      "language": "en",
+      "tags": [
+        "RSI 评测专题",
+        "harness",
+        "迁移",
+        "遗忘"
+      ],
+      "what_changes": "按任务批次更新提示、上下文、记忆或其他 Agent 运行逻辑",
+      "summary": "把 Terminal-Bench 2.0 和 HLE 组织成训练批次、冻结验证、同分布与分布外测试及旧任务重放，追踪不同版本的表现和成本。",
+      "evidence_scope": "论文主实验对照 ACE、TF-GRPO 和 AHE。冻结验证用于衡量快照，更新策略由各方法决定。",
+      "sources": {
+        "project": "https://github.com/antropy-research/SEAGym",
+        "comparison": "https://github.com/Pyramiding/awesome-rsi/blob/main/PROJECT_GUIDE.md#四个-rsi-评测对照"
+      }
+    },
+    {
+      "id": "singularity-bench",
+      "title": "Singularity-Bench: Can Agents Build Agents?",
+      "category": "evaluation",
+      "url": "https://arxiv.org/abs/2611.16591",
+      "date": "2026-11-12",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2611.16591v1",
+      "publisher": "Yang Zhou et al.",
+      "language": "en",
+      "tags": [
+        "RSI 评测专题",
+        "预训练",
+        "集群调度",
+        "系统评测"
+      ],
+      "what_changes": "从最小起点实现训练、推理、Agent 运行框架及集群调度组件",
+      "summary": "六个端到端任务分别对照同硬件的人工实现。任务包括预训练、中训练、强化学习后训练、推理引擎、编码 Agent 与集群调度。",
+      "evidence_scope": "以论文 v2 的任务、预算和六项归一化评分为准。各任务使用自己的评测指标和提交约束。",
+      "sources": {
+        "project": "https://infini-ai-lab.github.io/singularity-bench/",
+        "comparison": "https://github.com/Pyramiding/awesome-rsi/blob/main/PROJECT_GUIDE.md#四个-rsi-评测对照"
       }
     },
     {
@@ -2705,6 +2783,7 @@
         "会议工作坊",
         "ICLR 2026 RSI",
         "PostTrainBench",
+        "RSI 评测专题",
         "后训练",
         "机器学习工程",
         "评测"
@@ -2713,7 +2792,9 @@
       "summary": "给 Agent 固定的后训练目标与算力预算，评价它生成和执行的后训练方案。",
       "evidence_scope": "ICLR 递归自我改进工作坊口头报告。可用于对照后训练实验结果与实际用量。",
       "sources": {
-        "companion": "https://recursive-workshop.github.io/papers"
+        "project": "https://posttrainbench.com/",
+        "companion": "https://recursive-workshop.github.io/papers",
+        "comparison": "https://github.com/Pyramiding/awesome-rsi/blob/main/PROJECT_GUIDE.md#四个-rsi-评测对照"
       }
     },
     {
@@ -3704,6 +3785,18 @@
         "trusting-trust-benchmark-contamination",
         "spotify-recommendation-self-improvement",
         "no-second-run-pretraining"
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "kind": "rsi-benchmark-topic",
+      "added": [
+        "seagym",
+        "singularity-bench"
+      ],
+      "updated": [
+        "flex-rsi",
+        "posttrainbench-paper"
       ]
     }
   ]
