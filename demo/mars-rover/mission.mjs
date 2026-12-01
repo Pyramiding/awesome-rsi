@@ -1,0 +1,227 @@
+import { budget, runExperiment } from "./experiment.mjs";
+
+const byId = id => document.getElementById(id);
+const controls = {
+  next: byId("next-round"),
+  end: byId("run-to-end"),
+  reset: byId("reset-experiment"),
+};
+const viewport = {
+  progress: byId("round-progress"),
+  budget: byId("budget-progress"),
+  fixedScore: byId("fixed-score"),
+  adaptiveScore: byId("adaptive-score"),
+  history: byId("step-history"),
+  title: byId("step-title"),
+  note: byId("step-note"),
+  status: byId("lab-status"),
+  arms: byId("arms"),
+  fixed: byId("fixed-arm"),
+  adaptive: byId("adaptive-arm"),
+  holdout: byId("heldout"),
+  scores: byId("holdout-scores"),
+  scenario: byId("scenario"),
+  energy: byId("scenario-energy"),
+  routes: byId("routes"),
+};
+const strategies = [
+  ["baseline", "初始基线"],
+  ["fixed", "固定搜索"],
+  ["adaptive", "自适应搜索"],
+];
+const numbers = new Intl.NumberFormat("zh-CN", { maximumFractionDigits: 1 });
+viewport.budget.max = budget;
+
+let iterator;
+let steps;
+let history;
+let rounds;
+let scenarioIndex;
+let finished;
+
+function element(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+
+function fraction(value, total) {
+  return numbers.format(value) + " / " + numbers.format(total);
+}
+
+function titleFor(step) {
+  if (step.kind === "round") return "第 " + step.round + " 轮";
+  return step.kind === "final" ? "最终验收" : "初始基线";
+}
+
+function verdict(arm) {
+  return arm.accepted ? "采纳" : "回退";
+}
+
+function recordNext() {
+  const next = iterator.next();
+  if (next.done) {
+    finished = true;
+    return;
+  }
+  const step = next.value;
+  const index = steps.length;
+  steps.push(step);
+  if (step.kind === "round") rounds += 1;
+  if (step.kind === "final") finished = true;
+
+  const item = element("li");
+  const button = element("button", titleFor(step));
+  button.type = "button";
+  button.addEventListener("click", () => render(index));
+  item.append(button);
+  viewport.history.append(item);
+  history.push(button);
+}
+
+function renderArm(panel, arm) {
+  const field = name => panel.querySelector('[data-arm-field="' + name + '"]');
+  field("verdict").textContent = verdict(arm);
+  panel.dataset.result = arm.accepted ? "accepted" : "rejected";
+  field("name").textContent = arm.name;
+  const showMetric = (name, stat) => {
+    const detail = element("span", fraction(stat.passed, stat.total) + " 个场景达标", "metric-detail");
+    field(name).replaceChildren(fraction(stat.score, stat.max), detail);
+  };
+  showMetric("candidate", arm.candidate);
+  showMetric("active", arm.active);
+  for (const name of ["search", "trigger", "reason", "safety"]) {
+    field(name).textContent = arm[name] ?? "";
+  }
+  field("safety-row").hidden = !arm.safety;
+}
+
+function renderCase(holdout) {
+  const scenario = holdout.cases[scenarioIndex];
+  const target = Number.isFinite(scenario.target) ? " · 取样目标 " + numbers.format(scenario.target) + " 分" : "";
+  viewport.energy.textContent = "电量上限 " + numbers.format(scenario.energy) + target;
+  viewport.routes.replaceChildren(...strategies.map(([key, name]) => {
+    const plan = scenario[key];
+    const card = element("article", undefined, "route");
+    card.dataset.passed = String(plan.passed);
+    const readings = element("dl");
+    for (const [label, value] of [
+      ["采样得分", numbers.format(plan.score)],
+      ["已用电量", fraction(plan.used, scenario.energy)],
+    ]) {
+      const pair = element("div");
+      pair.append(element("dt", label), element("dd", value));
+      readings.append(pair);
+    }
+    const meter = element("meter");
+    meter.max = scenario.energy;
+    meter.value = plan.used;
+    meter.setAttribute("aria-label", name + "的电量消耗");
+
+    const path = element("ol", undefined, "route-path");
+    path.setAttribute("aria-label", name + "的行驶路线");
+    plan.path.forEach((stop, index) => {
+      const point = element("li");
+      point.append(element("span", stop));
+      if (index < plan.path.length - 1) {
+        const arrow = element("span", "→");
+        arrow.setAttribute("aria-hidden", "true");
+        point.append(arrow);
+      }
+      path.append(point);
+    });
+    const result = element("p", plan.passed ? "场景达标" : "场景未达标", "route-verdict");
+    card.append(element("h5", name), readings, meter, path, result);
+    return card;
+  }));
+}
+
+function renderHoldout(holdout) {
+  viewport.scores.replaceChildren(...strategies.map(([key, name]) => {
+    const stat = holdout[key];
+    const row = element("tr");
+    const label = element("th", name);
+    label.scope = "row";
+    row.append(label, element("td", fraction(stat.score, stat.max)), element("td", fraction(stat.passed, stat.total)));
+    return row;
+  }));
+  viewport.scenario.replaceChildren(...holdout.cases.map((scenario, index) => {
+    const option = element("option", scenario.name);
+    option.value = String(index);
+    return option;
+  }));
+  viewport.scenario.selectedIndex = scenarioIndex;
+  renderCase(holdout);
+}
+
+function render(index) {
+  const step = steps[index];
+  history.forEach((button, position) => {
+    if (position === index) button.setAttribute("aria-current", "step");
+    else button.removeAttribute("aria-current");
+  });
+  viewport.title.textContent = titleFor(step);
+  viewport.progress.textContent = fraction(rounds, budget);
+  viewport.budget.value = rounds;
+  const fixed = step.kind === "round" ? step.fixed.active : step.train.fixed;
+  const adaptive = step.kind === "round" ? step.adaptive.active : step.train.adaptive;
+  viewport.fixedScore.textContent = fraction(fixed.score, fixed.max);
+  viewport.adaptiveScore.textContent = fraction(adaptive.score, adaptive.max);
+
+  if (step.kind !== "final") {
+    viewport.scores.replaceChildren();
+    viewport.scenario.replaceChildren();
+    viewport.routes.replaceChildren();
+    viewport.energy.textContent = "";
+  }
+  viewport.arms.hidden = step.kind !== "round";
+  viewport.holdout.hidden = step.kind !== "final";
+  let status = titleFor(step);
+  if (step.kind === "round") {
+    renderArm(viewport.fixed, step.fixed);
+    renderArm(viewport.adaptive, step.adaptive);
+    viewport.note.textContent = "每组评估一个候选。候选的训练表现和回归检查共同决定它能否成为下一轮的起点。";
+    status += " · 固定搜索" + verdict(step.fixed) + "，自适应搜索" + verdict(step.adaptive);
+  } else if (step.kind === "final") {
+    renderHoldout(step.holdout);
+    viewport.note.textContent = "两组已用完相同的候选预算。用独立场景对照起始方案与两组最终方案。";
+  } else {
+    viewport.note.textContent = "两组正在使用同一条初始策略。尝试运行第一轮，查看改动前后的训练分与回归结果。";
+  }
+  viewport.status.textContent = (index < steps.length - 1 ? "回看 · " : "") + status;
+
+  controls.next.disabled = finished;
+  controls.end.disabled = finished;
+  controls.reset.disabled = false;
+}
+
+function advance(toEnd) {
+  if (finished) return;
+  do {
+    recordNext();
+  } while (toEnd && !finished);
+  render(steps.length - 1);
+  if (finished) viewport.title.focus();
+}
+
+function reset() {
+  iterator = runExperiment();
+  steps = [];
+  history = [];
+  rounds = 0;
+  scenarioIndex = 0;
+  finished = false;
+  viewport.history.replaceChildren();
+  recordNext();
+  render(0);
+}
+
+controls.next.addEventListener("click", () => advance(false));
+controls.end.addEventListener("click", () => advance(true));
+controls.reset.addEventListener("click", reset);
+viewport.scenario.addEventListener("change", () => {
+  scenarioIndex = viewport.scenario.selectedIndex;
+  renderCase(steps.at(-1).holdout);
+});
+reset();

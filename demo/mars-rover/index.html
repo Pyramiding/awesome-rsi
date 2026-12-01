@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="在虚构火星采样任务中，用相同候选预算比较固定搜索和自适应搜索。">
+  <meta name="theme-color" content="#211b18">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>火星采样 · 自改进实验 | Awesome RSI</title>
+  <link rel="stylesheet" href="./mission.css">
+  <script type="module" src="./mission.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#experiment">跳到实验</a>
+  <header class="site-header">
+    <div class="shell header-bar">
+      <a class="site-name" href="../../">Awesome RSI</a>
+      <nav aria-label="资料导航">
+        <a href="../../?q=RSI%20%E8%AF%84%E6%B5%8B%E4%B8%93%E9%A2%98#library">RSI 评测专题 <span aria-hidden="true">↗</span></a>
+        <a href="../library-regression/">图书馆回归演示 <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="mission" aria-labelledby="mission-title">
+      <div class="intro">
+        <h1 id="mission-title">火星采样<span>自改进实验</span></h1>
+        <p class="lead">让采样车在有限电量内带回样本。两组从同一个基线出发，评估相同数量的候选，分别按固定顺序和试验反馈安排搜索。</p>
+        <p class="offline-note">虚构场景 · 在当前浏览器运行</p>
+      </div>
+      <div class="mission-summary">
+        <div class="mission-label">
+          <span>候选预算</span>
+          <strong id="round-progress">准备中</strong>
+        </div>
+        <progress id="budget-progress" value="0" max="1" aria-label="每组已评估候选数"></progress>
+        <p>预算按每组评估的候选数计算。独立留出场景在最后验收时评分。</p>
+        <dl class="live-summary">
+          <div><dt>固定搜索 · 当前训练分</dt><dd id="fixed-score">—</dd></div>
+          <div><dt>自适应搜索 · 当前训练分</dt><dd id="adaptive-score">—</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="experiment" aria-labelledby="experiment-title" tabindex="-1">
+      <div class="control-bar">
+        <h2 id="experiment-title">逐轮对照</h2>
+        <div class="controls">
+          <button id="next-round" class="primary" type="button" disabled>运行下一轮</button>
+          <button id="run-to-end" type="button" disabled>运行到验收</button>
+          <button id="reset-experiment" type="button" disabled>重新开始</button>
+        </div>
+      </div>
+      <p id="lab-status" class="run-status" role="status"></p>
+      <noscript><p>启用 JavaScript 后可在浏览器内运行实验。</p></noscript>
+      <div class="workbench">
+        <nav class="timeline" aria-labelledby="history-title">
+          <h3 id="history-title">实验记录</h3>
+          <ol id="step-history"></ol>
+        </nav>
+        <div class="view-panel">
+          <h3 id="step-title" tabindex="-1">初始基线</h3>
+          <p id="step-note">正在准备实验。</p>
+          <div id="arms" class="arms" hidden>
+            <article id="fixed-arm" class="arm arm-fixed" aria-labelledby="fixed-title">
+              <div class="arm-head">
+                <h4 id="fixed-title">固定搜索</h4>
+                <p data-arm-field="verdict" class="verdict"></p>
+              </div>
+              <p data-arm-field="name" class="candidate-name"></p>
+              <dl class="arm-metrics">
+                <div><dt>候选训练分</dt><dd data-arm-field="candidate"></dd></div>
+                <div><dt>当前采用方案的训练分</dt><dd data-arm-field="active"></dd></div>
+              </dl>
+              <dl class="decision">
+                <div><dt>搜索策略</dt><dd data-arm-field="search"></dd></div>
+                <div><dt>提出依据</dt><dd data-arm-field="trigger"></dd></div>
+                <div><dt>判定</dt><dd data-arm-field="reason"></dd></div>
+                <div data-arm-field="safety-row" hidden><dt>回归检查</dt><dd data-arm-field="safety"></dd></div>
+              </dl>
+            </article>
+            <article id="adaptive-arm" class="arm arm-adaptive" aria-labelledby="adaptive-title">
+              <div class="arm-head">
+                <h4 id="adaptive-title">自适应搜索</h4>
+                <p data-arm-field="verdict" class="verdict"></p>
+              </div>
+              <p data-arm-field="name" class="candidate-name"></p>
+              <dl class="arm-metrics">
+                <div><dt>候选训练分</dt><dd data-arm-field="candidate"></dd></div>
+                <div><dt>当前采用方案的训练分</dt><dd data-arm-field="active"></dd></div>
+              </dl>
+              <dl class="decision">
+                <div><dt>搜索策略</dt><dd data-arm-field="search"></dd></div>
+                <div><dt>提出依据</dt><dd data-arm-field="trigger"></dd></div>
+                <div><dt>判定</dt><dd data-arm-field="reason"></dd></div>
+                <div data-arm-field="safety-row" hidden><dt>回归检查</dt><dd data-arm-field="safety"></dd></div>
+              </dl>
+            </article>
+          </div>
+          <section id="heldout" aria-labelledby="holdout-title" hidden>
+            <h4 id="holdout-title">独立留出场景</h4>
+            <div class="table-wrap" role="region" aria-labelledby="holdout-caption" tabindex="0">
+              <table id="holdout-table">
+                <caption id="holdout-caption">三种策略在留出场景上的结果</caption>
+                <thead><tr><th scope="col">策略</th><th scope="col">采样得分</th><th scope="col">达标场景</th></tr></thead>
+                <tbody id="holdout-scores"></tbody>
+              </table>
+            </div>
+            <div class="routes-head">
+              <div>
+                <h4 id="routes-title">路线对照</h4>
+                <p id="scenario-energy"></p>
+              </div>
+              <div class="scenario-choice">
+                <label for="scenario">选择留出场景</label>
+                <select id="scenario"></select>
+              </div>
+            </div>
+            <div id="routes" class="routes" aria-labelledby="routes-title"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="shell footnote">
+    <p>实验使用确定性规则与独立编写的虚构场景。</p>
+    <a href="https://github.com/Pyramiding/awesome-rsi/blob/main/demo/mars-rover/README.md">实验设计与复跑 <span aria-hidden="true">↗</span></a>
+  </footer>
+</body>
+</html>

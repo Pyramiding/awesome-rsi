@@ -36,6 +36,8 @@
 
 ## 从示例开始
 
+[火星采样实验](https://pyramiding.github.io/awesome-rsi/demo/mars-rover/)提供一个可逐轮运行的对照。两组从同一规划规则出发，在相同候选预算内找路线。自适应组根据失败诊断调整下一轮尝试的优先级。实验在优化和回归检查后用独立场景评分。[实验设计与复跑](demo/mars-rover/README.md)
+
 | 可试的问题 | 起点 | 先核对的输出 |
 | --- | --- | --- |
 | SQL 结果怎样成为训练奖励？ | [Agent Lightning v0.3.0 · Spider](https://github.com/microsoft/agent-lightning/blob/v0.3.0/examples/spider/README.md) | 对照模型 SQL、实际执行结果和评分逻辑。新版 [v1.0.3 Quick Start](https://github.com/microsoft/agent-lightning/blob/v1.0.3/docs/01-quick-start.md) 使用 Calc-X 和 GPU 环境。 |

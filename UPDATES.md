@@ -1,5 +1,9 @@
 # 更新记录
 
+## 2026-12-01 · 火星采样实验
+
+- 新增 [火星采样实验](https://pyramiding.github.io/awesome-rsi/demo/mars-rover/)。在相同候选预算下对比固定顺序和自适应搜索，逐轮记录路线规划规则、回归检查和采纳决定，最后打开独立场景的路线、科学分和耗电对照。[实验设计与复跑](demo/mars-rover/README.md)
+
 ## 2026-12-01 · RSI 评测专题
 
 - 收录 SEAGym 和 Singularity-Bench，与已收录的 PostTrainBench、Flex-RSI 整合为 [网页版 RSI 评测专题](https://pyramiding.github.io/awesome-rsi/?q=RSI%20%E8%AF%84%E6%B5%8B%E4%B8%93%E9%A2%98#library)。全站共 **124 条资料**。
