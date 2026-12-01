@@ -18,7 +18,7 @@ A source-checked guide to recursive self-improvement, automated research, and ag
 | 看公开实录和工程方案 | [公开分享与技术方案](TALKS.md) |
 | 看社区实测、教程和讨论 | [国内外社区资料](COMMUNITY.md) → [网页筛选](https://pyramiding.github.io/awesome-rsi/?category=community#library) |
 | 查学术论文与会议去向 | [研究论文索引](PAPERS.md) |
-| 评估改进是否能迁移 | [评测与环境](#评测与环境) → [项目试读路线](PROJECT_GUIDE.md#评估改进能不能迁移) |
+| 评估改进是否能迁移 | [评测与环境](#评测与环境) · [四个 RSI 评测对照](PROJECT_GUIDE.md#四个-rsi-评测对照) · [项目试读路线](PROJECT_GUIDE.md#评估改进能不能迁移) |
 | 给 DataAgent 做一个小实验 | [DataAgent 试用路线](PROJECT_GUIDE.md#给-dataagent-做一个小实验) |
 
 [收录规则](METHODOLOGY.md) · [更新记录](UPDATES.md) · [机器可读索引](resources.json) · [贡献指南](CONTRIBUTING.md)
