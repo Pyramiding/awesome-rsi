@@ -21,7 +21,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
-body, h1, h2, h3, h4, p, ol, dl, dd { margin: 0; }
+body, h1, h2, h3, h4, h5, p, ol, dl, dd { margin: 0; }
 a { color: var(--green); text-underline-offset: .22em; }
 a:hover { color: var(--green-strong); }
 button, select { font: inherit; }
@@ -77,6 +77,7 @@ button, select { font: inherit; }
   transform: rotate(45deg);
   content: "";
 }
+.header-inner nav { display: flex; flex-wrap: wrap; gap: 0 .9rem; }
 .header-inner nav a {
   display: inline-flex;
   align-items: center;
@@ -249,6 +250,7 @@ button:disabled { opacity: .58; cursor: default; }
   gap: .35rem;
   margin-block-start: .55rem;
 }
+.numbers.with-policy { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .numbers div { min-inline-size: 0; padding: .38rem .46rem; border-radius: .24rem; background: #eeeee2; }
 .numbers dt { color: #4a6055; font-size: .73rem; }
 .numbers dd { margin-block-start: .14rem; font-size: 1.16rem; }
@@ -272,6 +274,50 @@ button:disabled { opacity: .58; cursor: default; }
 .event-wrap th, .event-wrap td { padding: .3rem .52rem; border-block-start: 1px solid #d9ded2; text-align: start; }
 .event-wrap thead th { color: #40564a; font-weight: 740; }
 .event-wrap tbody tr:nth-child(even) { background: #f6f6ee; }
+
+.policy-comparison {
+  margin-block-start: 1.05rem;
+  padding-block-start: .93rem;
+  border-block-start: 1px solid var(--line);
+}
+.policy-comparison > h4 { color: var(--green-strong); font-size: 1.2rem; }
+.policy-comparison .intro-note { margin-block-start: .23rem; font-size: .87rem; }
+.policy-table { margin-block-start: .72rem; }
+.policy-table th, .policy-table td { padding: .45rem .58rem; }
+.policy-table tbody td { font-family: var(--mono); font-size: .91rem; font-weight: 740; white-space: nowrap; }
+.policy-table .policy-lower { color: var(--rust); background: var(--rust-wash); }
+#policy-counterexample h5 { color: var(--rust); font-size: .96rem; }
+.policy-details {
+  margin-block: .74rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: .38rem;
+}
+.policy-details summary {
+  min-block-size: 2.75rem;
+  padding: .57rem .72rem;
+  color: var(--green-strong);
+  font-size: .86rem;
+  font-weight: 730;
+  cursor: pointer;
+}
+.policy-lifecycle { display: grid; gap: .65rem; padding: 0 .65rem .65rem; }
+.policy-branch {
+  min-inline-size: 0;
+  padding: .72rem;
+  border: 1px solid #dce1d1;
+  border-radius: .34rem;
+  background: #f6f6ee;
+}
+.policy-branch h5 { color: var(--green-strong); font-size: .91rem; }
+.policy-branch ol { padding-inline-start: 1.2rem; }
+.policy-branch li { margin-block-start: .5rem; font-size: .78rem; }
+.policy-branch li + li { padding-block-start: .42rem; border-block-start: 1px solid #dde2d3; }
+.policy-candidate { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .46rem; font-weight: 700; }
+.policy-verdict { padding: .03rem .33rem; border-radius: .24rem; color: var(--green-strong); background: var(--green-wash); }
+.policy-verdict[data-decision="rejected"] { color: var(--rust); background: var(--rust-wash); }
+.policy-trial-scores, .policy-rule { color: var(--muted); }
+.policy-trial-scores { margin-block: .18rem; font-size: .74rem; }
+.policy-rule { margin-block-start: .58rem; font-size: .81rem; font-weight: 680; }
 
 .holdout-summary {
   display: flex;
@@ -307,10 +353,22 @@ button:disabled { opacity: .58; cursor: default; }
   background: var(--panel);
   color: var(--ink);
 }
-.footer { padding-block: .9rem 1.7rem; border-block-start: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .45rem 1rem;
+  padding-block: .9rem 1.7rem;
+  border-block-start: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .85rem;
+}
 
 @media (min-width: 46rem) {
   .intro { grid-template-columns: minmax(0, 1.65fr) minmax(14rem, 1fr); }
   .workbench-grid { grid-template-columns: minmax(12rem, .37fr) minmax(0, 1fr); }
   .decision { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .numbers.with-policy { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .policy-lifecycle { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

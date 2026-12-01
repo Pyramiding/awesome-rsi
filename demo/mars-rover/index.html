@@ -7,8 +7,9 @@
   <meta name="theme-color" content="#211b18">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
   <title>火星采样 · 自改进实验 | Awesome RSI</title>
-  <link rel="stylesheet" href="./mission.css?v=2">
-  <script type="module" src="./mission.mjs?v=2"></script>
+  <link rel="stylesheet" href="./mission.css?v=3">
+  <link rel="stylesheet" href="./route-map.css?v=1">
+  <script type="module" src="./mission.mjs?v=3"></script>
 </head>
 <body>
   <a class="skip-link" href="#experiment">跳到实验</a>
@@ -37,10 +38,14 @@
       </div>
       <div class="mission-summary">
         <div class="mission-label">
-          <span>每组已评估候选</span>
-          <strong id="round-progress">准备中</strong>
+          <div class="budget-settings">
+            <label for="candidate-budget">每组候选预算</label>
+            <select id="candidate-budget" aria-describedby="budget-help" disabled></select>
+          </div>
+          <div class="budget-count"><span>已评估</span> <strong id="round-progress">准备中</strong></div>
         </div>
         <progress id="budget-progress" value="0" max="1" aria-label="每组已评估候选数"></progress>
+        <p id="budget-help">更改预算会重开实验。</p>
         <p id="score-context">初始基线 · 训练分</p>
         <dl class="live-summary">
           <div><dt>固定搜索</dt><dd id="fixed-score">—</dd></div>
@@ -109,9 +114,21 @@
                 <tbody id="holdout-scores"></tbody>
               </table>
             </div>
-            <p class="budget-note">两组各试完全部 10 个候选后，留出集得分都是 75 / 75。
-              <a href="https://github.com/Pyramiding/awesome-rsi/blob/main/demo/mars-rover/README.md">查看复跑记录</a>
-            </p>
+            <section id="budget-sweep" aria-labelledby="budget-sweep-title">
+              <h4 id="budget-sweep-title">候选预算敏感性</h4>
+              <p id="budget-takeaway" class="budget-takeaway"></p>
+              <details class="budget-details">
+                <summary>查看 1–10 次预算的结果</summary>
+                <p class="budget-note">最终验收后逐个预算独立复跑。每次先完成策略选择，再用留出场景评分。预算以候选评估次数计，单个候选的计算成本可不同。</p>
+                <div class="table-wrap" role="region" aria-labelledby="budget-sweep-caption" tabindex="0">
+                  <table id="budget-sweep-table">
+                    <caption id="budget-sweep-caption">留出集采样得分</caption>
+                    <thead><tr><th scope="col">每组评估次数</th><th scope="col">固定搜索</th><th scope="col">自适应搜索</th></tr></thead>
+                    <tbody id="budget-sweep-rows"></tbody>
+                  </table>
+                </div>
+              </details>
+            </section>
             <div class="routes-head">
               <div>
                 <h4 id="routes-title">路线对照</h4>

@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f2f0e7">
-  <meta name="description" content="通过虚构借阅记录，观察候选规则如何经回归题和独立留出题验证。">
+  <meta name="description" content="用虚构借阅记录复跑两组规则搜索，比较守住回归门槛和只看优化分的结果。">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
-  <link rel="stylesheet" href="./lab.css">
-  <script type="module" src="./lab.mjs"></script>
+  <link rel="stylesheet" href="./lab.css?v=2">
+  <script type="module" src="./lab.mjs?v=2"></script>
   <title>图书馆借阅回归实验 · Awesome RSI</title>
 </head>
 <body>
@@ -17,6 +17,7 @@
       <a class="brand" href="../../">Awesome RSI</a>
       <nav aria-label="资料导航">
         <a href="../../?q=RSI%20%E8%AF%84%E6%B5%8B%E4%B8%93%E9%A2%98#library"><span aria-hidden="true">↖</span> RSI 评测专题</a>
+        <a href="../mars-rover/">火星采样实验 <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </header>
@@ -94,13 +95,38 @@
             </section>
             <div id="step-events"></div>
           </div>
+          <section id="policy-comparison" class="policy-comparison" aria-labelledby="policy-title" hidden>
+            <h4 id="policy-title">如果只看优化分</h4>
+            <p class="intro-note">两组使用同一初始规则、题目与候选生成器。第一处分歧之后，各组从自己采纳的规则继续生成候选。</p>
+            <div class="event-wrap policy-table" role="region" aria-labelledby="policy-caption" tabindex="0">
+              <table id="policy-outcomes">
+                <caption id="policy-caption">两组最终通过数</caption>
+                <thead>
+                  <tr><th scope="col">题集</th><th scope="col">守住回归门槛</th><th scope="col">只看优化分</th></tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <section class="case-panel is-guard" id="policy-counterexample" aria-labelledby="policy-counterexample-title" hidden>
+              <h5 id="policy-counterexample-title">只看优化分时退步的回归题</h5>
+              <div id="policy-counterexample-detail"></div>
+              <div id="policy-counterexample-events"></div>
+            </section>
+            <details class="policy-details">
+              <summary>展开两组的候选与判定记录</summary>
+              <div class="policy-lifecycle" id="policy-lifecycle"></div>
+            </details>
+          </section>
           <section id="holdout-results" hidden>
             <div class="holdout-summary">
               <div>
                 <h4>独立留出题</h4>
-                <p>实验结束后才用这组题比较初始规则和最终规则。</p>
+                <p>完成候选搜索后，用这组题比较初始规则和两组最终规则。</p>
               </div>
-              <p id="holdout-score"></p>
+              <div class="holdout-progress">
+                <p>初始 → 守住回归门槛</p>
+                <p id="holdout-score"></p>
+              </div>
             </div>
             <label class="case-selector" for="holdout-case">
               查看一道留出题
@@ -115,6 +141,7 @@
   </main>
   <footer class="shell footer">
     <p>这是使用确定性规则搜索的教学实验。各次判定使用独立设置的标准答案。</p>
+    <a href="https://github.com/Pyramiding/awesome-rsi/blob/main/demo/library-regression/README.md">实验设计与复跑 <span aria-hidden="true">↗</span></a>
   </footer>
 </body>
 </html>

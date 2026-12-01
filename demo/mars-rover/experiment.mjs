@@ -128,6 +128,8 @@ const pool = Object.freeze([
   policy("偏向折返沿线高分点", "value", (from, next) => next.value - (dist(from, next) + dist(next, base) - dist(from, base))),
 ]);
 
+export const maxBudget = pool.length;
+
 function measure(subjects, rule) {
   return subjects.map(subject => runRoute(subject, rule));
 }
@@ -238,8 +240,8 @@ function checkTrial(arm, pick, trainMax) {
 }
 
 export function* runExperiment(limit = budget) {
-  if (!Number.isInteger(limit) || limit < 1 || limit > pool.length) {
-    throw new RangeError(`候选次数必须是 1 至 ${pool.length} 的整数。`);
+  if (!Number.isInteger(limit) || limit < 1 || limit > maxBudget) {
+    throw new RangeError(`候选次数必须是 1 至 ${maxBudget} 的整数。`);
   }
   const trainMax = maxScore(scenarios.train);
   const baselineTrain = measure(scenarios.train, initial);

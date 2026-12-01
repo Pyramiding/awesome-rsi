@@ -36,7 +36,8 @@
 
 ## 从示例开始
 
-[火星采样实验](https://pyramiding.github.io/awesome-rsi/demo/mars-rover/)可以逐轮运行。第一轮看回归门槛怎样拦下高分候选，第二轮看自适应组怎样利用路线反馈调整搜索，再到验收页对照独立场景。复跑记录还列出了两组各试 6 次和 10 次时的结果。[演示与复跑说明](demo/mars-rover/README.md)
+- 先用[图书馆回归演示](https://pyramiding.github.io/awesome-rsi/demo/library-regression/)比较两种采纳规则。验收页会显示两组同样修对优化题时，哪一组丢了原来答对的题。
+- 再用[火星采样实验](https://pyramiding.github.io/awesome-rsi/demo/mars-rover/)比较两种搜索顺序。把每组预算从 2 次改到 8 次，观察留出场景分差何时缩小，以及路线为何随保留规则变化。
 
 | 可试的问题 | 起点 | 先核对的输出 |
 | --- | --- | --- |

@@ -89,9 +89,12 @@ A source-checked guide to recursive self-improvement, automated research, and ag
 
 ## 评测与环境
 
-[网页版 RSI 评测专题](https://pyramiding.github.io/awesome-rsi/?q=RSI%20%E8%AF%84%E6%B5%8B%E4%B8%93%E9%A2%98#library) · [四个评测对照](PROJECT_GUIDE.md#四个-rsi-评测对照) · [复跑说明](BENCHMARK_RUNS.md) · [图书馆回归演示](https://pyramiding.github.io/awesome-rsi/demo/library-regression/)
+[网页版 RSI 评测专题](https://pyramiding.github.io/awesome-rsi/?q=RSI%20%E8%AF%84%E6%B5%8B%E4%B8%93%E9%A2%98#library) · [四个评测对照](PROJECT_GUIDE.md#四个-rsi-评测对照) · [复跑说明](BENCHMARK_RUNS.md)
 
-[火星采样实验](https://pyramiding.github.io/awesome-rsi/demo/mars-rover/)用相同候选预算比较固定搜索和自适应搜索。第一轮可以看到训练分更高的候选为何回退，最终可以逐个对照留出场景中的路线、得分和耗电。[演示与复跑说明](demo/mars-rover/README.md)
+| 浏览器实验 | 改哪个条件 | 到验收页看什么 |
+| --- | --- | --- |
+| [图书馆回归演示](https://pyramiding.github.io/awesome-rsi/demo/library-regression/) | 是否要求原本通过的题继续通过 | 同一套候选规则如何走出不同的采纳路径，以及哪条借阅记录暴露了退化。[演示与复跑](demo/library-regression/README.md) |
+| [火星采样实验](https://pyramiding.github.io/awesome-rsi/demo/mars-rover/) | 每组可评估几条候选规则 | 两种搜索在 1–10 次预算下的留出分数，以及同一场景里实际采了哪些样点。[演示与复跑](demo/mars-rover/README.md) |
 
 | 项目 | 测什么 | 复核入口 |
 | --- | --- | --- |

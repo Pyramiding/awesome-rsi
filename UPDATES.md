@@ -1,5 +1,10 @@
 # 更新记录
 
+## 2026-12-01 · 两个浏览器实验
+
+- [图书馆回归演示](https://pyramiding.github.io/awesome-rsi/demo/library-regression/)加入仅按优化题选候选的对照，展示采纳路径、退化题及留出成绩。[演示与复跑](demo/library-regression/README.md)
+- [火星采样实验](https://pyramiding.github.io/awesome-rsi/demo/mars-rover/)支持为两组设定相同的候选预算，验收时展示 1–10 次预算的结果及留出场景路线图。[演示与复跑](demo/mars-rover/README.md)
+
 ## 2026-12-01 · 火星采样实验
 
 - 新增 [火星采样实验](https://pyramiding.github.io/awesome-rsi/demo/mars-rover/)。在相同候选预算下对比固定顺序和自适应搜索，逐轮记录路线规划规则、回归检查和采纳决定，最后打开独立场景的路线、科学分和耗电对照。[实验设计与复跑](demo/mars-rover/README.md)

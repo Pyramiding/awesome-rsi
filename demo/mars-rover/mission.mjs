@@ -1,7 +1,9 @@
-import { budget, runExperiment } from "./experiment.mjs";
+import { budget, maxBudget, runExperiment } from "./experiment.mjs?v=2";
+import { renderRouteMap } from "./route-map.mjs?v=1";
 
 const byId = id => document.getElementById(id);
 const controls = {
+  budget: byId("candidate-budget"),
   next: byId("next-round"),
   end: byId("run-to-end"),
   reset: byId("reset-experiment"),
@@ -25,6 +27,8 @@ const viewport = {
   scenario: byId("scenario"),
   energy: byId("scenario-energy"),
   routes: byId("routes"),
+  sweepRows: byId("budget-sweep-rows"),
+  takeaway: byId("budget-takeaway"),
 };
 const strategies = [
   ["baseline", "初始基线"],
@@ -32,7 +36,6 @@ const strategies = [
   ["adaptive", "自适应搜索"],
 ];
 const numbers = new Intl.NumberFormat("zh-CN", { maximumFractionDigits: 1 });
-viewport.budget.max = budget;
 
 let iterator;
 let steps;
@@ -40,6 +43,8 @@ let history;
 let rounds;
 let scenarioIndex;
 let finished;
+let selectedBudget;
+let budgetResults;
 
 function element(tag, text, className) {
   const node = document.createElement(tag);
@@ -136,7 +141,7 @@ function renderCase(holdout) {
       path.append(point);
     });
     const result = element("p", plan.passed ? "场景达标" : "场景未达标", "route-verdict");
-    card.append(element("h5", name), readings, meter, path, result);
+    card.append(element("h5", name), readings, meter, path, result, renderRouteMap(scenario, plan, name));
     return card;
   }));
 }
@@ -159,6 +164,36 @@ function renderHoldout(holdout) {
   renderCase(holdout);
 }
 
+function evaluateBudgets() {
+  return Array.from({ length: maxBudget }, (_, index) => {
+    const limit = index + 1;
+    const { holdout } = [...runExperiment(limit)].at(-1);
+    return { limit, fixed: holdout.fixed, adaptive: holdout.adaptive };
+  });
+}
+
+function renderBudgetSweep() {
+  budgetResults ??= evaluateBudgets();
+  const describeBest = key => {
+    const best = Math.max(...budgetResults.map(result => result[key].score));
+    const first = budgetResults.find(result => result[key].score === best);
+    return first.limit + " 次首次达到 " + fraction(best, first[key].max);
+  };
+  viewport.takeaway.textContent = "固定搜索 " + describeBest("fixed") +
+    "，自适应搜索 " + describeBest("adaptive") + "。";
+  viewport.sweepRows.replaceChildren(...budgetResults.map(({ limit, fixed, adaptive }) => {
+    const row = element("tr");
+    const label = element("th", String(limit));
+    label.scope = "row";
+    if (limit === selectedBudget) {
+      row.dataset.selected = "";
+      label.append(element("span", "本次", "budget-current"));
+    }
+    row.append(label, element("td", fraction(fixed.score, fixed.max)), element("td", fraction(adaptive.score, adaptive.max)));
+    return row;
+  }));
+}
+
 function render(index) {
   const step = steps[index];
   const title = titleFor(step);
@@ -168,7 +203,7 @@ function render(index) {
   });
   viewport.title.textContent = title;
   viewport.scoreContext.textContent = title + " · 训练分";
-  viewport.progress.textContent = fraction(rounds, budget);
+  viewport.progress.textContent = fraction(rounds, selectedBudget);
   viewport.budget.value = rounds;
   const fixed = step.kind === "round" ? step.fixed.active : step.train.fixed;
   const adaptive = step.kind === "round" ? step.adaptive.active : step.train.adaptive;
@@ -180,6 +215,8 @@ function render(index) {
     viewport.scenario.replaceChildren();
     viewport.routes.replaceChildren();
     viewport.energy.textContent = "";
+    viewport.sweepRows.replaceChildren();
+    viewport.takeaway.textContent = "";
   }
   viewport.baseline.hidden = step.kind !== "baseline";
   viewport.arms.hidden = step.kind !== "round";
@@ -194,8 +231,9 @@ function render(index) {
     if (!step.adaptive.accepted) status += "自适应搜索：" + step.adaptive.reason + step.adaptive.safety;
   } else if (step.kind === "final") {
     renderHoldout(step.holdout);
+    renderBudgetSweep();
     const { fixed, adaptive } = step.holdout;
-    viewport.note.textContent = "每组评估 " + budget + " 个候选后，固定搜索在 " +
+    viewport.note.textContent = "每组评估 " + selectedBudget + " 个候选后，固定搜索在 " +
       fraction(fixed.passed, fixed.total) + " 个留出场景达标，自适应搜索在 " +
       fraction(adaptive.passed, adaptive.total) + " 个场景达标。";
   } else {
@@ -218,17 +256,29 @@ function advance(toEnd) {
 }
 
 function reset() {
-  iterator = runExperiment();
+  selectedBudget = Number(controls.budget.value);
+  viewport.budget.max = selectedBudget;
+  iterator = runExperiment(selectedBudget);
   steps = [];
   history = [];
   rounds = 0;
   scenarioIndex = 0;
   finished = false;
+  budgetResults = undefined;
   viewport.history.replaceChildren();
   recordNext();
   render(0);
 }
 
+controls.budget.replaceChildren(...Array.from({ length: maxBudget }, (_, index) => {
+  const value = index + 1;
+  return new Option(value + " 次", String(value), value === budget, value === budget);
+}));
+controls.budget.disabled = false;
+controls.budget.addEventListener("change", () => {
+  reset();
+  viewport.status.textContent = "每组预算已设为 " + selectedBudget + " 次，实验回到初始基线。";
+});
 controls.next.addEventListener("click", () => advance(false));
 controls.end.addEventListener("click", () => advance(true));
 controls.reset.addEventListener("click", reset);

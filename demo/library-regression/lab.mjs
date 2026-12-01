@@ -1,4 +1,4 @@
-import { runExperiment, totals } from "./experiment.mjs";
+import { runExperiment, totals } from "./experiment.mjs?v=2";
 
 const byId = id => document.getElementById(id);
 const nextButton = byId("next-round");
@@ -12,12 +12,16 @@ const notice = byId("step-notice");
 const status = byId("lab-status");
 const trialDetails = byId("trial-details");
 const regressionEvidence = byId("regression-evidence");
+const policyComparison = byId("policy-comparison");
 const holdoutResults = byId("holdout-results");
 const holdoutCase = byId("holdout-case");
 const counts = (amount, total) => amount + " / " + total;
+const gatedLabel = "守住回归门槛";
+const ungatedLabel = "只看优化分";
 
 let iterator;
 let steps;
+let ungatedSteps;
 let historyButtons;
 let finished;
 
@@ -56,19 +60,20 @@ function addHistory(step, index) {
   historyButtons.push(button);
 }
 
-function evidence(comparison, beforeLabel, afterLabel) {
+function evidence(comparison, beforeLabel, afterLabel, alternate) {
   const result = document.createDocumentFragment();
   const values = element("dl", undefined, "numbers");
-  const entries = [
-    [beforeLabel, comparison.before, ""],
-    [afterLabel, comparison.after, comparison.after === comparison.expected ? "candidate" : "candidate is-wrong"],
-    ["标准值", comparison.expected, "expected"],
-  ];
-  for (const [label, value, className] of entries) {
+  if (alternate) values.classList.add("with-policy");
+  const entries = [[beforeLabel, comparison.before], [afterLabel, comparison.after, true]];
+  if (alternate) entries.push([ungatedLabel, alternate.after, true]);
+  entries.push(["标准值", comparison.expected, false, "expected"]);
+  for (const [label, value, judge, ungradedClass] of entries) {
+    const matches = value === comparison.expected;
+    const className = judge ? (matches ? "candidate" : "candidate is-wrong") : ungradedClass;
     const row = element("div", undefined, className);
     const number = element("dd", String(value));
-    if (label === afterLabel) {
-      number.append(element("span", comparison.after === comparison.expected ? "，符合标准值" : "，与标准值不符", "sr-only"));
+    if (judge) {
+      number.append(element("span", matches ? "，符合标准值" : "，与标准值不符", "sr-only"));
     }
     row.append(element("dt", label), number);
     values.append(row);
@@ -130,18 +135,65 @@ function renderTrial(step) {
   }
 }
 
-function renderHoldoutCase(holdout) {
-  const sample = holdout.cases[holdoutCase.selectedIndex];
+function policyHistory(label, records) {
+  const section = element("div", undefined, "policy-branch");
+  const list = element("ol");
+  for (const step of records) {
+    if (step.kind !== "trial") continue;
+    const row = element("li");
+    const decision = element("strong", verdict(step), "policy-verdict");
+    decision.dataset.decision = step.accepted ? "accepted" : "rejected";
+    const name = element("p", step.title, "policy-candidate");
+    name.append(decision);
+    const scores = "候选优化 " + counts(step.proposed.optimize, totals.optimize) +
+      " · 候选回归 " + counts(step.proposed.regression, totals.regression);
+    row.append(name, element("p", scores, "policy-trial-scores"), element("p", step.reason));
+    list.append(row);
+  }
+  section.append(element("h5", label), list, element("p", "最终规则 · " + records.at(-1).active.rule, "policy-rule"));
+  return section;
+}
+
+function renderPolicyComparison(gated, ungated) {
+  const protectedResult = gated.at(-1);
+  const alternateResult = ungated.at(-1);
+  const rows = [
+    ["优化题", totals.optimize, protectedResult.active.optimize, alternateResult.active.optimize],
+    ["回归题", totals.regression, protectedResult.active.regression, alternateResult.active.regression],
+    ["留出题", totals.holdout, protectedResult.holdout.final, alternateResult.holdout.final],
+  ].map(([label, total, protectedScore, alternateScore]) => {
+    const row = element("tr");
+    const heading = element("th", label);
+    heading.scope = "row";
+    const alternate = element("td", counts(alternateScore, total));
+    if (alternateScore < protectedScore) alternate.classList.add("policy-lower");
+    row.append(heading, element("td", counts(protectedScore, total)), alternate);
+    return row;
+  });
+  byId("policy-outcomes").tBodies[0].replaceChildren(...rows);
+  byId("policy-lifecycle").replaceChildren(policyHistory(gatedLabel, gated), policyHistory(ungatedLabel, ungated));
+
+  const loss = alternateResult.regressionCases.findIndex(item => item.before === item.expected && item.after !== item.expected);
+  byId("policy-counterexample").hidden = loss === -1;
+  if (loss === -1) return;
+  const regression = protectedResult.regressionCases[loss];
+  byId("policy-counterexample-detail").replaceChildren(evidence(regression, "初始规则", gatedLabel, alternateResult.regressionCases[loss]));
+  byId("policy-counterexample-events").replaceChildren(eventTable(regression.events, "policy-events-caption", "回归题借阅事件"));
+}
+
+function renderHoldoutCase(holdout, alternate) {
+  const index = holdoutCase.selectedIndex;
+  const sample = holdout.cases[index];
   if (!sample) return;
-  byId("holdout-case-detail").replaceChildren(evidence(sample, "初始规则", "最终规则"));
+  byId("holdout-case-detail").replaceChildren(evidence(sample, "初始规则", gatedLabel, alternate.cases[index]));
   byId("holdout-events").replaceChildren(eventTable(sample.events, "holdout-events-caption", "留出题借阅事件"));
 }
 
-function renderHoldout(holdout) {
+function renderHoldout(holdout, alternate) {
   byId("holdout-score").textContent = counts(holdout.baseline, totals.holdout) + " → " + counts(holdout.final, totals.holdout);
   const options = holdout.cases.map((sample, index) => new Option(sample.question, String(index)));
   holdoutCase.replaceChildren(...options);
-  renderHoldoutCase(holdout);
+  renderHoldoutCase(holdout, alternate);
 }
 
 function render(index) {
@@ -161,6 +213,7 @@ function render(index) {
   outcome.hidden = !isTrial;
   report.dataset.status = isTrial && !step.accepted ? "rejected" : step.kind;
   trialDetails.hidden = !isTrial;
+  policyComparison.hidden = !isFinal;
   holdoutResults.hidden = !isFinal;
   if (!isFinal) {
     byId("holdout-score").textContent = "";
@@ -172,8 +225,10 @@ function render(index) {
   if (isTrial) {
     renderTrial(step);
   } else if (isFinal) {
-    notice.textContent = "实验结束。下面可以逐题核对基线、最终规则和标准答案。";
-    renderHoldout(step.holdout);
+    notice.textContent = "比较两组的最终规则、回归题与独立留出题表现。";
+    ungatedSteps ??= [...runExperiment({ regressionGate: false })];
+    renderPolicyComparison(steps, ungatedSteps);
+    renderHoldout(step.holdout, ungatedSteps.at(-1).holdout);
   } else {
     notice.textContent = "初始规则已在优化题和回归题上运行。选择「运行下一轮」检查第一个候选，或运行到最终验收。";
   }
@@ -208,9 +263,11 @@ function advance(toEnd) {
 function reset() {
   iterator = runExperiment();
   steps = [];
+  ungatedSteps = undefined;
   historyButtons = [];
   finished = false;
   history.replaceChildren();
+  policyComparison.querySelector("details").open = false;
   recordNextStep();
   render(0);
 }
@@ -218,5 +275,7 @@ function reset() {
 nextButton.addEventListener("click", () => advance(false));
 runToEndButton.addEventListener("click", () => advance(true));
 resetButton.addEventListener("click", reset);
-holdoutCase.addEventListener("change", () => renderHoldoutCase(steps.at(-1).holdout));
+holdoutCase.addEventListener("change", () => {
+  if (ungatedSteps) renderHoldoutCase(steps.at(-1).holdout, ungatedSteps.at(-1).holdout);
+});
 reset();

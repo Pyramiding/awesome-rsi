@@ -121,9 +121,10 @@ function propose(item, rule) {
   return [];
 }
 
-export function* runExperiment() {
+export function* runExperiment({ regressionGate = true } = {}) {
   let rule = baseline;
-  let current = measure(rule);
+  const initial = measure(rule);
+  let current = initial;
   yield { kind: "baseline", active: summarize(rule, current) };
 
   for (;;) {
@@ -135,11 +136,13 @@ export function* runExperiment() {
       const measured = measure(candidate.rule);
       const proposed = summarize(candidate.rule, measured);
       const lost = cases.find(item => previous.get(item) === item.expected && measured.get(item) !== item.expected);
-      const accepted = !lost && proposed.optimize > passing(optimize, previous);
+      const accepted = (!regressionGate || !lost) && proposed.optimize > passing(optimize, previous);
       let reason = "候选的优化题通过数没有增加，保留当前版本。";
-      if (lost) reason = "原本通过的题出现退化，这次改动回退。";
+      if (lost && regressionGate) reason = "原本通过的题出现退化，这次改动回退。";
       if (accepted) {
-        reason = "优化题通过数增加，原来通过的题也全部通过。候选成为下一轮基线。";
+        reason = lost
+          ? "优化题通过数增加。这一组只看优化分，尽管有原本通过的题退化，仍采纳候选。"
+          : "优化题通过数增加，原来通过的题也全部通过。候选成为下一轮基线。";
         rule = candidate.rule;
         current = measured;
         advanced = true;
@@ -160,6 +163,7 @@ export function* runExperiment() {
   const finalHoldout = measure(rule, holdout);
   yield {
     kind: "final", active: summarize(rule, current),
+    regressionCases: regression.map(item => compare(item, initial, current)),
     holdout: {
       baseline: passing(holdout, initialHoldout),
       final: passing(holdout, finalHoldout),
