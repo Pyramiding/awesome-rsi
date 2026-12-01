@@ -91,7 +91,7 @@ A source-checked guide to recursive self-improvement, automated research, and ag
 
 [网页版 RSI 评测专题](https://pyramiding.github.io/awesome-rsi/?q=RSI%20%E8%AF%84%E6%B5%8B%E4%B8%93%E9%A2%98#library) · [四个评测对照](PROJECT_GUIDE.md#四个-rsi-评测对照) · [复跑说明](BENCHMARK_RUNS.md) · [图书馆回归演示](https://pyramiding.github.io/awesome-rsi/demo/library-regression/)
 
-[火星采样实验](https://pyramiding.github.io/awesome-rsi/demo/mars-rover/)在同一候选预算下比较固定顺序搜索和自适应搜索，逐轮给出采纳或回退理由，最终用独立场景验收路线。
+[火星采样实验](https://pyramiding.github.io/awesome-rsi/demo/mars-rover/)用相同候选预算比较固定搜索和自适应搜索。第一轮可以看到训练分更高的候选为何回退，最终可以逐个对照留出场景中的路线、得分和耗电。[演示与复跑说明](demo/mars-rover/README.md)
 
 | 项目 | 测什么 | 复核入口 |
 | --- | --- | --- |

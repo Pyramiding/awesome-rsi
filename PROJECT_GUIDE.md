@@ -36,7 +36,7 @@
 
 ## 从示例开始
 
-[火星采样实验](https://pyramiding.github.io/awesome-rsi/demo/mars-rover/)提供一个可逐轮运行的对照。两组从同一规划规则出发，在相同候选预算内找路线。自适应组根据失败诊断调整下一轮尝试的优先级。实验在优化和回归检查后用独立场景评分。[实验设计与复跑](demo/mars-rover/README.md)
+[火星采样实验](https://pyramiding.github.io/awesome-rsi/demo/mars-rover/)可以逐轮运行。第一轮看回归门槛怎样拦下高分候选，第二轮看自适应组怎样利用路线反馈调整搜索，再到验收页对照独立场景。复跑记录还列出了两组各试 6 次和 10 次时的结果。[演示与复跑说明](demo/mars-rover/README.md)
 
 | 可试的问题 | 起点 | 先核对的输出 |
 | --- | --- | --- |

@@ -7,8 +7,8 @@
   <meta name="theme-color" content="#211b18">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
   <title>火星采样 · 自改进实验 | Awesome RSI</title>
-  <link rel="stylesheet" href="./mission.css">
-  <script type="module" src="./mission.mjs"></script>
+  <link rel="stylesheet" href="./mission.css?v=2">
+  <script type="module" src="./mission.mjs?v=2"></script>
 </head>
 <body>
   <a class="skip-link" href="#experiment">跳到实验</a>
@@ -23,44 +23,44 @@
   </header>
   <main class="shell">
     <section class="mission" aria-labelledby="mission-title">
-      <div class="intro">
-        <h1 id="mission-title">火星采样<span>自改进实验</span></h1>
-        <p class="lead">让采样车在有限电量内带回样本。两组从同一个基线出发，评估相同数量的候选，分别按固定顺序和试验反馈安排搜索。</p>
-        <p class="offline-note">虚构场景 · 在当前浏览器运行</p>
-      </div>
-      <div class="mission-summary">
-        <div class="mission-label">
-          <span>候选预算</span>
-          <strong id="round-progress">准备中</strong>
+      <div>
+        <div class="intro">
+          <h1 id="mission-title">火星采样<span>自改进实验</span></h1>
+          <p class="lead">让采样车在有限电量内带回更多样本。两组使用相同的起点和预算，分别按固定顺序和试验反馈挑选策略。</p>
         </div>
-        <progress id="budget-progress" value="0" max="1" aria-label="每组已评估候选数"></progress>
-        <p>预算按每组评估的候选数计算。独立留出场景在最后验收时评分。</p>
-        <dl class="live-summary">
-          <div><dt>固定搜索 · 当前训练分</dt><dd id="fixed-score">—</dd></div>
-          <div><dt>自适应搜索 · 当前训练分</dt><dd id="adaptive-score">—</dd></div>
-        </dl>
-      </div>
-    </section>
-
-    <section id="experiment" aria-labelledby="experiment-title" tabindex="-1">
-      <div class="control-bar">
-        <h2 id="experiment-title">逐轮对照</h2>
-        <div class="controls">
+        <div id="experiment" class="controls" role="group" aria-label="运行实验" tabindex="-1">
           <button id="next-round" class="primary" type="button" disabled>运行下一轮</button>
           <button id="run-to-end" type="button" disabled>运行到验收</button>
           <button id="reset-experiment" type="button" disabled>重新开始</button>
         </div>
+        <noscript><p>启用 JavaScript 后可在浏览器内运行实验。</p></noscript>
       </div>
-      <p id="lab-status" class="run-status" role="status"></p>
-      <noscript><p>启用 JavaScript 后可在浏览器内运行实验。</p></noscript>
+      <div class="mission-summary">
+        <div class="mission-label">
+          <span>每组已评估候选</span>
+          <strong id="round-progress">准备中</strong>
+        </div>
+        <progress id="budget-progress" value="0" max="1" aria-label="每组已评估候选数"></progress>
+        <p id="score-context">初始基线 · 训练分</p>
+        <dl class="live-summary">
+          <div><dt>固定搜索</dt><dd id="fixed-score">—</dd></div>
+          <div><dt>自适应搜索</dt><dd id="adaptive-score">—</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section aria-labelledby="experiment-title">
+      <h2 id="experiment-title" class="bench-head">实验记录</h2>
+      <p id="lab-status" class="visually-hidden" role="status"></p>
       <div class="workbench">
-        <nav class="timeline" aria-labelledby="history-title">
-          <h3 id="history-title">实验记录</h3>
-          <ol id="step-history"></ol>
-        </nav>
         <div class="view-panel">
           <h3 id="step-title" tabindex="-1">初始基线</h3>
           <p id="step-note">正在准备实验。</p>
+          <dl id="baseline" class="protocol" hidden>
+            <div><dt>优化集</dt><dd>选训练分更高的策略</dd></div>
+            <div><dt>回归集</dt><dd>守住原有场景的达标线</dd></div>
+            <div><dt>留出集</dt><dd>验收新场景上的表现</dd></div>
+          </dl>
           <div id="arms" class="arms" hidden>
             <article id="fixed-arm" class="arm arm-fixed" aria-labelledby="fixed-title">
               <div class="arm-head">
@@ -70,13 +70,15 @@
               <p data-arm-field="name" class="candidate-name"></p>
               <dl class="arm-metrics">
                 <div><dt>候选训练分</dt><dd data-arm-field="candidate"></dd></div>
-                <div><dt>当前采用方案的训练分</dt><dd data-arm-field="active"></dd></div>
+                <div><dt>保留方案训练分</dt><dd data-arm-field="active"></dd></div>
               </dl>
+              <div class="decision-evidence">
+                <p data-arm-field="reason"></p>
+                <p data-arm-field="safety"></p>
+              </div>
               <dl class="decision">
                 <div><dt>搜索策略</dt><dd data-arm-field="search"></dd></div>
                 <div><dt>提出依据</dt><dd data-arm-field="trigger"></dd></div>
-                <div><dt>判定</dt><dd data-arm-field="reason"></dd></div>
-                <div data-arm-field="safety-row" hidden><dt>回归检查</dt><dd data-arm-field="safety"></dd></div>
               </dl>
             </article>
             <article id="adaptive-arm" class="arm arm-adaptive" aria-labelledby="adaptive-title">
@@ -87,25 +89,29 @@
               <p data-arm-field="name" class="candidate-name"></p>
               <dl class="arm-metrics">
                 <div><dt>候选训练分</dt><dd data-arm-field="candidate"></dd></div>
-                <div><dt>当前采用方案的训练分</dt><dd data-arm-field="active"></dd></div>
+                <div><dt>保留方案训练分</dt><dd data-arm-field="active"></dd></div>
               </dl>
+              <div class="decision-evidence">
+                <p data-arm-field="reason"></p>
+                <p data-arm-field="safety"></p>
+              </div>
               <dl class="decision">
                 <div><dt>搜索策略</dt><dd data-arm-field="search"></dd></div>
                 <div><dt>提出依据</dt><dd data-arm-field="trigger"></dd></div>
-                <div><dt>判定</dt><dd data-arm-field="reason"></dd></div>
-                <div data-arm-field="safety-row" hidden><dt>回归检查</dt><dd data-arm-field="safety"></dd></div>
               </dl>
             </article>
           </div>
-          <section id="heldout" aria-labelledby="holdout-title" hidden>
-            <h4 id="holdout-title">独立留出场景</h4>
+          <section id="heldout" aria-labelledby="holdout-caption" hidden>
             <div class="table-wrap" role="region" aria-labelledby="holdout-caption" tabindex="0">
               <table id="holdout-table">
-                <caption id="holdout-caption">三种策略在留出场景上的结果</caption>
+                <caption id="holdout-caption">独立留出场景</caption>
                 <thead><tr><th scope="col">策略</th><th scope="col">采样得分</th><th scope="col">达标场景</th></tr></thead>
                 <tbody id="holdout-scores"></tbody>
               </table>
             </div>
+            <p class="budget-note">两组各试完全部 10 个候选后，留出集得分都是 75 / 75。
+              <a href="https://github.com/Pyramiding/awesome-rsi/blob/main/demo/mars-rover/README.md">查看复跑记录</a>
+            </p>
             <div class="routes-head">
               <div>
                 <h4 id="routes-title">路线对照</h4>
@@ -119,11 +125,15 @@
             <div id="routes" class="routes" aria-labelledby="routes-title"></div>
           </section>
         </div>
+        <nav class="timeline" aria-labelledby="history-title">
+          <h3 id="history-title">选择轮次</h3>
+          <ol id="step-history"></ol>
+        </nav>
       </div>
     </section>
   </main>
   <footer class="shell footnote">
-    <p>实验使用确定性规则与独立编写的虚构场景。</p>
+    <p>场景和样点均为虚构，实验在当前浏览器运行。</p>
     <a href="https://github.com/Pyramiding/awesome-rsi/blob/main/demo/mars-rover/README.md">实验设计与复跑 <span aria-hidden="true">↗</span></a>
   </footer>
 </body>

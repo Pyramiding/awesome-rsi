@@ -9,12 +9,14 @@ const controls = {
 const viewport = {
   progress: byId("round-progress"),
   budget: byId("budget-progress"),
+  scoreContext: byId("score-context"),
   fixedScore: byId("fixed-score"),
   adaptiveScore: byId("adaptive-score"),
   history: byId("step-history"),
   title: byId("step-title"),
   note: byId("step-note"),
   status: byId("lab-status"),
+  baseline: byId("baseline"),
   arms: byId("arms"),
   fixed: byId("fixed-arm"),
   adaptive: byId("adaptive-arm"),
@@ -74,7 +76,10 @@ function recordNext() {
   const item = element("li");
   const button = element("button", titleFor(step));
   button.type = "button";
-  button.addEventListener("click", () => render(index));
+  button.addEventListener("click", () => {
+    render(index);
+    viewport.title.focus();
+  });
   item.append(button);
   viewport.history.append(item);
   history.push(button);
@@ -94,7 +99,6 @@ function renderArm(panel, arm) {
   for (const name of ["search", "trigger", "reason", "safety"]) {
     field(name).textContent = arm[name] ?? "";
   }
-  field("safety-row").hidden = !arm.safety;
 }
 
 function renderCase(holdout) {
@@ -157,11 +161,13 @@ function renderHoldout(holdout) {
 
 function render(index) {
   const step = steps[index];
+  const title = titleFor(step);
   history.forEach((button, position) => {
     if (position === index) button.setAttribute("aria-current", "step");
     else button.removeAttribute("aria-current");
   });
-  viewport.title.textContent = titleFor(step);
+  viewport.title.textContent = title;
+  viewport.scoreContext.textContent = title + " · 训练分";
   viewport.progress.textContent = fraction(rounds, budget);
   viewport.budget.value = rounds;
   const fixed = step.kind === "round" ? step.fixed.active : step.train.fixed;
@@ -175,19 +181,25 @@ function render(index) {
     viewport.routes.replaceChildren();
     viewport.energy.textContent = "";
   }
+  viewport.baseline.hidden = step.kind !== "baseline";
   viewport.arms.hidden = step.kind !== "round";
   viewport.holdout.hidden = step.kind !== "final";
-  let status = titleFor(step);
+  let status = title;
   if (step.kind === "round") {
     renderArm(viewport.fixed, step.fixed);
     renderArm(viewport.adaptive, step.adaptive);
-    viewport.note.textContent = "每组评估一个候选。候选的训练表现和回归检查共同决定它能否成为下一轮的起点。";
-    status += " · 固定搜索" + verdict(step.fixed) + "，自适应搜索" + verdict(step.adaptive);
+    viewport.note.textContent = "候选训练分提高，且原有场景继续达标，才会进入下一轮。";
+    status += " · 固定搜索" + verdict(step.fixed) + "，自适应搜索" + verdict(step.adaptive) + "。";
+    if (!step.fixed.accepted) status += "固定搜索：" + step.fixed.reason + step.fixed.safety;
+    if (!step.adaptive.accepted) status += "自适应搜索：" + step.adaptive.reason + step.adaptive.safety;
   } else if (step.kind === "final") {
     renderHoldout(step.holdout);
-    viewport.note.textContent = "两组已用完相同的候选预算。用独立场景对照起始方案与两组最终方案。";
+    const { fixed, adaptive } = step.holdout;
+    viewport.note.textContent = "每组评估 " + budget + " 个候选后，固定搜索在 " +
+      fraction(fixed.passed, fixed.total) + " 个留出场景达标，自适应搜索在 " +
+      fraction(adaptive.passed, adaptive.total) + " 个场景达标。";
   } else {
-    viewport.note.textContent = "两组正在使用同一条初始策略。尝试运行第一轮，查看改动前后的训练分与回归结果。";
+    viewport.note.textContent = "两组都从「优先去最近的样点」出发。运行第一轮，看看训练分提高的候选为什么会被回退。";
   }
   viewport.status.textContent = (index < steps.length - 1 ? "回看 · " : "") + status;
 
