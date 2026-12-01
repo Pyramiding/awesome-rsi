@@ -374,6 +374,7 @@
       "sources": {
         "paper": "https://arxiv.org/abs/2611.08946",
         "project": "https://flex-rsi.github.io/",
+        "reproduction": "https://github.com/Pyramiding/awesome-rsi/blob/main/BENCHMARK_RUNS.md#flex-rsi",
         "comparison": "https://github.com/Pyramiding/awesome-rsi/blob/main/PROJECT_GUIDE.md#四个-rsi-评测对照"
       },
       "github": {
@@ -410,6 +411,7 @@
       "evidence_scope": "论文主实验对照 ACE、TF-GRPO 和 AHE。冻结验证用于衡量快照，更新策略由各方法决定。",
       "sources": {
         "project": "https://github.com/antropy-research/SEAGym",
+        "reproduction": "https://github.com/Pyramiding/awesome-rsi/blob/main/BENCHMARK_RUNS.md#seagym",
         "comparison": "https://github.com/Pyramiding/awesome-rsi/blob/main/PROJECT_GUIDE.md#四个-rsi-评测对照"
       }
     },
@@ -434,6 +436,7 @@
       "evidence_scope": "以论文 v2 的任务、预算和六项归一化评分为准。各任务使用自己的评测指标和提交约束。",
       "sources": {
         "project": "https://infini-ai-lab.github.io/singularity-bench/",
+        "reproduction": "https://github.com/Pyramiding/awesome-rsi/blob/main/BENCHMARK_RUNS.md#singularity-bench",
         "comparison": "https://github.com/Pyramiding/awesome-rsi/blob/main/PROJECT_GUIDE.md#四个-rsi-评测对照"
       }
     },
@@ -2794,6 +2797,7 @@
       "sources": {
         "project": "https://posttrainbench.com/",
         "companion": "https://recursive-workshop.github.io/papers",
+        "reproduction": "https://github.com/Pyramiding/awesome-rsi/blob/main/BENCHMARK_RUNS.md#posttrainbench",
         "comparison": "https://github.com/Pyramiding/awesome-rsi/blob/main/PROJECT_GUIDE.md#四个-rsi-评测对照"
       }
     },

@@ -89,7 +89,7 @@ A source-checked guide to recursive self-improvement, automated research, and ag
 
 ## 评测与环境
 
-[网页版 RSI 评测专题](https://pyramiding.github.io/awesome-rsi/?q=RSI%20%E8%AF%84%E6%B5%8B%E4%B8%93%E9%A2%98#library) · [四个评测对照](PROJECT_GUIDE.md#四个-rsi-评测对照)
+[网页版 RSI 评测专题](https://pyramiding.github.io/awesome-rsi/?q=RSI%20%E8%AF%84%E6%B5%8B%E4%B8%93%E9%A2%98#library) · [四个评测对照](PROJECT_GUIDE.md#四个-rsi-评测对照) · [复跑说明](BENCHMARK_RUNS.md)
 
 | 项目 | 测什么 | 复核入口 |
 | --- | --- | --- |

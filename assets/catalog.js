@@ -59,6 +59,7 @@ const sourceLabels = {
   docs: "使用文档",
   example: "示例",
   comparison: "评测对照表",
+  reproduction: "复跑说明",
   recording: "实录",
   transcript: "逐字稿",
   companion: "配套材料",
