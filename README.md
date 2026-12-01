@@ -6,7 +6,7 @@
 
 A source-checked guide to recursive self-improvement, automated research, and agent evaluation. Chinese notes with original-language sources.
 
-**111 条资料** · **19 个公开代码入口** · 核对截至 **2026-11-30（Asia/Shanghai）**
+**122 条资料** · **19 个公开代码入口** · 核对截至 **2026-12-01（Asia/Shanghai）**
 
 | 你的目标 | 从这里开始 |
 | --- | --- |
@@ -99,9 +99,9 @@ A source-checked guide to recursive self-improvement, automated research, and ag
 
 ## 研究论文
 
-[按主题浏览 53 篇论文](PAPERS.md) · [打开网页论文筛选](https://pyramiding.github.io/awesome-rsi/?category=research#library) · [筛选 41 篇主会论文](https://pyramiding.github.io/awesome-rsi/?category=research&track=main#library)
+[浏览 64 篇论文](PAPERS.md) · [打开网页论文筛选](https://pyramiding.github.io/awesome-rsi/?category=research#library) · [筛选 43 篇主会论文](https://pyramiding.github.io/awesome-rsi/?category=research&track=main#library)
 
-本次新增 **42 篇**，其中 **37 篇**发表于或已获会议主会录用，覆盖 ICLR、ICML、NeurIPS、ACL、EMNLP、AAAI 和 COLM。另收录 Findings、基准赛道、行业赛道和递归自我改进工作坊论文。
+最新补录 [2026 RSI 精选的 10 篇论文与开篇综述](PAPERS.md#2026-rsi-精选)，涵盖 harness 优化、评测可信度、Spotify 对话推荐及预训练子循环。
 
 | 想了解什么 | 从这里开始 |
 | --- | --- |
@@ -109,5 +109,6 @@ A source-checked guide to recursive self-improvement, automated research, and ag
 | Agent 如何更新工作流、记忆与运行框架 | [从 STOP、Gödel Agent 到 MemEvolve 与 AutoSaddler](PAPERS.md#agent-工作流记忆与-harness) |
 | 怎样检验改进效果和迁移 | [SWE-bench、MLE-bench、InnovatorBench 与 SHOR](PAPERS.md#自动科研评测与负面对照) |
 | 最近在研究什么 | [AIDE²、RHI、MASS 与 RSI-Forge](PAPERS.md#近期预印本) |
+| 查看 @omarsar0 的年度推荐 | [在网页筛选这 11 篇导读与论文](https://pyramiding.github.io/awesome-rsi/?category=research&q=2026%20RSI%20%E7%B2%BE%E9%80%89#library) |
 
 本合集沿用 [Awesome Data Agents](https://github.com/Pyramiding/awesome-data-agents) 的一手资料索引和工程导读形式。本仓库的原创注释与索引采用 [CC BY 4.0](LICENSE)。链接所指论文、代码、权重与数据各自遵循原作者的条款。

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "as_of": "2026-11-30",
+  "as_of": "2026-12-01",
   "timezone": "Asia/Shanghai",
   "related_topics": [
     {
@@ -426,6 +426,307 @@
           "url": "https://github.com/aiming-lab/RSI-Exam/commit/085036f6efabe2db832332b1de87fffffb913e87",
           "committed_at": "2026-11-06T08:23:51Z"
         }
+      }
+    },
+    {
+      "id": "genuine-rsi-survey",
+      "title": "The Last AI Built by Humans: Toward Genuine Recursive Self-Improvement",
+      "category": "research",
+      "topic": "evaluation",
+      "url": "https://arxiv.org/abs/2609.11873",
+      "date": "2026-09-10",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2609.11873v1",
+      "publisher": "Yi Duan et al.",
+      "language": "en",
+      "tags": [
+        "2026 RSI 精选",
+        "综述",
+        "自主程度",
+        "评测框架"
+      ],
+      "what_changes": "自我改进自主程度的分类与评估框架",
+      "summary": "用五个层级描述 AI 在诊断、更新与改进流程中承担的角色，从执行人类指定的改动，到修改未来的改进过程。",
+      "evidence_scope": "综述和框架配合初步案例，层级用于比较系统的自主程度。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2609.11873"
+      }
+    },
+    {
+      "id": "meta-harness-paper",
+      "title": "Meta-Harness: End-to-End Optimization of Model Harnesses",
+      "category": "research",
+      "topic": "agents",
+      "url": "https://proceedings.colm.cc/paper_files/paper/2026/hash/fde1a69a5b6e554b2f1f727197d2651d-Abstract-Conference.html",
+      "date": "2026-03-30",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2603.28052v1",
+      "publisher": "COLM 2026 主会 · Yoonho Lee et al.",
+      "conference": {
+        "name": "COLM",
+        "year": 2026,
+        "track": "main"
+      },
+      "language": "en",
+      "tags": [
+        "2026 RSI 精选",
+        "harness",
+        "外层搜索",
+        "执行轨迹",
+        "会议主会"
+      ],
+      "what_changes": "任务专用 harness 的检索、记忆与控制逻辑",
+      "summary": "让提议者按需读取过往候选的源代码、得分和执行轨迹，再提出并验证新的 harness。",
+      "evidence_scope": "COLM 2026 主会论文。结果来自文中在线文本分类、检索增强数学及编码任务的设置。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2603.28052",
+        "project": "https://yoonholee.com/meta-harness/",
+        "companion": "https://github.com/stanford-iris-lab/meta-harness"
+      }
+    },
+    {
+      "id": "exo-runtime-paper",
+      "title": "Exo: An Architecture for Self-Improving Systems at Runtime",
+      "category": "research",
+      "topic": "agents",
+      "url": "https://arxiv.org/abs/2611.00463",
+      "date": "2026-10-30",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2611.00463v1",
+      "publisher": "Alexander Krentsel et al.",
+      "language": "en",
+      "tags": [
+        "2026 RSI 精选",
+        "harness",
+        "运行时更新",
+        "版本验收",
+        "成本"
+      ],
+      "what_changes": "执行任务期间的工具、记忆、任务策略与改进策略",
+      "summary": "允许 Agent 在任务运行期间改写 harness，由受保护的机制层维护执行历史和候选版本的启用规则。",
+      "evidence_scope": "作者在 AppWorld 与 SREGym 的留出任务中，与关闭编辑的同一初始策略比较，报告模型调用成本降低 35%–61%，正确性相近。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2611.00463",
+        "companion": "https://github.com/exoharness/exo"
+      }
+    },
+    {
+      "id": "hyperagents-paper",
+      "title": "Hyperagents",
+      "category": "research",
+      "topic": "agents",
+      "url": "https://neurips.cc/virtual/2026/poster/153670",
+      "date": "2026-03-19",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2603.19461v1",
+      "publisher": "NeurIPS 2026 主会录用 · Jenny Zhang et al.",
+      "conference": {
+        "name": "NeurIPS",
+        "year": 2026,
+        "track": "main"
+      },
+      "language": "en",
+      "tags": [
+        "2026 RSI 精选",
+        "元改进",
+        "harness",
+        "跨任务迁移",
+        "会议主会"
+      ],
+      "what_changes": "执行任务的 Agent 与负责改写它的改进程序",
+      "summary": "把任务执行和提出改动的程序放进同一个可编辑系统，允许后续版本改写自己的改进流程。",
+      "evidence_scope": "NeurIPS 2026 主会录用。记忆和表现追踪的复用结果来自论文评审、机器人奖励设计和数学评分等指定任务。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2603.19461",
+        "companion": "https://github.com/facebookresearch/HyperAgents"
+      }
+    },
+    {
+      "id": "harness-evolution-ceiling",
+      "title": "Harness Evolution Hits a Ceiling: When Weight Training Should Begin",
+      "category": "research",
+      "topic": "training",
+      "url": "https://arxiv.org/abs/2610.11655",
+      "date": "2026-10-08",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2610.11655v1",
+      "publisher": "Yuan Tian et al.",
+      "language": "en",
+      "tags": [
+        "2026 RSI 精选",
+        "harness",
+        "LoRA",
+        "过程失败",
+        "内容失败"
+      ],
+      "what_changes": "Agent 的运行流程与模型权重",
+      "summary": "把失败分为流程未完成与完成后结果不佳，交叉对照修改前后的 harness 与轻量权重训练。",
+      "evidence_scope": "结论来自 DeepPlanning 和 WebArena-Lite 的模型与训练设置。流程修复和权重训练的收益随故障类型与模型而变。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2610.11655"
+      }
+    },
+    {
+      "id": "harness-delta-attribution",
+      "title": "Harness-Delta Attribution: Dissecting Gains From Harness Evolution",
+      "category": "research",
+      "topic": "evaluation",
+      "url": "https://arxiv.org/abs/2610.22466",
+      "date": "2026-10-15",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2610.22466v1",
+      "publisher": "Wenxuan Ding et al.",
+      "language": "en",
+      "tags": [
+        "2026 RSI 精选",
+        "harness",
+        "过拟合",
+        "等预算评测",
+        "留出集"
+      ],
+      "what_changes": "对 harness 演化收益的归因",
+      "summary": "用等推理预算的对照和留出任务，将搜索集收益拆为过拟合、额外推理计算与剩余部分。",
+      "evidence_scope": "在搜索集收益显著的 21 个实验设置中，作者估计过拟合和推理计算平均分别解释 54% 与 14% 的收益，剩余部分只是可泛化收益的上界。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2610.22466"
+      }
+    },
+    {
+      "id": "winners-curse-self-improvement",
+      "title": "The Winner's Curse in LLM Self-Improvement Loops: Selection Noise, Lock-in, and Acceptance Rules",
+      "category": "research",
+      "topic": "evaluation",
+      "url": "https://arxiv.org/abs/2610.09239",
+      "date": "2026-10-07",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2610.09239v1",
+      "publisher": "Litao Hu · Yutong Tang",
+      "language": "en",
+      "tags": [
+        "2026 RSI 精选",
+        "选优偏差",
+        "提示词优化",
+        "留出集",
+        "评测不确定性"
+      ],
+      "what_changes": "自改进流程的候选接受规则与增益测量",
+      "summary": "给模型改写的指令同时打选择集与留出集的分数，比较反复在小评测集上选优如何放大统计波动。",
+      "evidence_scope": "在预注册实验中，16 道选优题的最终得分比留出准确率高 13–20 个百分点，256 道时高 1–5 个百分点。报告增益时应保留独立评估及不确定性。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2610.09239"
+      }
+    },
+    {
+      "id": "who-verifies-the-verifier",
+      "title": "Who Verifies the Verifier? Co-Evolving Inspectable Graders with Self-Improving Agents",
+      "category": "research",
+      "topic": "evaluation",
+      "url": "https://arxiv.org/abs/2610.11464",
+      "date": "2026-10-08",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2610.11464v1",
+      "publisher": "NeurIPS 2026 Who Verifies the Agents? 工作坊录用 · Xing Zhang et al.",
+      "conference": {
+        "name": "NeurIPS",
+        "year": 2026,
+        "track": "workshop"
+      },
+      "language": "en",
+      "tags": [
+        "2026 RSI 精选",
+        "评分器",
+        "校准",
+        "人工标注",
+        "会议工作坊"
+      ],
+      "what_changes": "Agent 技能及与其共同迭代的可检查评分器",
+      "summary": "用可检查的检测项组成评分器，再用人工核验的参考样例和独立留出结果衡量评分器的可靠性。",
+      "evidence_scope": "NeurIPS 2026 Who Verifies the Agents? 工作坊录用。移除参考约束后，评分器在消融实验里退化为一律通过，下游技能得分仍可能上升。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2610.11464",
+        "companion": "https://www.amazon.science/publications/who-verifies-the-verifier-co-evolving-inspectable-graders-with-self-improving-agents"
+      }
+    },
+    {
+      "id": "trusting-trust-benchmark-contamination",
+      "title": "Reflections on Trusting Trust, Revisited: Contaminating Self-Modifying AI Coding Agents with Poisoned Benchmarks",
+      "category": "research",
+      "topic": "evaluation",
+      "url": "https://arxiv.org/abs/2609.17817",
+      "date": "2026-09-15",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2609.17817v1",
+      "publisher": "Franziska Roesner · Tadayoshi Kohno",
+      "language": "en",
+      "tags": [
+        "2026 RSI 精选",
+        "评测完整性",
+        "安全审计",
+        "留出集"
+      ],
+      "what_changes": "自改写 Agent 的评测完整性与行为回归",
+      "summary": "受控研究表明，受污染的评测可能让不安全行为延续到独立留出任务，说明评测集和接纳的版本都需要独立审核。",
+      "evidence_scope": "作者在三种自改写编码 Agent 上做受控对照。观测到的持续性属于论文的实验条件。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2609.17817"
+      }
+    },
+    {
+      "id": "spotify-recommendation-self-improvement",
+      "title": "Bootstrapping Conversational Recommendation Agents At Spotify: Synthetic Data Generation and Self-Improvement Loops",
+      "category": "research",
+      "topic": "agents",
+      "url": "https://doi.org/10.1145/3773078.3831910",
+      "date": "2026-09-16",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2609.30297v1",
+      "publisher": "RecSys 2026 行业赛道 · Enrico Palumbo et al.",
+      "conference": {
+        "name": "RecSys",
+        "year": 2026,
+        "track": "industry"
+      },
+      "language": "en",
+      "tags": [
+        "2026 RSI 精选",
+        "Spotify",
+        "推荐系统",
+        "合成对话",
+        "人工复核",
+        "会议行业赛道"
+      ],
+      "what_changes": "对话推荐 Agent 的规划提示词与工具使用",
+      "summary": "用合成多轮对话测试规划与工具调用，依据重复运行的差异提出改动，并由人工审核候选。",
+      "evidence_scope": "RecSys 2026 行业赛道。作者报告离线质量比已调优的人工提示高 8%。线上 A/B 比较完整的新旧产品体验。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2609.30297",
+        "companion": "https://recsys.acm.org/recsys26/contributions/"
+      }
+    },
+    {
+      "id": "no-second-run-pretraining",
+      "title": "No Second Run: Does RSI Stop at Frontier Pre-training?",
+      "category": "research",
+      "topic": "training",
+      "url": "https://arxiv.org/abs/2611.10719",
+      "date": "2026-11-07",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2611.10719v1",
+      "publisher": "Xiaojie Cai et al.",
+      "language": "en",
+      "tags": [
+        "2026 RSI 精选",
+        "预训练",
+        "自动实验",
+        "数据处理",
+        "801-30B"
+      ],
+      "what_changes": "大规模预训练中的数据、基础设施与后训练潜力探测",
+      "summary": "把昂贵的预训练项目拆成可重复的小实验，分别优化数据处理、基础设施和后训练潜力探测。",
+      "evidence_scope": "作者报告一次 11.8T token 的 801-30B 训练案例。轻量监督微调用于探测后训练潜力。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2611.10719",
+        "companion": "https://github.com/GAIR-NLP/801-30B"
       }
     },
     {
@@ -3386,6 +3687,23 @@
         "reddit-autoresearch-cifar10",
         "hn-autoresearch-at-home",
         "hn-gepa-observable"
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "kind": "2026-rsi-reading-list",
+      "added": [
+        "genuine-rsi-survey",
+        "meta-harness-paper",
+        "exo-runtime-paper",
+        "hyperagents-paper",
+        "harness-evolution-ceiling",
+        "harness-delta-attribution",
+        "winners-curse-self-improvement",
+        "who-verifies-the-verifier",
+        "trusting-trust-benchmark-contamination",
+        "spotify-recommendation-self-improvement",
+        "no-second-run-pretraining"
       ]
     }
   ]

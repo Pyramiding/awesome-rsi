@@ -1,5 +1,10 @@
 # 更新记录
 
+## 2026-12-01 · 2026 RSI 精选论文
+
+- 补录 @omarsar0 年度推荐中的 10 篇论文和 1 篇综述。论文分类增至 **64 篇**，全站共 **122 条资料**。[论文索引](PAPERS.md#2026-rsi-精选) · [网页版筛选](https://pyramiding.github.io/awesome-rsi/?category=research&q=2026%20RSI%20%E7%B2%BE%E9%80%89#library)
+- 核对了 4 篇的会议去向，包括 COLM 主会、NeurIPS 主会与工作坊、RecSys 行业赛道。
+
 ## 2026-11-30 · 资料索引卡片
 
 - [论文](https://pyramiding.github.io/awesome-rsi/?category=research#library)使用带会议信息栏的单列列表，同时标出研究主题和预印本首发日期。

@@ -1,6 +1,6 @@
 # RSI 论文索引
 
-截至 2026-11-30，论文分类收录 **53 篇**。本次新增 **42 篇**，其中 **37 篇**发表于或已获学术会议主会录用。
+截至 2026-12-01，论文分类收录 **64 篇**，其中 **43 篇**发表于或已获学术会议主会录用。最新补录见 [2026 RSI 精选](#2026-rsi-精选)。
 
 [网页全部论文](https://pyramiding.github.io/awesome-rsi/?category=research#library) · [主会](https://pyramiding.github.io/awesome-rsi/?category=research&track=main#library) · [Findings](https://pyramiding.github.io/awesome-rsi/?category=research&track=findings#library) · [工作坊](https://pyramiding.github.io/awesome-rsi/?category=research&track=workshop#library) · [基准赛道](https://pyramiding.github.io/awesome-rsi/?category=research&track=benchmarks#library) · [行业赛道](https://pyramiding.github.io/awesome-rsi/?category=research&track=industry#library)
 
@@ -88,5 +88,23 @@
 | [RSI-Forge: From Research Papers to Environments for Recursive Self-Improvement](https://arxiv.org/abs/2610.09426) | arXiv 预印本 | 2026-10-07 | 从已发表论文构建可运行的任务，并独立复现论文方法作为对照。冻结模型权重，在三轮尝试中让后续轮次继承此前代码和笔记。 |
 | [AIDE² · Recursive self-improvement of AI research agents](https://arxiv.org/abs/2609.26457) | arXiv 预印本 | 2026-09-22 | 内层 Agent 在任务上做研究，外层评估候选；被接受的改写成为下一轮的研究 Agent。论文另用保留任务检查迁移。 |
 | [Recursive Harness Self-Improvement (RHI)](https://arxiv.org/abs/2607.15524) | arXiv 预印本 | 2026-07-17 | 在若干轮内比较同一 harness 的历史修订与执行轨迹，用成对反馈调整下一版运行描述。 |
+
+## 2026 RSI 精选
+
+按原文顺序收录 10 篇入选论文和开篇综述，阅读重点依据论文原文整理。 [原始分享](https://x.com/omarsar0/article/2125234668396023943) · [网页版筛选这 11 篇](https://pyramiding.github.io/awesome-rsi/?category=research&q=2026%20RSI%20%E7%B2%BE%E9%80%89#library)
+
+| 顺序 | 论文 | 发表去向 | arXiv v1 | 阅读重点 |
+| --- | --- | --- | --- | --- |
+| 综述 | [The Last AI Built by Humans: Toward Genuine Recursive Self-Improvement](https://arxiv.org/abs/2609.11873) | arXiv 预印本 | [2026-09-10](https://arxiv.org/abs/2609.11873v1) | 用五个层级描述 AI 在诊断、更新与改进流程中承担的角色，从执行人类指定的改动，到修改未来的改进过程。 |
+| 1 | [Meta-Harness: End-to-End Optimization of Model Harnesses](https://proceedings.colm.cc/paper_files/paper/2026/hash/fde1a69a5b6e554b2f1f727197d2651d-Abstract-Conference.html) | COLM 2026 主会 | [2026-03-30](https://arxiv.org/abs/2603.28052v1) | 让提议者按需读取过往候选的源代码、得分和执行轨迹，再提出并验证新的 harness。 |
+| 2 | [Exo: An Architecture for Self-Improving Systems at Runtime](https://arxiv.org/abs/2611.00463) | arXiv 预印本 | [2026-10-30](https://arxiv.org/abs/2611.00463v1) | 允许 Agent 在任务运行期间改写 harness，由受保护的机制层维护执行历史和候选版本的启用规则。 |
+| 3 | [Hyperagents](https://neurips.cc/virtual/2026/poster/153670) | NeurIPS 2026 主会录用 | [2026-03-19](https://arxiv.org/abs/2603.19461v1) | 把任务执行和提出改动的程序放进同一个可编辑系统，允许后续版本改写自己的改进流程。 |
+| 4 | [Harness Evolution Hits a Ceiling: When Weight Training Should Begin](https://arxiv.org/abs/2610.11655) | arXiv 预印本 | [2026-10-08](https://arxiv.org/abs/2610.11655v1) | 把失败分为流程未完成与完成后结果不佳，交叉对照修改前后的 harness 与轻量权重训练。 |
+| 5 | [Harness-Delta Attribution: Dissecting Gains From Harness Evolution](https://arxiv.org/abs/2610.22466) | arXiv 预印本 | [2026-10-15](https://arxiv.org/abs/2610.22466v1) | 用等推理预算的对照和留出任务，将搜索集收益拆为过拟合、额外推理计算与剩余部分。 |
+| 6 | [The Winner's Curse in LLM Self-Improvement Loops: Selection Noise, Lock-in, and Acceptance Rules](https://arxiv.org/abs/2610.09239) | arXiv 预印本 | [2026-10-07](https://arxiv.org/abs/2610.09239v1) | 给模型改写的指令同时打选择集与留出集的分数，比较反复在小评测集上选优如何放大统计波动。 |
+| 7 | [Who Verifies the Verifier? Co-Evolving Inspectable Graders with Self-Improving Agents](https://arxiv.org/abs/2610.11464) | NeurIPS 2026 Who Verifies the Agents? 工作坊录用 | [2026-10-08](https://arxiv.org/abs/2610.11464v1) | 用可检查的检测项组成评分器，再用人工核验的参考样例和独立留出结果衡量评分器的可靠性。 |
+| 8 | [Reflections on Trusting Trust, Revisited: Contaminating Self-Modifying AI Coding Agents with Poisoned Benchmarks](https://arxiv.org/abs/2609.17817) | arXiv 预印本 | [2026-09-15](https://arxiv.org/abs/2609.17817v1) | 受控研究表明，受污染的评测可能让不安全行为延续到独立留出任务，说明评测集和接纳的版本都需要独立审核。 |
+| 9 | [Bootstrapping Conversational Recommendation Agents At Spotify: Synthetic Data Generation and Self-Improvement Loops](https://doi.org/10.1145/3773078.3831910) | RecSys 2026 行业赛道 | [2026-09-16](https://arxiv.org/abs/2609.30297v1) | 用合成多轮对话测试规划与工具调用，依据重复运行的差异提出改动，并由人工审核候选。 |
+| 10 | [No Second Run: Does RSI Stop at Frontier Pre-training?](https://arxiv.org/abs/2611.10719) | arXiv 预印本 | [2026-11-07](https://arxiv.org/abs/2611.10719v1) | 把昂贵的预训练项目拆成可重复的小实验，分别优化数据处理、基础设施和后训练潜力探测。 |
 
 [返回项目首页](README.md) · [收录规则](METHODOLOGY.md) · [更新记录](UPDATES.md)
