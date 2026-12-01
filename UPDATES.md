@@ -5,6 +5,7 @@
 - 收录 SEAGym 和 Singularity-Bench，与已收录的 PostTrainBench、Flex-RSI 整合为 [网页版 RSI 评测专题](https://pyramiding.github.io/awesome-rsi/?q=RSI%20%E8%AF%84%E6%B5%8B%E4%B8%93%E9%A2%98#library)。全站共 **124 条资料**。
 - 四项详情均链接到原始论文和 [评测对照表](PROJECT_GUIDE.md#四个-rsi-评测对照)。
 - 增加 [四项复跑说明](BENCHMARK_RUNS.md)，按版本标注可执行入口、环境和输出，区分作者报告与本站运行记录。
+- 发布 [图书馆回归演示](https://pyramiding.github.io/awesome-rsi/demo/library-regression/)。浏览器根据虚构借阅记录计算每轮候选的结果，展示 1 次回退、2 次保留以及留出题从 1/3 到 3/3。
 
 ## 2026-12-01 · 2026 RSI 精选论文
 

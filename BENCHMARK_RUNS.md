@@ -4,6 +4,8 @@
 
 「本站复跑」只标记本项目实际执行过的命令与观察到的结果。「作者结果」指项目方发布的论文、榜单或官方配置。复跑摘要记录公开任务、代码版本、配置、跑分和预算。原始环境变量、凭据和运行日志留在运行环境。
 
+[图书馆回归演示](https://pyramiding.github.io/awesome-rsi/demo/library-regression/)使用独立编写的虚构借阅记录。在浏览器里逐轮执行确定性的规则搜索，展示优化题、回归题和最终留出题如何影响改动的去留。
+
 ## SEAGym
 
 - **版本与最小入口**　官方代码 `0.1.0`，提交 `9e61e14`。确定性示例使用固定样例分数，Python 3.11+、CPU 和官方源码即可。克隆并切到固定版本后，在仓库根目录运行源码包装命令。[固定版本与 Quickstart](https://github.com/antropy-research/SEAGym/tree/9e61e14db1f1355de944cd7c5b10c244fc74e82d#minimal-quickstart) · [示例配置](https://github.com/antropy-research/SEAGym/blob/9e61e14db1f1355de944cd7c5b10c244fc74e82d/examples/deterministic/config.json)

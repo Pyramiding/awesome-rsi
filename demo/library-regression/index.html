@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f0e7">
+  <meta name="description" content="通过虚构借阅记录，观察候选规则如何经回归题和独立留出题验证。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <link rel="stylesheet" href="./lab.css">
+  <script type="module" src="./lab.mjs"></script>
+  <title>图书馆借阅回归实验 · Awesome RSI</title>
+</head>
+<body>
+  <a class="skip" href="#workbench">跳到实验</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="../../">Awesome RSI</a>
+      <nav aria-label="资料导航">
+        <a href="../../?q=RSI%20%E8%AF%84%E6%B5%8B%E4%B8%93%E9%A2%98#library"><span aria-hidden="true">↖</span> RSI 评测专题</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">
+    <header class="intro">
+      <div class="intro-copy">
+        <p class="overline">回归评测演示</p>
+        <h1>图书馆借阅<br>回归实验</h1>
+        <p class="lede">统计四月指定日期内的新借阅笔数。运行候选规则，看看它能否修正续借重复计数，并保住原本正确的结果。</p>
+        <p class="metadata">虚构图书馆记录 · 浏览器本地运行</p>
+      </div>
+      <div class="scorecard" aria-labelledby="current-heading">
+        <h2 id="current-heading">当前采用的规则</h2>
+        <p id="active-rule"></p>
+        <dl class="metrics">
+          <div>
+            <dt>优化题通过数</dt>
+            <dd id="active-optimize"></dd>
+          </div>
+          <div>
+            <dt>回归题通过数</dt>
+            <dd id="active-regression"></dd>
+          </div>
+        </dl>
+      </div>
+    </header>
+
+    <section id="workbench" aria-labelledby="workbench-heading">
+      <h2 class="sr-only" id="workbench-heading">回归实验工作台</h2>
+      <div class="toolbar">
+        <div class="controls">
+          <button class="primary" id="next-round" type="button" disabled>运行下一轮</button>
+          <button id="run-to-end" type="button" disabled>运行到验收</button>
+          <button id="reset-experiment" type="button" disabled>重新开始</button>
+        </div>
+        <p id="lab-status" role="status"></p>
+      </div>
+      <noscript><p class="notice">启用 JavaScript 后可在当前浏览器运行实验。</p></noscript>
+      <div class="workbench-grid">
+        <nav class="notebook" aria-labelledby="history-heading">
+          <h3 id="history-heading">实验记录</h3>
+          <ol id="step-history"></ol>
+        </nav>
+        <article class="report" aria-labelledby="step-title">
+          <header class="report-head">
+            <div>
+              <p class="report-label" id="step-kicker"></p>
+              <h3 id="step-title" tabindex="-1">初始规则</h3>
+            </div>
+            <p class="outcome" id="step-outcome" hidden></p>
+          </header>
+          <p class="intro-note" id="step-notice"></p>
+          <div id="trial-details" hidden>
+            <div class="decision">
+              <div>
+                <h4>错题线索</h4>
+                <p id="trigger"></p>
+              </div>
+              <div>
+                <h4>判定依据</h4>
+                <p id="reason"></p>
+              </div>
+            </div>
+            <dl class="trial-metrics">
+              <div><dt>候选优化题</dt><dd id="proposed-optimize"></dd></div>
+              <div><dt>候选回归题</dt><dd id="proposed-regression"></dd></div>
+            </dl>
+            <section class="case-panel is-guard" id="regression-evidence" hidden>
+              <h4>拦下改动的回归题</h4>
+              <div id="guard-comparison"></div>
+            </section>
+            <section class="case-panel" id="case-comparison">
+              <h4>触发改动的错题</h4>
+              <div id="focus-comparison"></div>
+            </section>
+            <div id="step-events"></div>
+          </div>
+          <section id="holdout-results" hidden>
+            <div class="holdout-summary">
+              <div>
+                <h4>独立留出题</h4>
+                <p>实验结束后才用这组题比较初始规则和最终规则。</p>
+              </div>
+              <p id="holdout-score"></p>
+            </div>
+            <label class="case-selector" for="holdout-case">
+              查看一道留出题
+              <select id="holdout-case"></select>
+            </label>
+            <div class="case-panel" id="holdout-case-detail"></div>
+            <div id="holdout-events"></div>
+          </section>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="shell footer">
+    <p>这是使用确定性规则搜索的教学实验。各次判定使用独立设置的标准答案。</p>
+  </footer>
+</body>
+</html>
