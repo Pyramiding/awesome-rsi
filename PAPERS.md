@@ -1,12 +1,27 @@
 # RSI 论文索引
 
-截至 2026-12-01，论文分类收录 **64 篇**，其中 **43 篇**发表于或已获学术会议主会录用。最新补录见 [2026 RSI 精选](#2026-rsi-精选)。
+截至 2026-12-18，论文分类收录 **72 篇**，其中 **46 篇**发表于或已获学术会议主会录用。最新补录见 [改进器与裁判](#改进器与裁判)。
 
 [网页全部论文](https://pyramiding.github.io/awesome-rsi/?category=research#library) · [主会](https://pyramiding.github.io/awesome-rsi/?category=research&track=main#library) · [Findings](https://pyramiding.github.io/awesome-rsi/?category=research&track=findings#library) · [工作坊](https://pyramiding.github.io/awesome-rsi/?category=research&track=workshop#library) · [基准赛道](https://pyramiding.github.io/awesome-rsi/?category=research&track=benchmarks#library) · [行业赛道](https://pyramiding.github.io/awesome-rsi/?category=research&track=industry#library)
 
 网页版主题筛选可与会议条件叠加。 [自训练与纠错](https://pyramiding.github.io/awesome-rsi/?category=research&topic=training#library) · [Agent 工作流与记忆](https://pyramiding.github.io/awesome-rsi/?category=research&topic=agents#library) · [自动科研与评测](https://pyramiding.github.io/awesome-rsi/?category=research&topic=evaluation#library)
 
 表内日期是 arXiv v1 提交日。论文标题优先链接会议论文集或官方议程。已进入议程并等待正式论文集发布的条目标为「录用」。工作坊口头报告按主办方公布的信息记录。 [ICLR 2026 RSI 工作坊录用名单](https://recursive-workshop.github.io/papers) · [NeurIPS 2026 官方论文与活动目录](https://neurips.cc/Downloads/2026)
+
+## 改进器与裁判
+
+先读 [改进器验证](https://pyramiding.github.io/awesome-rsi/?category=research&q=%E6%94%B9%E8%BF%9B%E5%99%A8%E9%AA%8C%E8%AF%81#library) 的三篇，比较相同预算下谁能写出更好的改动。再读 [裁判与奖励](https://pyramiding.github.io/awesome-rsi/?category=research&q=%E8%A3%81%E5%88%A4%E4%B8%8E%E5%A5%96%E5%8A%B1#library) 的五篇，检查选优时看到的分数是否可靠。[评测对照与实验设计](RSI_VALIDATION.md)
+
+| 论文 | 发表去向 | arXiv v1 | 阅读重点 |
+| --- | --- | --- | --- |
+| [Better at Tasks, Better at Self-Improvement? Controlling Collateral Regressions in Recursive Self-Improvement via Error Books](https://arxiv.org/abs/2612.16674) | arXiv 预印本 | 2026-12-10 | 把新增的正确题和被改错的旧题分开，在下一次修改中同时保护收益和修复退化。[实验脚本](https://github.com/zampttt/rsi-recursion-audit) |
+| [HarnessWorld: Learning to Look Ahead for Efficient Recursive Self-Improvement of Agent Harnesses](https://arxiv.org/abs/2612.15249) | arXiv 预印本 | 2026-12-09 | 先预测多步修改路径，再在真实环境里试第一步。分别比较任务执行次数和总 GPU 小时。 |
+| [Waiting for Gödel: Do Self-Improving Agents Improve at Improving?](https://arxiv.org/abs/2612.06167) | arXiv 预印本 | 2026-12-03 | 固定待修改的目标，让初始和演化后的编辑器各改一次，检验改进器本身有没有进步。 |
+| [Learning the Task or Learning the Verifier? Rethinking Criteria Exposure in Embodied Self-Improvement](https://arxiv.org/abs/2611.08318) | arXiv 预印本 | 2026-11-05 | 同一任务换一套忠于指令的验收条件，检查公开判据带来的优势是否保留。 |
+| [ConsistRM: Improving Generative Reward Models via Consistency-Aware Self-Training](https://aclanthology.org/2026.acl-long.1830/) | ACL 2026 主会 | [2026-04-08](https://arxiv.org/abs/2604.07484) | 用跨轮判断和多条评语的一致性训练奖励模型，再交换回答顺序检查位置偏差。[代码](https://github.com/yuliangCarmelo/ConsistRM) |
+| [Play Favorites: A Statistical Method to Measure Self-Bias in LLM-as-a-Judge](https://arxiv.org/abs/2508.06709) | arXiv 预印本 | 2025-08-08 | 用专家评分校正回答质量后，分别估计自我偏好和同系列偏好。[配套材料](https://github.com/spilioeve/Play-Favorites) |
+| [Absolute Zero: Reinforced Self-play Reasoning with Zero Data](https://proceedings.neurips.cc/paper_files/paper/2025/hash/9837dc00ff67d176373268ed48042d49-Abstract-Conference.html) | NeurIPS 2025 主会 | [2025-05-06](https://arxiv.org/abs/2505.03335) | 同一模型学习出题和解题，由外部代码执行器提供验证反馈。 |
+| [Scaling Laws for Reward Model Overoptimization](https://proceedings.mlr.press/v202/gao23h.html) | ICML 2023 主会 | [2022-10-19](https://arxiv.org/abs/2210.10760) | 比较强化学习与 best-of-N 下的代理分、参考分。参考分来自模拟人类偏好的固定模型。 |
 
 ## 模型自训练与推理纠错
 

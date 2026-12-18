@@ -10,7 +10,7 @@
 ## 了解自动实验
 
 - **Karpathy autoresearch** 从固定训练时限和一个验证指标入手，读实验如何记录和筛选。 [README](https://github.com/karpathy/autoresearch)
-- **pi-autoresearch v2.0.0** 看通用实验的指标、必过检查、回退和日志如何从同一次执行产生。适合读已有代码库的实验接入方式。 [版本说明](https://github.com/davebcn87/pi-autoresearch/releases/tag/v2.0.0)
+- **pi-autoresearch** 先读 [v2.0.0 实验接口](https://github.com/davebcn87/pi-autoresearch/releases/tag/v2.0.0)，再看 [v2.4.0 多目标看板](https://github.com/davebcn87/pi-autoresearch/releases/tag/v2.4.0)。核对指标是否来自同一轮实验，以及重启后目标权重是否保留。
 - **GEPA** 看评测器怎样把失败原因变成候选修改的反馈。先读快速示例，再对照论文的候选选择。 [仓库](https://github.com/gepa-ai/gepa) · [论文](https://arxiv.org/abs/2507.19457)
 - **Prime Agent** 看运行中的状态如何累积，以及哪些补充指令和技能可以更新并回退。 [仓库](https://github.com/PrimeIntellect-ai/prime-agent)
 
@@ -20,7 +20,9 @@
 | --- | --- | --- |
 | 是否适应了更陌生的任务？ | [SelfImprove-Bench](https://arxiv.org/abs/2611.02797) | 按场景、难度和任务族分层报分。 |
 | 是否只是换来更高的平均分？ | [RecurSciBench](https://arxiv.org/abs/2611.32508) | 保留题级前后结果，单列退化与跨领域迁移。 |
-| 是否来自更高的工具或推理预算？ | [Flex-RSI](https://arxiv.org/abs/2611.08946) · [RSI-Exam](https://rsi-exam.ai/blog.html) | 固定预算与评分器，对照没有更新的原版本。 |
+| 是否来自更高的工具或推理预算？ | [Flex-RSI](https://arxiv.org/abs/2611.08946) · [RSI-Exam 1.0](https://arxiv.org/abs/2612.12838) | 固定预算与评分器，对照没有更新的原版本。 |
+| 下一版会更擅长改进吗？ | [Waiting for Gödel](https://arxiv.org/abs/2612.06167) · [RSI-Compass](https://arxiv.org/abs/2612.18769) | 让两代改进器处理相同目标，比较各自产生的留出收益。 |
+| 如果换一位裁判，分差还在吗？ | [裁判偏差复核](RSI_VALIDATION.md#怎样复核同系列偏好) | 同一批匿名产物交叉盲评，按任务对照专家分差。 |
 | 失败轨迹有没有额外帮助？ | [Agent Self-Improvement with Frozen Weights](https://arxiv.org/abs/2611.11342) | 用相同搜索流程对比可见与不可见的失败轨迹，分别检查单步任务和完整对话。 |
 
 ## 四个 RSI 评测对照
@@ -41,7 +43,7 @@
 
 | 可试的问题 | 起点 | 先核对的输出 |
 | --- | --- | --- |
-| SQL 结果怎样成为训练奖励？ | [Agent Lightning v0.3.0 · Spider](https://github.com/microsoft/agent-lightning/blob/v0.3.0/examples/spider/README.md) | 对照模型 SQL、实际执行结果和评分逻辑。新版 [v1.0.3 Quick Start](https://github.com/microsoft/agent-lightning/blob/v1.0.3/docs/01-quick-start.md) 使用 Calc-X 和 GPU 环境。 |
+| SQL 结果怎样成为训练奖励？ | [Agent Lightning v0.3.0 · Spider](https://github.com/microsoft/agent-lightning/blob/v0.3.0/examples/spider/README.md) | 对照模型 SQL、实际执行结果和评分逻辑。新版 [v1.0.4 Quick Start](https://github.com/microsoft/agent-lightning/blob/v1.0.4/docs/01-quick-start.md) 使用 Calc-X 和 GPU 环境。 |
 | 一次经验能否帮到下一次？ | [ACE Quick Start](https://kayba-ai.github.io/agentic-context-engine/latest/getting-started/quick-start/) · [Hermes 技能](https://hermes-agent.nousresearch.com/docs/user-guide/features/skills) | 比较更新前后的上下文或技能内容，复跑相似任务和留出任务。 |
 | 如何用单一指标筛选程序变体？ | [AIDE ML 房价预测](https://github.com/WecoAI/aideml/tree/v0.2.2) · [OpenEvolve 函数最小化](https://github.com/algorithmicsuperintelligence/openevolve/blob/v0.4.1/examples/function_minimization/config.yaml) | 保存初始指标、候选、选中版本和迭代预算。 |
 | 如何把任务生成与轨迹归因接入训练？ | [AgentEvolver AppWorld](https://github.com/modelscope/AgentEvolver/blob/a5a8db8689d6493b028107dcb4c27415441581dc/examples/basic.yaml) | 用基础配置和完整配置对照采样、经验和奖励。 |

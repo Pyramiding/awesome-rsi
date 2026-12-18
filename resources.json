@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "as_of": "2026-12-01",
+  "as_of": "2026-12-18",
   "timezone": "Asia/Shanghai",
   "related_topics": [
     {
@@ -54,6 +54,83 @@
           "evidence": "开发集供实验，独立验证集决定是否接纳候选，隐藏测试集测最终解法。"
         }
       ]
+    },
+    {
+      "id": "improver-validation",
+      "title": "改进器验证",
+      "entries": [
+        {
+          "id": "waiting-for-godel",
+          "label": "同起点对照",
+          "evidence": "让两代编辑器修改相同的目标，单独测量改进能力的变化。"
+        },
+        {
+          "id": "errorbook-rsi",
+          "label": "回归检查",
+          "evidence": "比较新解出的题和被改错的题，逐项追踪净收益。"
+        },
+        {
+          "id": "harnessworld",
+          "label": "预算核算",
+          "evidence": "同时记录真实环境执行次数和预测模型带来的额外开销。"
+        },
+        {
+          "id": "rsi-exam",
+          "label": "隐藏验收",
+          "evidence": "已有方法能否在看不到的输入上继续取得改进？"
+        },
+        {
+          "id": "rsi-drift",
+          "label": "环境变化",
+          "evidence": "从同一检查点分叉，检查旧经验在规则变化后是否失效。"
+        },
+        {
+          "id": "rsi-compass",
+          "label": "递归能力",
+          "evidence": "区分研究表现、一轮改进与多轮中改进能力的变化。"
+        }
+      ]
+    },
+    {
+      "id": "judges-and-rewards",
+      "title": "裁判与奖励",
+      "entries": [
+        {
+          "id": "codar-bio-bench",
+          "label": "证据审查",
+          "evidence": "沿报告、图表与数据表核对结论，再看独立的证据等级。"
+        },
+        {
+          "id": "play-favorites",
+          "label": "同系列偏好",
+          "evidence": "以专家评分控制答案质量，检查裁判是否额外偏好同系列输出。"
+        },
+        {
+          "id": "reward-overoptimization",
+          "label": "过度优化",
+          "evidence": "区分被反复优化的代理分和保留在循环外的参考分。"
+        },
+        {
+          "id": "criteria-exposure",
+          "label": "判据迁移",
+          "evidence": "稍改验收方式，检查公开判据带来的优势还能否保留。"
+        },
+        {
+          "id": "rsi-audit",
+          "label": "误判审计",
+          "evidence": "用可执行的合格替代解说明测试可能误判，审查规则本身。"
+        },
+        {
+          "id": "consistrm",
+          "label": "裁判自训练",
+          "evidence": "对照交换回答顺序前后的判断，检查位置偏差。"
+        },
+        {
+          "id": "absolute-zero",
+          "label": "执行反馈",
+          "evidence": "看代码执行器如何给出题和解题两种行为提供反馈。"
+        }
+      ]
     }
   ],
   "scope": "递归式自我改进、自动实验、Agent 评测、落地项目、公开分享、技术方案和社区资料。中文注释，附原文与证据范围。",
@@ -75,14 +152,14 @@
       },
       "github": {
         "full_name": "google-research/rrsi",
-        "stars": 1842,
-        "stars_as_of": "2026-11-30",
+        "stars": 1889,
+        "stars_as_of": "2026-12-18",
         "archived": false,
         "license": "Apache-2.0",
         "license_evidence": "https://api.github.com/repos/google-research/rrsi/license",
         "default_branch_commit": {
-          "url": "https://github.com/google-research/rrsi/commit/be50316e1db05914068a973f322770ef08ed7ba1",
-          "committed_at": "2026-09-23T22:16:24Z"
+          "url": "https://github.com/google-research/rrsi/commit/59cfe486ba9048bc3016544b2f6213fef18bdd49",
+          "committed_at": "2026-12-17T17:35:37Z"
         }
       }
     },
@@ -103,8 +180,8 @@
       },
       "github": {
         "full_name": "jennyzzt/dgm",
-        "stars": 2557,
-        "stars_as_of": "2026-11-30",
+        "stars": 2629,
+        "stars_as_of": "2026-12-18",
         "archived": false,
         "license": "Apache-2.0",
         "license_evidence": "https://api.github.com/repos/jennyzzt/dgm/license",
@@ -131,14 +208,14 @@
       },
       "github": {
         "full_name": "RealLcz/MGM",
-        "stars": 40,
-        "stars_as_of": "2026-11-30",
+        "stars": 42,
+        "stars_as_of": "2026-12-18",
         "archived": false,
         "license": "Apache-2.0",
         "license_evidence": "https://api.github.com/repos/RealLcz/MGM/license",
         "default_branch_commit": {
-          "url": "https://github.com/RealLcz/MGM/commit/64e8b3d1fa243e67b7d8a0915c125b434d6a17fd",
-          "committed_at": "2026-11-20T10:17:53Z"
+          "url": "https://github.com/RealLcz/MGM/commit/06c6f44d67ba947585540cb6cb286df0ab5b66f0",
+          "committed_at": "2026-12-14T09:09:04Z"
         }
       }
     },
@@ -158,8 +235,8 @@
       },
       "github": {
         "full_name": "MaximeRobeyns/self_improving_coding_agent",
-        "stars": 427,
-        "stars_as_of": "2026-11-30",
+        "stars": 437,
+        "stars_as_of": "2026-12-18",
         "archived": false,
         "license": "MIT",
         "license_evidence": "https://api.github.com/repos/MaximeRobeyns/self_improving_coding_agent/license",
@@ -185,14 +262,14 @@
       },
       "github": {
         "full_name": "FrontisAI/OpenRSI",
-        "stars": 932,
-        "stars_as_of": "2026-11-30",
+        "stars": 952,
+        "stars_as_of": "2026-12-18",
         "archived": false,
         "license": "CC-BY-NC-4.0",
         "license_evidence": "https://github.com/FrontisAI/OpenRSI/blob/71ae803a035d5e3b78c19fa49ed9f67d0550cbaa/LICENSE",
         "default_branch_commit": {
-          "url": "https://github.com/FrontisAI/OpenRSI/commit/71ae803a035d5e3b78c19fa49ed9f67d0550cbaa",
-          "committed_at": "2026-09-17T14:17:35Z"
+          "url": "https://github.com/FrontisAI/OpenRSI/commit/796f97fe727ecca29b5f4a72f0c722fa5ad8141d",
+          "committed_at": "2026-12-09T06:25:17Z"
         }
       }
     },
@@ -209,8 +286,8 @@
       "evidence_scope": "MIT 声明见上游 README。默认循环优化训练实验，Agent 的运行机制由外部提供。",
       "github": {
         "full_name": "karpathy/autoresearch",
-        "stars": 100801,
-        "stars_as_of": "2026-11-30",
+        "stars": 102542,
+        "stars_as_of": "2026-12-18",
         "archived": false,
         "license": "MIT",
         "license_evidence": "https://github.com/karpathy/autoresearch#license",
@@ -225,28 +302,31 @@
       "title": "Prime Agent",
       "category": "engineering",
       "url": "https://github.com/PrimeIntellect-ai/prime-agent",
-      "date": "2026-11-18",
+      "date": "2026-12-09",
       "date_basis": "released",
-      "date_evidence": "https://github.com/PrimeIntellect-ai/prime-agent/releases/tag/v0.10.5",
+      "date_evidence": "https://github.com/PrimeIntellect-ai/prime-agent/releases/tag/v0.10.8",
       "what_changes": "可持久化的补充提示、记忆、技能和子 Agent 规格",
       "summary": "RLM 运行时提供程序化上下文和工具调用，Continual Harness 用轨迹做小步更新并记录可回退版本。",
-      "evidence_scope": "公开运行时和 MIT 声明可读。文档中的 /refine 更新补充状态，基础系统提示固定。",
+      "evidence_scope": "v0.10.8 文档中，/refine 根据轨迹更新补充状态，默认作用于当前会话。基础系统提示保持固定。",
       "github": {
         "full_name": "PrimeIntellect-ai/prime-agent",
-        "stars": 22958,
-        "stars_as_of": "2026-11-30",
+        "stars": 23163,
+        "stars_as_of": "2026-12-18",
         "archived": false,
         "license": "MIT",
-        "license_evidence": "https://github.com/PrimeIntellect-ai/prime-agent/blob/f0b1850746d2176ea150972c3ca2bbef51f7031c/LICENSE",
+        "license_evidence": "https://github.com/PrimeIntellect-ai/prime-agent/blob/v0.10.8/LICENSE",
         "default_branch_commit": {
-          "url": "https://github.com/PrimeIntellect-ai/prime-agent/commit/f0b1850746d2176ea150972c3ca2bbef51f7031c",
-          "committed_at": "2026-11-30T05:40:00Z"
+          "url": "https://github.com/PrimeIntellect-ai/prime-agent/commit/883cedda5b3ff46fe73f8a1f97c6b3dc1d1ea6ca",
+          "committed_at": "2026-12-17T18:47:42Z"
         },
         "latest_release": {
-          "tag": "v0.10.5",
-          "published_at": "2026-11-18T19:15:02Z",
-          "url": "https://github.com/PrimeIntellect-ai/prime-agent/releases/tag/v0.10.5"
+          "tag": "v0.10.8",
+          "published_at": "2026-12-09T00:25:06Z",
+          "url": "https://github.com/PrimeIntellect-ai/prime-agent/releases/tag/v0.10.8"
         }
+      },
+      "sources": {
+        "docs": "https://github.com/PrimeIntellect-ai/prime-agent/blob/v0.10.8/README.md"
       }
     },
     {
@@ -254,27 +334,27 @@
       "title": "pi-autoresearch",
       "category": "engineering",
       "url": "https://github.com/davebcn87/pi-autoresearch",
-      "date": "2026-11-28",
+      "date": "2026-12-04",
       "date_basis": "released",
-      "date_evidence": "https://github.com/davebcn87/pi-autoresearch/releases/tag/v2.0.0",
+      "date_evidence": "https://github.com/davebcn87/pi-autoresearch/releases/tag/v2.4.0",
       "what_changes": "用户指定的代码和可测量目标",
-      "summary": "pi 扩展将执行基准、检查、指标解析、保留或回退和日志合到一个实验操作中。v2.0.0 提供重新设计的实验接口。",
-      "evidence_scope": "MIT 仓库和版本说明可读。默认改进对象由实验配置和被测项目决定。",
+      "summary": "把实验、回归检查、保留或回退与日志记录集中在一次操作里。v2.4.0 的导出页会同时展示多个目标相对基线的变化。",
+      "evidence_scope": "多目标看板展示同一次折中实验的各项结果。重启后可从日志恢复目标权重，适合复核取舍是否一致。",
       "github": {
         "full_name": "davebcn87/pi-autoresearch",
-        "stars": 8279,
-        "stars_as_of": "2026-11-30",
+        "stars": 8568,
+        "stars_as_of": "2026-12-18",
         "archived": false,
         "license": "MIT",
-        "license_evidence": "https://api.github.com/repos/davebcn87/pi-autoresearch/license",
+        "license_evidence": "https://github.com/davebcn87/pi-autoresearch/blob/v2.4.0/LICENSE",
         "default_branch_commit": {
-          "url": "https://github.com/davebcn87/pi-autoresearch/commit/4a82acab036604f48dd7f71eb4f262dca720801d",
-          "committed_at": "2026-11-28T11:02:50Z"
+          "url": "https://github.com/davebcn87/pi-autoresearch/commit/da4de3e3b1d68b5421494e521f681bfb6d83cee4",
+          "committed_at": "2026-12-04T10:56:11Z"
         },
         "latest_release": {
-          "tag": "v2.0.0",
-          "published_at": "2026-11-28T11:03:25Z",
-          "url": "https://github.com/davebcn87/pi-autoresearch/releases/tag/v2.0.0"
+          "tag": "v2.4.0",
+          "published_at": "2026-12-04T10:56:49Z",
+          "url": "https://github.com/davebcn87/pi-autoresearch/releases/tag/v2.4.0"
         }
       }
     },
@@ -294,14 +374,14 @@
       },
       "github": {
         "full_name": "gepa-ai/gepa",
-        "stars": 7641,
-        "stars_as_of": "2026-11-30",
+        "stars": 7890,
+        "stars_as_of": "2026-12-18",
         "archived": false,
         "license": "MIT",
         "license_evidence": "https://api.github.com/repos/gepa-ai/gepa/license",
         "default_branch_commit": {
-          "url": "https://github.com/gepa-ai/gepa/commit/ce5b0d6e3d6af6c6dbec6de2c54536bbb961d309",
-          "committed_at": "2026-11-09T09:07:36Z"
+          "url": "https://github.com/gepa-ai/gepa/commit/a1c0d0339aaac1b547448c3b7f0aa7eab63ecc47",
+          "committed_at": "2026-12-09T20:28:11Z"
         },
         "latest_release": {
           "tag": "v0.1.4",
@@ -326,19 +406,171 @@
       },
       "github": {
         "full_name": "SakanaAI/ShinkaEvolve",
-        "stars": 1556,
-        "stars_as_of": "2026-11-30",
+        "stars": 1622,
+        "stars_as_of": "2026-12-18",
         "archived": false,
         "license": "Apache-2.0",
         "license_evidence": "https://api.github.com/repos/SakanaAI/ShinkaEvolve/license",
         "default_branch_commit": {
-          "url": "https://github.com/SakanaAI/ShinkaEvolve/commit/d9d53e81591ff585275bf65145a88245d05a0db6",
-          "committed_at": "2026-11-29T13:47:33Z"
+          "url": "https://github.com/SakanaAI/ShinkaEvolve/commit/ac57460c52b1a8311c818b87c7ab41d9e5b62d31",
+          "committed_at": "2026-12-15T16:11:42Z"
         },
         "latest_release": {
           "tag": "v0.0.8",
           "published_at": "2026-11-13T21:05:57Z",
           "url": "https://github.com/SakanaAI/ShinkaEvolve/releases/tag/v0.0.8"
+        }
+      }
+    },
+    {
+      "id": "codar-bio-bench",
+      "title": "Codar-Bio-Bench",
+      "category": "evaluation",
+      "url": "https://github.com/SpeedAI-Lab/Codar-Bio-Bench",
+      "date": "2026-12-16",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2612.25928",
+      "publisher": "SpeedAI Research Team · Zhangchi Feng et al.",
+      "language": "en",
+      "tags": [
+        "裁判与奖励",
+        "LLM-as-a-Judge",
+        "多模态评测",
+        "同系列偏好",
+        "裁判偏差",
+        "证据链"
+      ],
+      "what_changes": "固定模型换 Agent 框架，或固定 Codar 换底座模型",
+      "summary": "20 项开放研究任务同时提交结论、报告、图表和绘图数据。成果与图表各占 50 分，另查证据等级、执行轨迹及资源用量。",
+      "evidence_scope": "171 次达到 70 分的提交中，34 次未达到证据要求。论文只用 gpt-6.1-sol 评审，无法排除同系列偏好。这里借鉴验收方法，实验没有测跨代自改进。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2612.25928",
+        "docs": "https://github.com/SpeedAI-Lab/Codar-Bio-Bench/blob/main/docs/evaluation.md",
+        "comparison": "https://github.com/Pyramiding/awesome-rsi/blob/main/RSI_VALIDATION.md"
+      },
+      "github": {
+        "full_name": "SpeedAI-Lab/Codar-Bio-Bench",
+        "stars": 16,
+        "stars_as_of": "2026-12-18",
+        "archived": false,
+        "license": "MIT",
+        "license_evidence": "https://github.com/SpeedAI-Lab/Codar-Bio-Bench/blob/b2b2dc50b96fa54a1d7304714e8de16d622cd2d4/LICENSE",
+        "default_branch_commit": {
+          "url": "https://github.com/SpeedAI-Lab/Codar-Bio-Bench/commit/b2b2dc50b96fa54a1d7304714e8de16d622cd2d4",
+          "committed_at": "2026-12-17T11:07:15Z"
+        }
+      }
+    },
+    {
+      "id": "rsi-audit",
+      "title": "RSI-Audit",
+      "category": "evaluation",
+      "url": "https://github.com/Scalable-Worlds/rsi-audit",
+      "date": "2026-12-14",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2612.22670",
+      "publisher": "Scalable Worlds · Zhengyan Shi et al.",
+      "language": "en",
+      "tags": [
+        "裁判与奖励",
+        "可执行验证",
+        "测试公平性",
+        "评分器",
+        "奖励信号"
+      ],
+      "what_changes": "被审查的测试集合与 Agent 找出的误判项",
+      "summary": "在 40 个软件工程环境中找出会拒绝合格替代解的测试。每项误判都有可执行反例，提交的测试编号集合与标注完全一致才得分。",
+      "evidence_scope": "衡量 Agent 能否定位有问题的测试，未评估修正后再训练的收益。基准材料仅供评测，不得用于模型训练，衍生轨迹也受限制。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2612.22670",
+        "comparison": "https://github.com/Pyramiding/awesome-rsi/blob/main/RSI_VALIDATION.md",
+        "docs": "https://github.com/Scalable-Worlds/rsi-audit/blob/8790948d7887e22d32ec04387e36bd37124f143b/README.md#evaluation-protocol"
+      },
+      "github": {
+        "full_name": "Scalable-Worlds/rsi-audit",
+        "stars": 6,
+        "stars_as_of": "2026-12-18",
+        "archived": false,
+        "license": "RSI-Audit Benchmark Evaluation-Only License",
+        "license_evidence": "https://github.com/Scalable-Worlds/rsi-audit/blob/8790948d7887e22d32ec04387e36bd37124f143b/LICENSE",
+        "default_branch_commit": {
+          "url": "https://github.com/Scalable-Worlds/rsi-audit/commit/8790948d7887e22d32ec04387e36bd37124f143b",
+          "committed_at": "2026-12-16T07:41:09Z"
+        }
+      }
+    },
+    {
+      "id": "rsi-drift",
+      "title": "RSI-Drift",
+      "category": "evaluation",
+      "url": "https://github.com/SAIL-Research-Lab/RSI-Drift",
+      "date": "2026-12-14",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2612.21771",
+      "publisher": "Xianyang Liu · Shangding Gu",
+      "language": "en",
+      "tags": [
+        "改进器验证",
+        "环境变化",
+        "技能",
+        "记忆",
+        "执行评测"
+      ],
+      "what_changes": "跨轮保留的技能、笔记及更新这些经验的流程",
+      "summary": "从同一个检查点出发，一组沿用旧规则，另一组静默切换规则。两组完成相同任务，由程序核对模拟平台的最终状态。",
+      "evidence_scope": "165 个多轮任务分为 105 个一阶任务和 60 个递归任务。只在部分模型上观察到改写更新流程的收益，结果限于三类模拟平台。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2612.21771",
+        "docs": "https://github.com/SAIL-Research-Lab/RSI-Drift/blob/46c4684f57ae7d56e4b05a59c0dd28b4e389d769/README.md#quick-start",
+        "comparison": "https://github.com/Pyramiding/awesome-rsi/blob/main/RSI_VALIDATION.md"
+      },
+      "github": {
+        "full_name": "SAIL-Research-Lab/RSI-Drift",
+        "stars": 0,
+        "stars_as_of": "2026-12-18",
+        "archived": false,
+        "license": "MIT",
+        "license_evidence": "https://github.com/SAIL-Research-Lab/RSI-Drift/blob/46c4684f57ae7d56e4b05a59c0dd28b4e389d769/LICENSE",
+        "default_branch_commit": {
+          "url": "https://github.com/SAIL-Research-Lab/RSI-Drift/commit/46c4684f57ae7d56e4b05a59c0dd28b4e389d769",
+          "committed_at": "2026-12-16T14:27:50Z"
+        }
+      }
+    },
+    {
+      "id": "rsi-compass",
+      "title": "RSI-Compass",
+      "category": "evaluation",
+      "url": "https://github.com/hypervolve-ai/rsi-compass",
+      "date": "2026-12-11",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2612.18769",
+      "publisher": "Lucian Gu et al.",
+      "language": "en",
+      "tags": [
+        "改进器验证",
+        "双分支对照",
+        "科研 Agent",
+        "近域迁移"
+      ],
+      "what_changes": "内层优化研究对象，外层更新负责研究的 Agent",
+      "summary": "五组共十个任务。先固定研究 Agent 测基础能力，再让更新前后的 Agent 从同一起点重做原题和相近任务。",
+      "evidence_scope": "论文 v0.1 报告基础能力与一轮改进。检验改进能力是否增强的 Tier 2 双分支协议已定义，论文尚未给出该层实验结果。代码与上游数据分别适用各自的许可。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2612.18769",
+        "comparison": "https://github.com/Pyramiding/awesome-rsi/blob/main/RSI_VALIDATION.md",
+        "docs": "https://github.com/hypervolve-ai/rsi-compass/blob/8ee6ac2282f038b48b61d2df58b5cbd892b2096f/leaderboard/README.md"
+      },
+      "github": {
+        "full_name": "hypervolve-ai/rsi-compass",
+        "stars": 34,
+        "stars_as_of": "2026-12-18",
+        "archived": false,
+        "license": "Apache-2.0",
+        "license_evidence": "https://github.com/hypervolve-ai/rsi-compass/blob/8ee6ac2282f038b48b61d2df58b5cbd892b2096f/LICENSE",
+        "default_branch_commit": {
+          "url": "https://github.com/hypervolve-ai/rsi-compass/commit/8ee6ac2282f038b48b61d2df58b5cbd892b2096f",
+          "committed_at": "2026-12-17T03:19:55Z"
         }
       }
     },
@@ -379,8 +611,8 @@
       },
       "github": {
         "full_name": "flex-rsi/rsi-bench",
-        "stars": 14,
-        "stars_as_of": "2026-11-30",
+        "stars": 15,
+        "stars_as_of": "2026-12-18",
         "archived": false,
         "license": "pending",
         "license_evidence": "https://github.com/flex-rsi/rsi-bench#license",
@@ -456,14 +688,14 @@
       },
       "github": {
         "full_name": "theseus-labs-rsi/SelfImprove-Bench",
-        "stars": 7,
-        "stars_as_of": "2026-11-30",
+        "stars": 8,
+        "stars_as_of": "2026-12-18",
         "archived": false,
         "license": "MIT",
         "license_evidence": "https://github.com/theseus-labs-rsi/SelfImprove-Bench/blob/569438708d3de1989ba9cbcd0667bf79d2cc5d30/LICENSE",
         "default_branch_commit": {
-          "url": "https://github.com/theseus-labs-rsi/SelfImprove-Bench/commit/569438708d3de1989ba9cbcd0667bf79d2cc5d30",
-          "committed_at": "2026-11-05T11:43:38Z"
+          "url": "https://github.com/theseus-labs-rsi/SelfImprove-Bench/commit/3529a03c45edf4d28ec5fc145901804bebf81444",
+          "committed_at": "2026-12-15T13:01:00Z"
         }
       }
     },
@@ -484,29 +716,271 @@
     },
     {
       "id": "rsi-exam",
-      "title": "RSI-Exam",
+      "title": "RSI-Exam 1.0",
       "category": "evaluation",
       "url": "https://github.com/aiming-lab/RSI-Exam",
-      "date": "2026-08-26",
-      "date_basis": "repo_created",
-      "date_evidence": "https://api.github.com/repos/aiming-lab/RSI-Exam",
-      "what_changes": "长程机器学习研究任务中的可执行改进",
-      "summary": "把研究问题和评分做成可执行环境，对照基础 Agent、预算干预和 harness 迭代后的改进效果。",
-      "evidence_scope": "MIT 仓库、公开协议和榜单可读。跨系统对照应对齐任务、预算和评分口径。",
+      "date": "2026-12-08",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2612.12838",
+      "what_changes": "可运行的初始方法及其提交版本",
+      "summary": "Agent 最多用 12 小时在可见输入上改进已有方法。独立验证器在新环境里用隐藏输入执行最终提交一次，检查收益能否保留。",
+      "evidence_scope": "1.0 共 80 题，35 题公开、45 题私有。论文中的 19 个系统在隐藏输入上的得分均低于可见输入。这个差距衡量泛化，不能单独证明改进器变强。",
       "sources": {
-        "project": "https://rsi-exam.ai/blog.html"
+        "paper": "https://arxiv.org/abs/2612.12838",
+        "project": "https://rsi-exam.ai/",
+        "comparison": "https://github.com/Pyramiding/awesome-rsi/blob/main/RSI_VALIDATION.md"
       },
       "github": {
         "full_name": "aiming-lab/RSI-Exam",
-        "stars": 208,
-        "stars_as_of": "2026-11-30",
+        "stars": 278,
+        "stars_as_of": "2026-12-18",
         "archived": false,
         "license": "MIT",
         "license_evidence": "https://api.github.com/repos/aiming-lab/RSI-Exam/license",
         "default_branch_commit": {
-          "url": "https://github.com/aiming-lab/RSI-Exam/commit/085036f6efabe2db832332b1de87fffffb913e87",
-          "committed_at": "2026-11-06T08:23:51Z"
+          "url": "https://github.com/aiming-lab/RSI-Exam/commit/f3b92fa9c95e8351a91b5ad0799ce1d2859ba444",
+          "committed_at": "2026-12-09T04:29:51Z"
         }
+      },
+      "publisher": "AIMING Lab · Xinyu Ye et al.",
+      "language": "en",
+      "tags": [
+        "改进器验证",
+        "可执行验证",
+        "隐藏输入",
+        "泛化"
+      ]
+    },
+    {
+      "id": "errorbook-rsi",
+      "title": "Better at Tasks, Better at Self-Improvement? Controlling Collateral Regressions in Recursive Self-Improvement via Error Books",
+      "category": "research",
+      "topic": "agents",
+      "url": "https://arxiv.org/abs/2612.16674",
+      "date": "2026-12-10",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2612.16674",
+      "publisher": "Yizhuo Li et al.",
+      "language": "en",
+      "tags": [
+        "改进器验证",
+        "ErrorBook-RSI",
+        "回归测试",
+        "HyperAgents"
+      ],
+      "what_changes": "Agent 的任务代码与生成改动的程序",
+      "summary": "把父版与候选逐题对照，分开记录要修复的退化和要保住的新收益。再做一次针对性修订，用重复运行估计的波动决定是否接受。",
+      "evidence_scope": "论文分别测试任务层修订和改进器的迁移。配套仓库仅提供主要实验脚本，不含生成的 Agent、数据、日志和结果。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2612.16674",
+        "companion": "https://github.com/zampttt/rsi-recursion-audit",
+        "comparison": "https://github.com/Pyramiding/awesome-rsi/blob/main/RSI_VALIDATION.md"
+      }
+    },
+    {
+      "id": "harnessworld",
+      "title": "HarnessWorld: Learning to Look Ahead for Efficient Recursive Self-Improvement of Agent Harnesses",
+      "category": "research",
+      "topic": "agents",
+      "url": "https://arxiv.org/abs/2612.15249",
+      "date": "2026-12-09",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2612.15249",
+      "publisher": "Jiakang Yu et al.",
+      "language": "en",
+      "tags": [
+        "改进器验证",
+        "世界模型",
+        "前瞻搜索",
+        "harness"
+      ],
+      "what_changes": "候选改动的搜索顺序和预测其效果的世界模型",
+      "summary": "先预测连续几次修改的效果，只在实际任务上运行最优路径的第一步。采纳和拒绝的改动都用于更新预测模型。",
+      "evidence_scope": "相对穷举评估，AppWorld 和 ScienceWorld 的计分执行次数均减少六成以上。作者报告端到端 GPU 小时分别下降 44.2% 和 42.9%，两种节省不能混算。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2612.15249",
+        "comparison": "https://github.com/Pyramiding/awesome-rsi/blob/main/RSI_VALIDATION.md"
+      }
+    },
+    {
+      "id": "waiting-for-godel",
+      "title": "Waiting for Gödel: Do Self-Improving Agents Improve at Improving?",
+      "category": "research",
+      "topic": "evaluation",
+      "url": "https://arxiv.org/abs/2612.06167",
+      "date": "2026-12-03",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2612.06167",
+      "publisher": "Anja Surina et al.",
+      "language": "en",
+      "tags": [
+        "改进器验证",
+        "编辑器",
+        "同起点对照",
+        "Gödel"
+      ],
+      "what_changes": "提出修改的编辑器版本，固定被修改的目标",
+      "summary": "让初始编辑器与演化后的编辑器分别修改同一批 Agent 运行框架。比较修改后的任务分数，另记每次编辑消耗的 token。",
+      "evidence_scope": "五个模型、三个基准上，验证任务表现改善，后代编辑器却没有稳定产出更好的修改。每次编辑使用的 token 减少。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2612.06167",
+        "comparison": "https://github.com/Pyramiding/awesome-rsi/blob/main/RSI_VALIDATION.md"
+      }
+    },
+    {
+      "id": "criteria-exposure",
+      "title": "Learning the Task or Learning the Verifier? Rethinking Criteria Exposure in Embodied Self-Improvement",
+      "category": "research",
+      "topic": "evaluation",
+      "url": "https://arxiv.org/abs/2611.08318",
+      "date": "2026-11-05",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2611.08318",
+      "publisher": "Wenbo Huang et al.",
+      "language": "en",
+      "tags": [
+        "裁判与奖励",
+        "判定条件",
+        "奖励投机",
+        "具身智能",
+        "Criteria Exposure"
+      ],
+      "what_changes": "Agent 改写控制程序时能否看到成功判据",
+      "summary": "对照公开与隐藏成功判据两种条件。保持任务指令含义不变，稍改验收条件，再检查原来的优势和技能迁移。",
+      "evidence_scope": "该机器人模拟实验中，公开判据带来的成功率优势在换判据后消失。需区分对特定测试的适应和完成原任务的能力。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2611.08318",
+        "comparison": "https://github.com/Pyramiding/awesome-rsi/blob/main/RSI_VALIDATION.md"
+      }
+    },
+    {
+      "id": "consistrm",
+      "title": "ConsistRM: Improving Generative Reward Models via Consistency-Aware Self-Training",
+      "category": "research",
+      "topic": "training",
+      "url": "https://aclanthology.org/2026.acl-long.1830/",
+      "date": "2026-04-08",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2604.07484",
+      "publisher": "ACL 2026 主会 · Yu Liang et al.",
+      "conference": {
+        "name": "ACL",
+        "year": 2026,
+        "track": "main"
+      },
+      "language": "en",
+      "tags": [
+        "会议论文",
+        "会议主会",
+        "ACL 2026",
+        "裁判与奖励",
+        "奖励模型",
+        "自训练",
+        "位置偏差",
+        "ConsistRM"
+      ],
+      "what_changes": "生成式奖励模型的伪标签与评语奖励",
+      "summary": "利用不同轮次判定的一致性筛选伪标签，并按多条评语的语义一致性提供训练奖励。",
+      "evidence_scope": "论文在四个底座、五个评测集上观察到位置偏差减轻。交换候选顺序后判断一致，仍可能与独立专家意见相左。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2604.07484",
+        "companion": "https://github.com/yuliangCarmelo/ConsistRM",
+        "comparison": "https://github.com/Pyramiding/awesome-rsi/blob/main/RSI_VALIDATION.md"
+      }
+    },
+    {
+      "id": "play-favorites",
+      "title": "Play Favorites: A Statistical Method to Measure Self-Bias in LLM-as-a-Judge",
+      "category": "research",
+      "topic": "evaluation",
+      "url": "https://arxiv.org/abs/2508.06709",
+      "date": "2025-08-08",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2508.06709",
+      "publisher": "Evangelia Spiliopoulou et al.",
+      "language": "en",
+      "tags": [
+        "裁判与奖励",
+        "裁判偏差",
+        "LLM-as-a-Judge",
+        "同系列偏好",
+        "自我偏好",
+        "family bias"
+      ],
+      "what_changes": "按独立质量评分校准后的裁判打分差异",
+      "summary": "以专家评分为参照，分别估计裁判对自己和同系列其他模型输出的偏好。先校正答案质量，再看是否有额外分差。",
+      "evidence_scope": "研究覆盖九个模型裁判，部分裁判出现同系列偏好。不能用这组估计推断其他任务的偏差大小，也不能据此扣减 Codar 的分数。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2508.06709",
+        "companion": "https://github.com/spilioeve/Play-Favorites",
+        "comparison": "https://github.com/Pyramiding/awesome-rsi/blob/main/RSI_VALIDATION.md"
+      }
+    },
+    {
+      "id": "absolute-zero",
+      "title": "Absolute Zero: Reinforced Self-play Reasoning with Zero Data",
+      "category": "research",
+      "topic": "training",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/9837dc00ff67d176373268ed48042d49-Abstract-Conference.html",
+      "date": "2025-05-06",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2505.03335",
+      "publisher": "NeurIPS 2025 主会 · Andrew Zhao et al.",
+      "conference": {
+        "name": "NeurIPS",
+        "year": 2025,
+        "track": "main"
+      },
+      "language": "en",
+      "tags": [
+        "会议论文",
+        "会议主会",
+        "NeurIPS 2025",
+        "裁判与奖励",
+        "可验证奖励",
+        "自博弈",
+        "RLVR"
+      ],
+      "what_changes": "同一模型的出题策略和解题策略",
+      "summary": "同一模型提出代码推理任务并尝试求解。执行器检查题目是否有效、答案是否正确，形成后续训练的奖励。",
+      "evidence_scope": "训练题由模型生成，信号仍依赖外部执行环境。开放式报告缺少同样的可执行判据，需另行验证。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2505.03335",
+        "comparison": "https://github.com/Pyramiding/awesome-rsi/blob/main/RSI_VALIDATION.md"
+      }
+    },
+    {
+      "id": "reward-overoptimization",
+      "title": "Scaling Laws for Reward Model Overoptimization",
+      "category": "research",
+      "topic": "evaluation",
+      "url": "https://proceedings.mlr.press/v202/gao23h.html",
+      "date": "2022-10-19",
+      "date_basis": "paper_v1",
+      "date_evidence": "https://arxiv.org/abs/2210.10760",
+      "publisher": "ICML 2023 主会 · Leo Gao et al.",
+      "conference": {
+        "name": "ICML",
+        "year": 2023,
+        "track": "main"
+      },
+      "language": "en",
+      "tags": [
+        "会议论文",
+        "会议主会",
+        "ICML 2023",
+        "裁判与奖励",
+        "代理奖励",
+        "过度优化",
+        "奖励投机",
+        "reward hacking"
+      ],
+      "what_changes": "针对代理奖励模型的优化强度与采样预算",
+      "summary": "分别增加强化学习的优化力度和 best-of-N 的候选数，观察代理奖励上升时，独立参考模型的得分怎样变化。",
+      "evidence_scope": "实验用固定模型模拟人类给出参考标签，能展示过度优化的机制，无法直接量化真实用户的偏好损失。",
+      "sources": {
+        "paper": "https://arxiv.org/abs/2210.10760",
+        "comparison": "https://github.com/Pyramiding/awesome-rsi/blob/main/RSI_VALIDATION.md"
       }
     },
     {
@@ -847,9 +1321,9 @@
       "title": "Agent Lightning",
       "category": "implementation",
       "url": "https://github.com/microsoft/agent-lightning",
-      "date": "2026-11-03",
+      "date": "2026-12-09",
       "date_basis": "released",
-      "date_evidence": "https://github.com/microsoft/agent-lightning/releases/tag/v1.0.3",
+      "date_evidence": "https://github.com/microsoft/agent-lightning/releases/tag/v1.0.4",
       "publisher": "Microsoft",
       "language": "en",
       "tags": [
@@ -860,27 +1334,27 @@
         "Data Agent"
       ],
       "what_changes": "Agent 运行轨迹、评分结果与底座模型训练",
-      "summary": "将现有 Agent 的工具调用和任务轨迹接到训练端。按新版 Quick Start 读本地 rollout；做问数实验时，沿旧版 Spider 示例看如何用执行结果提供奖励。",
-      "evidence_scope": "MIT。v1.0.3 的 Calc-X 快速路径需要 GPU；Spider 是 v0.3.0 档位，示例与依赖按旧版文档搭配。",
+      "summary": "将 Agent 的工具调用与任务轨迹接到训练端。v1.0.4 修正了特定截断轨迹的结果奖励丢失问题，也检查验证指标是否覆盖完整数据集。",
+      "evidence_scope": "v1.0.4 快速开始用单张 A100 运行 Calc-X。Spider 示例保留在 v0.3.0，依赖与命令按该版本核对。",
       "sources": {
-        "docs": "https://github.com/microsoft/agent-lightning/blob/v1.0.3/docs/01-quick-start.md",
+        "docs": "https://github.com/microsoft/agent-lightning/blob/v1.0.4/docs/01-quick-start.md",
         "example": "https://github.com/microsoft/agent-lightning/blob/v0.3.0/examples/spider/README.md"
       },
       "github": {
         "full_name": "microsoft/agent-lightning",
-        "stars": 19017,
-        "stars_as_of": "2026-11-30",
+        "stars": 19123,
+        "stars_as_of": "2026-12-18",
         "archived": false,
         "license": "MIT",
-        "license_evidence": "https://api.github.com/repos/microsoft/agent-lightning/license",
+        "license_evidence": "https://github.com/microsoft/agent-lightning/blob/v1.0.4/LICENSE",
         "default_branch_commit": {
-          "url": "https://github.com/microsoft/agent-lightning/commit/6d7f272806d0f210f6c98b32081adeccdeb343f7",
-          "committed_at": "2026-11-26T06:47:21Z"
+          "url": "https://github.com/microsoft/agent-lightning/commit/3c7741de4d2e5cc67878c28ac2b1f9729bd2b739",
+          "committed_at": "2026-12-18T09:04:51Z"
         },
         "latest_release": {
-          "tag": "v1.0.3",
-          "published_at": "2026-11-03T08:47:17Z",
-          "url": "https://github.com/microsoft/agent-lightning/releases/tag/v1.0.3"
+          "tag": "v1.0.4",
+          "published_at": "2026-12-09T03:28:18Z",
+          "url": "https://github.com/microsoft/agent-lightning/releases/tag/v1.0.4"
         }
       }
     },
@@ -889,9 +1363,9 @@
       "title": "Hermes Agent",
       "category": "implementation",
       "url": "https://github.com/NousResearch/hermes-agent",
-      "date": "2026-11-28",
+      "date": "2026-12-18",
       "date_basis": "released",
-      "date_evidence": "https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.5",
+      "date_evidence": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.7",
       "publisher": "Nous Research",
       "language": "en",
       "tags": [
@@ -909,19 +1383,19 @@
       },
       "github": {
         "full_name": "NousResearch/hermes-agent",
-        "stars": 267090,
-        "stars_as_of": "2026-11-30",
+        "stars": 274106,
+        "stars_as_of": "2026-12-18",
         "archived": false,
         "license": "MIT",
-        "license_evidence": "https://api.github.com/repos/NousResearch/hermes-agent/license",
+        "license_evidence": "https://github.com/NousResearch/hermes-agent/blob/v1.0.7/LICENSE",
         "default_branch_commit": {
-          "url": "https://github.com/NousResearch/hermes-agent/commit/14c58b599d9c683feab93f99598cd48060aff219",
-          "committed_at": "2026-11-30T06:49:16Z"
+          "url": "https://github.com/NousResearch/hermes-agent/commit/edfde08058b4e8a922ec863029e128f5e6366266",
+          "committed_at": "2026-12-18T12:02:22Z"
         },
         "latest_release": {
-          "tag": "v0.23.5",
-          "published_at": "2026-11-28T03:20:13Z",
-          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.5"
+          "tag": "v1.0.7",
+          "published_at": "2026-12-18T07:05:25Z",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.7"
         }
       }
     },
@@ -949,8 +1423,8 @@
       },
       "github": {
         "full_name": "kayba-ai/agentic-context-engine",
-        "stars": 2616,
-        "stars_as_of": "2026-11-30",
+        "stars": 2623,
+        "stars_as_of": "2026-12-18",
         "archived": false,
         "license": "Apache-2.0",
         "license_evidence": "https://api.github.com/repos/kayba-ai/agentic-context-engine/license",
@@ -989,8 +1463,8 @@
       },
       "github": {
         "full_name": "WecoAI/aideml",
-        "stars": 1638,
-        "stars_as_of": "2026-11-30",
+        "stars": 1662,
+        "stars_as_of": "2026-12-18",
         "archived": false,
         "license": "MIT",
         "license_evidence": "https://api.github.com/repos/WecoAI/aideml/license",
@@ -1030,8 +1504,8 @@
       },
       "github": {
         "full_name": "modelscope/AgentEvolver",
-        "stars": 1594,
-        "stars_as_of": "2026-11-30",
+        "stars": 1600,
+        "stars_as_of": "2026-12-18",
         "archived": false,
         "license": "Apache-2.0",
         "license_evidence": "https://api.github.com/repos/modelscope/AgentEvolver/license",
@@ -1065,14 +1539,14 @@
       },
       "github": {
         "full_name": "algorithmicsuperintelligence/openevolve",
-        "stars": 7895,
-        "stars_as_of": "2026-11-30",
+        "stars": 8054,
+        "stars_as_of": "2026-12-18",
         "archived": false,
         "license": "Apache-2.0",
         "license_evidence": "https://api.github.com/repos/algorithmicsuperintelligence/openevolve/license",
         "default_branch_commit": {
-          "url": "https://github.com/algorithmicsuperintelligence/openevolve/commit/01cb16ad23d40de836f58ecaf9283318bd4d52c6",
-          "committed_at": "2026-11-29T02:40:36Z"
+          "url": "https://github.com/algorithmicsuperintelligence/openevolve/commit/ae6f527f60ec0c60f14d42a079ebc2b4b67fb882",
+          "committed_at": "2026-12-18T04:01:15Z"
         },
         "latest_release": {
           "tag": "v0.4.1",
@@ -3801,6 +4275,45 @@
       "updated": [
         "flex-rsi",
         "posttrainbench-paper"
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "kind": "improver-validation-and-judges",
+      "added": [
+        "codar-bio-bench",
+        "rsi-audit",
+        "rsi-drift",
+        "rsi-compass",
+        "errorbook-rsi",
+        "harnessworld",
+        "waiting-for-godel",
+        "criteria-exposure",
+        "consistrm",
+        "play-favorites",
+        "absolute-zero",
+        "reward-overoptimization"
+      ],
+      "updated": [
+        "rrsi",
+        "dgm",
+        "mgm",
+        "sica",
+        "openrsi",
+        "autoresearch",
+        "prime",
+        "pi-autoresearch",
+        "gepa",
+        "shinka",
+        "flex-rsi",
+        "selfimprove-bench",
+        "rsi-exam",
+        "agent-lightning",
+        "hermes-agent",
+        "agentic-context-engine",
+        "aide-ml",
+        "agentevolver",
+        "openevolve"
       ]
     }
   ]

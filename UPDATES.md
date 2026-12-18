@@ -1,5 +1,12 @@
 # 更新记录
 
+## 2026-12-18 · 改进器验证与裁判偏差
+
+- 新收录 RSI-Compass、RSI-Drift、RSI-Audit 和 Codar-Bio-Bench，原 RSI-Exam 条目更新至 1.0。[五项评测对照与复核示例](RSI_VALIDATION.md)
+- 增加 [8 篇论文](PAPERS.md#改进器与裁判)，其中 3 篇来自 ICML、NeurIPS 和 ACL 主会。当前 **136 条资料**，包括 **72 篇论文**、**11 项评测与环境**。评测条目所附论文不再重复计数。
+- 在网页搜索 [改进器验证](https://pyramiding.github.io/awesome-rsi/?q=%E6%94%B9%E8%BF%9B%E5%99%A8%E9%AA%8C%E8%AF%81#library) 或 [裁判与奖励](https://pyramiding.github.io/awesome-rsi/?q=%E8%A3%81%E5%88%A4%E4%B8%8E%E5%A5%96%E5%8A%B1#library)，各条详情可跳到专题里的其他原文。
+- 更新 pi-autoresearch v2.4.0、Prime Agent v0.10.8、Agent Lightning v1.0.4 和 Hermes Agent v1.0.7 的发布入口，核对全部 23 个代码入口的 Star 数及默认分支提交。
+
 ## 2026-12-01 · 两个浏览器实验
 
 - [图书馆回归演示](https://pyramiding.github.io/awesome-rsi/demo/library-regression/)加入仅按优化题选候选的对照，展示采纳路径、退化题及留出成绩。[演示与复跑](demo/library-regression/README.md)
